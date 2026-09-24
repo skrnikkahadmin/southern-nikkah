@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="ta">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<meta
+    name="theme-color"
+    content="#087f5b"
+>
+
+<title>SKR NikKah</title>
+
+<link
+    rel="stylesheet"
+    href="./style.css"
+>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     LANGUAGE SCREEN
+     ===================================================== -->
+
+<section id="languageScreen">
+
+    <div class="language-card">
+
+        <div class="mosque-logo">
+            🕌
+        </div>
+
+        <h1>
+            SKR NikKah
+        </h1>
+
+        <p class="language-heading">
+            Select your language
+        </p>
+
+
+        <div class="language-buttons">
+
+            <button
+                type="button"
+                class="language-btn"
+                data-language="ta"
+                onclick="selectLanguage('ta')"
+            >
+                தமிழ்
+                <small>
+                    (தமிழ்நாடு)
+                </small>
+            </button>
+
+
+            <button
+                type="button"
+                class="language-btn"
+                data-language="ml"
+                onclick="selectLanguage('ml')"
+            >
+                മലയാളം
+                <small>
+                    (കേരളം)
+                </small>
+            </button>
+
+
+            <button
+                type="button"
+                class="language-btn"
+                data-language="te"
+                onclick="selectLanguage('te')"
+            >
+                తెలుగు
+                <small>
+                    (ఆంధ్రప్రదేశ్ & తెలంగాణ)
+                </small>
+            </button>
+
+
+            <button
+                type="button"
+                class="language-btn"
+                data-language="kn"
+                onclick="selectLanguage('kn')"
+            >
+                ಕನ್ನಡ
+                <small>
+                    (ಕರ್ನಾಟಕ)
+                </small>
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MAIN APP
+     ===================================================== -->
+
+<div
+    id="mainApp"
+    class="hidden"
+>
+
+
+<!-- =====================================================
+     HEADER
+     ===================================================== -->
+
+<header class="top-header">
+
+    <button
+        type="button"
+        class="back-btn"
+        onclick="showHome()"
+    >
+        ←
+    </button>
+
+
+    <div class="header-brand">
+
+        <div class="header-mosque">
+            🕌
+        </div>
+
+        <div>
+
+            <h1>
+                SKR NikKah
+            </h1>
+
+            <p id="tagline">
+                இனிய வாழ்க்கை • நல்ல இணை
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <button
+        type="button"
+        class="menu-btn"
+        onclick="toggleMenu()"
+    >
+        ☰
+    </button>
+
+</header>
+
+
+
+<!-- =====================================================
+     TOP STEPS
+     ===================================================== -->
+
+<div class="steps-bar">
+
+    <div
+        class="step active"
+        id="step1"
+    >
+
+        <span>👤</span>
+
+        <small id="stepPersonal">
+            தனிப்பட்ட தகவல்
+        </small>
+
+    </div>
+
+
+    <div
+        class="step"
+        id="step2"
+    >
+
+        <span>🎓</span>
+
+        <small id="stepEducation">
+            கல்வி & தொழில்
+        </small>
+
+    </div>
+
+
+    <div
+        class="step"
+        id="step3"
+    >
+
+        <span>👪</span>
+<small id="stepFamily">
+    குடும்ப தகவல்
+</small>
+
+    </div>
+
+
+    <div
+        class="step"
+        id="step4"
+    >
+
+        <span>🎙️</span>
+
+        <small id="stepMedia">
+            ஆடியோ & ஒப்புதல்
+        </small>
+        
+        </div>
+        
+        </div>
+        
+        <!-- =====================================================
+     கருத்துக்கள் & புகார்கள்
+===================================================== -->
+
+<section id="feedbackSection" class="app-section" style="display:none;">
+
+    <div class="section-heading">
+        <span>💬</span>
+        <span id="feedbackTitle">கருத்துக்கள் & புகார்கள்</span>
+    </div>
+
+    <p id="feedbackDescription" class="form-subtitle">
+        உங்கள் கருத்து அல்லது புகாரை எங்களுக்கு தெரிவிக்கலாம்.
+    </p>
+
+    <div class="form-group">
+        <label id="feedbackLabel" for="feedbackText">
+            கருத்து / புகார்
+        </label>
+
+        <textarea
+            id="feedbackText"
+            rows="6"
+            maxlength="1000"
+            placeholder="உங்கள் கருத்து அல்லது புகாரை இங்கே எழுதுங்கள்..."
+        ></textarea>
+    </div>
+
+    <button
+        type="button"
+        id="submitFeedbackButton"
+        class="primary-btn"
+        onclick="submitFeedback()"
+    >
+        📤 <span id="submitFeedbackText">சமர்ப்பிக்கவும்</span>
+    </button>
+
+</section>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     SIDE MENU
+     ===================================================== -->
+
+<div
+    id="sideMenu"
+    class="side-menu"
+>
+
+    <button onclick="showHome()">
+        🏠 <span id="menuHome">முகப்பு</span>
+    </button>
+
+    <button onclick="showRegistration()">
+        📝 <span id="menuRegister">பதிவு</span>
+    </button>
+
+    <button onclick="showSearch()">
+        🔎 <span id="menuSearch">தேடல்</span>
+    </button>
+
+    <button onclick="showMyProfile()">
+        👤 <span id="menuProfile">என் பதிவு</span>
+    </button>
+    
+    <button
+    type="button"
+    class="menu-btn"
+    onclick="showFeedback()"
+>
+    💬 <span id="feedbackMenuText">கருத்துக்கள் & புகார்கள்</span>
+</button>
+
+</div>
+
+
+
+<!-- =====================================================
+     CONTENT
+     ===================================================== -->
+
+<main class="main-container">
+
+
+<!-- =====================================================
+     HOME
+     ===================================================== -->
+
+<section
+    id="homeSection"
+    class="app-section active-section"
+>
+
+    <div class="welcome-card">
+
+        <div class="welcome-icon">
+            🕌
+        </div>
+
+        <h2 id="homeTitle">
+            உங்கள் வாழ்க்கை துணையை
+            இன்று கண்டுபிடியுங்கள்
+        </h2>
+
+        <p id="homeDescription">
+            நம்பகமான முஸ்லிம் திருமண தளம்
+        </p>
+
+
+        <button
+            type="button"
+            class="primary-btn"
+            onclick="showRegistration()"
+        >
+            <span id="homeRegisterButton">
+                பதிவு செய்யுங்கள்
+            </span>
+
+            →
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     REGISTRATION
+     ===================================================== -->
+
+<section
+    id="registerSection"
+    class="app-section"
+>
+
+
+<div class="form-card">
+
+
+<h2 id="registerTitle">
+    பதிவு செய்யுங்கள்
+</h2>
+
+
+<p
+    id="registerSubtitle"
+    class="form-subtitle"
+>
+    உங்கள் வாழ்க்கையின் புதிய அத்தியாயம் இங்கே தொடங்குகிறது...
+</p>
+
+
+
+<!-- =====================================================
+     PERSONAL
+     ===================================================== -->
+
+<div class="form-group">
+
+    <label
+        id="nameLabel"
+        for="name"
+    >
+        பெயர்
+    </label>
+
+<input
+    id="name"
+    type="text"
+    maxlength="30"
+    oninput="this.value = this.value.slice(0, 30)"
+    placeholder="பெயர்"
+>
+
+</div>
+
+
+
+<div class="form-group">
+
+    <label
+        id="genderLabel"
+        for="gender"
+    >
+        பாலினம்
+    </label>
+
+
+    <div class="gender-buttons">
+
+        <label class="gender-option">
+
+            <input
+                type="radio"
+                name="gender"
+                value="male"
+            >
+
+            <span id="maleText">
+                ஆண்
+            </span>
+
+        </label>
+
+
+        <label class="gender-option">
+
+            <input
+                type="radio"
+                name="gender"
+                value="female"
+            >
+
+            <span id="femaleText">
+                பெண்
+            </span>
+
+        </label>
+
+    </div>
+
+</div>
+
+
+
+<div class="form-group">
+
+    <label
+        id="ageLabel"
+        for="age"
+    >
+        வயது
+        <span>
+            (18 - 80)
+        </span>
+    </label>
+
+
+    <input
+        id="age"
+        type="number"
+        min="18"
+        max="80"
+        inputmode="numeric"
+        placeholder="வயது (18 - 80)"
+        oninput="limitAge(this)"
+    >
+
+
+    <small
+        id="ageHelp"
+        class="help-text"
+    >
+        18 முதல் 80 வயதிற்குள் மட்டும்
+    </small>
+
+</div>
+
+<!-- COMPLEXION -->
+<div class="form-group">
+    <label for="complexion" data-i18n="complexion">
+        நிறம்
+    </label>
+    
+    <select id="complexion">
+        <option value="" data-i18n="selectComplexion">
+            தேர்வு செய்யவும்
+        </option>
+        
+        <option value="fair" data-i18n="fair">
+            வெளிர்
+        </option>
+        
+        <option value="medium" data-i18n="medium">
+            மாநிறம்
+        </option>
+        
+        <option value="dark" data-i18n="dark">
+            கருமை
+        </option>
+    </select>
+</div>
+
+
+<!-- HEIGHT -->
+<div class="form-group">
+    <label for="height" data-i18n="height">
+        உயரம்
+    </label>
+    
+    <select id="height">
+        <option value="" data-i18n="selectHeight">
+            தேர்வு செய்யவும்
+        </option>
+        
+        <option value="4'5&quot;">4'5"</option>
+        <option value="4'6&quot;">4'6"</option>
+        <option value="4'7&quot;">4'7"</option>
+        <option value="4'8&quot;">4'8"</option>
+        <option value="4'9&quot;">4'9"</option>
+        <option value="4'10&quot;">4'10"</option>
+        <option value="4'11&quot;">4'11"</option>
+        <option value="5'0&quot;">5'0"</option>
+        <option value="5'1&quot;">5'1"</option>
+        <option value="5'2&quot;">5'2"</option>
+        <option value="5'3&quot;">5'3"</option>
+        <option value="5'4&quot;">5'4"</option>
+        <option value="5'5&quot;">5'5"</option>
+        <option value="5'6&quot;">5'6"</option>
+        <option value="5'7&quot;">5'7"</option>
+        <option value="5'8&quot;">5'8"</option>
+        <option value="5'9&quot;">5'9"</option>
+        <option value="5'10&quot;">5'10"</option>
+        <option value="5'11&quot;">5'11"</option>
+        <option value="6'0&quot;">6'0"</option>
+        <option value="6'1&quot;">6'1"</option>
+        <option value="6'2&quot;">6'2"</option>
+        <option value="6'3&quot;">6'3"</option>
+        <option value="6'4&quot;">6'4"</option>
+        <option value="6'5&quot;">6'5"</option>
+    </select>
+</div>
+
+
+<!-- WEIGHT -->
+<div class="form-group">
+    <label for="weight" data-i18n="weight">
+        எடை
+    </label>
+    
+    <select id="weight">
+        <option value="" data-i18n="selectWeight">
+            தேர்வு செய்யவும்
+        </option>
+        
+        <option value="40">40 kg</option>
+        <option value="45">45 kg</option>
+        <option value="50">50 kg</option>
+        <option value="55">55 kg</option>
+        <option value="60">60 kg</option>
+        <option value="65">65 kg</option>
+        <option value="70">70 kg</option>
+        <option value="75">75 kg</option>
+        <option value="80">80 kg</option>
+        <option value="85">85 kg</option>
+        <option value="90">90 kg</option>
+        <option value="95">95 kg</option>
+        <option value="100">100 kg</option>
+        <option value="105">105 kg</option>
+        <option value="110">110 kg</option>
+        <option value="115">115 kg</option>
+        <option value="120">120 kg</option>
+    </select>
+</div>
+
+
+
+<!-- =====================================================
+     STATE
+     ===================================================== -->
+
+<div class="form-group">
+
+    <label
+        id="stateLabel"
+        for="state"
+    >
+        மாநிலம்
+    </label>
+
+
+    <select
+        id="state"
+        onchange="loadDistricts()"
+    ></select>
+
+</div>
+
+
+
+<!-- =====================================================
+     DISTRICT
+     ===================================================== -->
+
+<div class="form-group">
+
+    <label
+        id="districtLabel"
+        for="district"
+    >
+        மாவட்டம்
+    </label>
+
+
+    <select
+        id="district"
+        onchange="loadTaluks()"
+    ></select>
+
+</div>
+
+
+
+<!-- =====================================================
+     TALUK
+     ===================================================== -->
+
+<div class="form-group">
+
+    <label
+        id="talukLabel"
+        for="taluk"
+    >
+        வட்டம்
+    </label>
+
+
+    <select
+        id="taluk"
+    ></select>
+
+</div>
+
+
+
+<!-- =====================================================
+     MOTHER TONGUE
+     ===================================================== -->
+
+<div class="form-group">
+
+    <label
+        id="motherTongueLabel"
+        for="motherTongue"
+    >
+        தாய்மொழி
+    </label>
+
+
+    <select id="motherTongue"></select>
+
+</div>
+
+
+
+<!-- =====================================================
+     EDUCATION
+     ===================================================== -->
+
+<div class="form-group">
+
+    <label
+        id="educationLabel"
+        for="education"
+    >
+        படிப்பு
+    </label>
+
+    <select id="education">
+
+        <option
+            value="school"
+            id="educationSchool"
+        >
+            பள்ளி
+        </option>
+
+        <option
+            value="higherSecondary"
+            id="educationHigherSecondary"
+        >
+            மேல்நிலைப்பள்ளி
+        </option>
+
+        <option
+            value="diploma"
+            id="educationDiploma"
+        >
+            டிப்ளமோ
+        </option>
+
+        <option
+            value="ug"
+            id="educationUG"
+        >
+            இளங்கலை
+        </option>
+
+        <option
+            value="pg"
+            id="educationPG"
+        >
+            முதுகலை
+        </option>
+
+        <option
+            value="professional"
+            id="educationProfessional"
+        >
+            தொழில்முறை படிப்பு
+        </option>
+
+        <option
+            value="other"
+            id="educationOther"
+        >
+            மற்றவை
+        </option>
+
+    </select>
+
+</div>
+
+
+<!-- =====================================================
+     WORK / OCCUPATION
+     ===================================================== -->
+
+<div class="form-group">
+
+    <label
+        id="occupationLabel"
+        for="occupation"
+    >
+        வேலை / தொழில்
+    </label>
+
+    <input
+        id="occupation"
+        type="text"
+        placeholder="வேலை / தொழில்"
+    >
+
+</div>
+
+
+<!-- =====================================================
+     MONTHLY INCOME
+     ===================================================== -->
+
+<div class="form-group">
+
+    <label
+        id="monthlyIncomeLabel"
+        for="monthlyIncome"
+    >
+        மாத வருமானம்
+    </label>
+
+ <input
+    id="monthlyIncome"
+    type="number"
+    min="0"
+    max="999999"
+    inputmode="numeric"
+    placeholder="மாத வருமானம்"
+    oninput="this.value = this.value.slice(0, 6)"
+>
+
+</div>
+
+
+<!-- =====================================================
+     OWN HOUSE
+     ===================================================== -->
+
+<div class="form-group">
+
+    <label id="ownHouseLabel">
+        சொந்த வீடு இருக்கிறதா?
+    </label>
+
+    <select
+        id="ownHouse"
+        onchange="handleOwnHouse()"
+    >
+
+        <option
+            value=""
+            id="ownHouseSelect"
+        >
+            தேர்வு செய்யவும்
+        </option>
+
+        <option
+            value="yes"
+            id="ownHouseYes"
+        >
+            ஆம்
+        </option>
+
+        <option
+            value="no"
+            id="ownHouseNo"
+        >
+            இல்லை
+        </option>
+
+    </select>
+
+</div>
+
+
+<!-- =====================================================
+     NUMBER OF OWN HOUSES
+     ===================================================== -->
+
+<div
+    class="form-group"
+    id="ownHouseCountGroup"
+    style="display:none;"
+>
+
+    <label
+        id="ownHouseCountLabel"
+        for="ownHouseCount"
+    >
+        எத்தனை சொந்த வீடுகள்?
+    </label>
+
+  <input
+    id="ownHouseCount"
+    type="number"
+    min="1"
+    max="99"
+    maxlength="2"
+    inputmode="numeric"
+    placeholder="1"
+>
+</div>
+
+<!-- =====================================================
+     PARENT INFORMATION
+     ===================================================== -->
+
+<div class="section-heading">
+
+    <span>
+        👪
+    </span>
+
+ <span id="familyInfoTitle">
+    குடும்ப தகவல்
+</span>
+</div>
+
+
+<div class="form-group">
+
+    <label
+        id="motherNameLabel"
+        for="motherName"
+    >
+        தாய் பெயர்
+    </label>
+
+   <input
+    id="motherName"
+    type="text"
+    maxlength="30"
+    oninput="this.value = this.value.slice(0, 30)"
+    placeholder="தாய் பேர்"
+>
+
+</div>
+
+
+
+<div class="form-group">
+
+    <label
+        id="fatherNameLabel"
+        for="fatherName"
+    >
+        தந்தை பெயர்
+    </label>
+
+<input
+    id="fatherName"
+    type="text"
+    maxlength="30"
+    oninput="this.value = this.value.slice(0, 30)"
+    placeholder="தந்தை பேர்"
+>
+
+</div>
+
+
+
+<!-- =====================================================
+     PHONE OTP
+     ===================================================== -->
+
+<div class="section-heading">
+
+    <span>
+        📱
+    </span>
+
+    <span id="phoneTitle">
+        கைபேசி சரிபார்ப்பு
+    </span>
+
+</div>
+
+
+
+<div class="form-group">
+
+    <label
+        id="phoneLabel"
+        for="phone"
+    >
+        கைபேசி எண்
+    </label>
+
+
+    <div class="phone-row">
+
+        <input
+            id="phone"
+            type="tel"
+            maxlength="10"
+            inputmode="numeric"
+            placeholder="10 இலக்க கைபேசி எண்"
+        >
+
+
+        <button
+            type="button"
+            id="sendOtpButton"
+            class="small-btn"
+            onclick="sendOTP()"
+        >
+            OTP
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<div
+    id="otpSection"
+    class="form-group hidden"
+>
+
+    <label
+        id="otpLabel"
+        for="otp"
+    >
+        OTP
+    </label>
+
+
+    <div class="phone-row">
+
+        <input
+            id="otp"
+            type="tel"
+            maxlength="6"
+            inputmode="numeric"
+            placeholder="OTP உள்ளிடுங்கள்"
+        >
+
+
+        <button
+            type="button"
+            id="verifyOtpButton"
+            class="small-btn"
+            onclick="verifyOTP()"
+        >
+            Verify
+        </button>
+
+    </div>
+
+
+    <div
+        id="otpStatus"
+        class="otp-status"
+    ></div>
+
+</div>
+
+
+
+<!-- =====================================================
+     AUDIO
+     ===================================================== -->
+
+<div class="section-heading">
+
+    <span>
+        🎙️
+    </span>
+
+    <span id="audioTitle">
+        ஆடியோ அறிமுகம்
+    </span>
+
+</div>
+
+
+<p
+    id="audioDescription"
+    class="form-subtitle"
+>
+    அதிகபட்சம் 50 வினாடிகள்
+</p>
+
+
+<div class="audio-card">
+
+
+    <!-- RECORDING INDICATOR -->
+    <div
+        id="recordIndicator"
+        class="record-indicator hidden"
+    >
+
+        <span class="record-dot"></span>
+
+        <span id="recordingText">
+            Recording...
+        </span>
+
+    </div>
+
+
+    <!-- TIMER -->
+    <div
+        id="audioTimer"
+        class="audio-timer"
+    >
+        00:00 / 00:50
+    </div>
+
+
+    <!-- PROGRESS -->
+    <div
+        id="audioProgress"
+        class="audio-progress"
+    >
+
+        <div
+            id="audioProgressBar"
+            class="audio-progress-bar"
+        ></div>
+
+    </div>
+
+
+    <!-- AUDIO CONTROLS -->
+    <div class="audio-controls">
+
+
+        <!-- START RECORDING -->
+        <button
+            type="button"
+            id="startRecordButton"
+            class="audio-btn record-btn"
+            onclick="startRecording()"
+        >
+            🎙️
+            <span id="startRecordText">
+                பதிவு செய்யவும்
+            </span>
+        </button>
+
+
+        <!-- STOP RECORDING -->
+        <button
+            type="button"
+            id="stopRecordButton"
+            class="audio-btn stop-btn hidden"
+            onclick="stopRecording()"
+        >
+            ⏹
+            <span id="stopRecordText">
+                நிறுத்து
+            </span>
+        </button>
+
+
+        <!-- PLAY -->
+        <button
+            type="button"
+            id="playAudioButton"
+            class="audio-btn play-btn hidden"
+            onclick="toggleAudioPlayback()"
+        >
+            ▶
+            <span id="playAudioText">
+                Play
+            </span>
+        </button>
+
+
+        <!-- PAUSE -->
+        <button
+            type="button"
+            id="pauseAudioButton"
+            class="audio-btn pause-btn hidden"
+            onclick="pauseAudioPlayback()"
+        >
+            ⏸
+            <span>
+                Pause
+            </span>
+        </button>
+
+
+    </div>
+
+
+    <!-- AUDIO PREVIEW -->
+    <audio
+        id="audioPreview"
+        preload="metadata"
+    ></audio>
+
+
+</div>
+<!-- =====================================================
+     RULES
+     ===================================================== -->
+
+<div class="agreement-area">
+
+
+    <button
+        type="button"
+        id="rulesLink"
+        class="rules-link"
+        onclick="showRules()"
+    >
+        📜 விதிமுறைகளைப் படிக்க
+    </button>
+
+
+    <label class="check-row">
+
+        <input
+            id="agreeRules"
+            type="checkbox"
+        >
+
+        <span id="rulesAgreement">
+            விதிமுறைகளை ஏற்கிறேன்
+        </span>
+
+    </label>
+
+
+
+    <label class="check-row">
+
+        <input
+            id="muslimDeclaration"
+            type="checkbox"
+        >
+
+        <span id="muslimDeclarationText">
+            நான் முஸ்லிம் என்பதை உறுதிப்படுத்துகிறேன்
+        </span>
+
+    </label>
+
+</div>
+
+
+
+<!-- =====================================================
+     PAYMENT
+     ===================================================== -->
+
+<div class="payment-card">
+
+    <div class="payment-icon">
+        ₹
+    </div>
+
+
+    <div>
+
+        <strong id="registrationFeeTitle">
+            ₹1000 பதிவு கட்டணம்
+        </strong>
+
+        <p id="registrationFeeText">
+            ₹1000 செலுத்தி பதிவு செய்யுங்கள்
+        </p>
+
+    </div>
+
+</div>
+
+
+
+<button
+    type="button"
+    id="registrationPaymentButton"
+    class="primary-btn payment-btn"
+    onclick="startRegistrationPayment()"
+>
+    ₹1000
+    <span id="payRegisterText">
+        செலுத்தி பதிவு செய்யுங்கள்
+    </span>
+    →
+</button>
+
+
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SEARCH
+     ===================================================== -->
+
+<section
+    id="searchSection"
+    class="app-section"
+>
+
+<div class="form-card">
+
+    <h2 id="searchTitle">
+        தேடல்
+    </h2>
+
+
+    <div class="form-group">
+
+        <label id="searchGenderLabel">
+            பாலினம்
+        </label>
+
+
+        <select id="searchGender">
+
+            <option
+                value="female"
+                id="searchFemaleOption"
+            >
+                பெண்
+            </option>
+
+            <option
+                value="male"
+                id="searchMaleOption"
+            >
+                ஆண்
+            </option>
+
+        </select>
+
+    </div>
+
+
+
+    <div class="form-group">
+
+        <label id="searchStateLabel">
+            மாநிலம்
+        </label>
+
+        <select
+            id="searchState"
+            onchange="loadSearchDistricts()"
+        ></select>
+
+    </div>
+
+
+
+    <div class="form-group">
+
+        <label id="searchDistrictLabel">
+            மாவட்டம்
+        </label>
+
+        <select
+            id="searchDistrict"
+            onchange="loadSearchTaluks()"
+        ></select>
+
+    </div>
+
+
+
+    <div class="form-group">
+
+        <label id="searchTalukLabel">
+            வட்டம்
+        </label>
+
+        <select id="searchTaluk"></select>
+
+    </div>
+
+
+
+    <button
+        type="button"
+        class="primary-btn"
+        onclick="searchProfiles()"
+    >
+        🔎
+        <span id="searchButtonText">
+            தேடுங்கள்
+        </span>
+    </button>
+
+
+    <div
+        id="searchResults"
+        class="search-results"
+    ></div>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MY PROFILE
+     ===================================================== -->
+
+<section
+    id="profileSection"
+    class="app-section"
+>
+
+<div class="form-card">
+
+    <h2 id="myProfileTitle">
+        என் பதிவு
+    </h2>
+
+
+    <div
+        id="profileCard"
+        class="profile-card"
+    >
+
+        <p id="noProfileText">
+            இன்னும் பதிவு செய்யப்படவில்லை.
+        </p>
+
+    </div>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     RULES MODAL
+     ===================================================== -->
+
+<div
+    id="rulesModal"
+    class="modal hidden"
+>
+
+    <div class="modal-box">
+
+        <button
+            type="button"
+            class="modal-close"
+            onclick="closeRules()"
+        >
+            ✕
+        </button>
+
+
+        <h2 id="rulesModalTitle">
+            📜 SKR NikKah விதிமுறைகள்
+        </h2>
+
+
+        <div
+            id="rulesContent"
+            class="rules-content"
+        ></div>
+
+
+        <button
+            type="button"
+            class="primary-btn"
+            onclick="closeRules()"
+        >
+            <span id="rulesCloseText">
+                ✓ மூடு
+            </span>
+        </button>
+
+    </div>
+
+</div>
+
+
+
+</div>
+
+
+<button
+    type="button"
+    onclick="showAdminLogin()"
+    class="primary-btn"
+>
+    🔐 Admin Login
+</button>
+
+
+<!-- =====================================================
+     ADMIN LOGIN
+===================================================== -->
+
+<section id="adminLoginSection" style="display:none;">
+
+    <div class="section-heading">
+        <span>🔐</span>
+        <span>Admin Login</span>
+    </div>
+
+    <div class="form-group">
+        <label for="adminEmail">
+            Admin Email
+        </label>
+
+        <input
+            id="adminEmail"
+            type="email"
+            placeholder="Admin Email"
+            autocomplete="username"
+        >
+    </div>
+
+    <div class="form-group">
+        <label for="adminPassword">
+            Password
+        </label>
+
+        <input
+            id="adminPassword"
+            type="password"
+            placeholder="Password"
+            autocomplete="current-password"
+        >
+    </div>
+
+    <button
+        type="button"
+        class="primary-btn"
+        onclick="adminLogin()"
+    >
+        🔐 Login
+    </button>
+
+    <p
+        id="adminLoginMessage"
+        style="margin-top:15px;"
+    ></p>
+
+</section>
+
+
+<!-- =====================================================
+     SCRIPTS
+     location.js FIRST
+     main.js SECOND
+     ===================================================== -->
+<!-- SKR NikKah JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="location.js"></script>
+<script src="main.js"></script>
+
+</body>
+
+</html>
