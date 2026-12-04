@@ -1,5524 +1,3848 @@
-/* =========================================================
-   SKR NikKah - MAIN.JS
-   PART 1 / 2
-   ========================================================= */
-
-
-// =====================================================
-// SUPABASE CONNECTION
-// =====================================================
-
+console.log("SKR main.js loaded successfully");
 const SUPABASE_URL = "https://aikuuqfsyoektgiowrne.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable_QnBhfoSE7fK9vBovThfaKQ_KeB29vBu";
-    
-  
-const supabaseClient =
-    supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_PUBLISHABLE_KEY
-    );
-    
-console.log("✅ Supabase connected");
+
+const supabaseClient = supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+);
 
 const PROFILE_KEY = "skrNikkahProfile";
 const LANGUAGE_KEY = "skrNikkahLanguage";
 
+let currentEditingProfileId = null;
 
 let currentLanguage =
     localStorage.getItem(LANGUAGE_KEY) || "ta";
-    
-    let recordedAudioDuration = 0;
 
-
+let recordedAudioDuration = 0;
 
 /* =========================================================
-   LANGUAGE TEXT
+   Southern NikKah - MAIN.JS
+   PART 1: INITIAL SETUP + LANGUAGE + LOCATION
    ========================================================= */
+
+"use strict";
+
+/* ---------------------------------------------------------
+   1. BASIC SETTINGS
+--------------------------------------------------------- */
+
+const $ = (id) => document.getElementById(id);
+
+/* ---------------------------------------------------------
+   2. COMMON HELPERS
+--------------------------------------------------------- */
+
+
+function setVisible(element, visible) {
+    if (!element) return;
+
+    if (!visible) {
+        element.classList.add("hidden");
+        element.style.display = "none";
+        return;
+    }
+
+    element.classList.remove("hidden");
+
+    if (element.classList.contains("app-section")) {
+        element.style.display = "block";
+    }
+    else if (
+        element.id === "languageScreen" ||
+        element.id === "userTypeScreen"
+    ) {
+        element.style.display = "flex";
+    }
+    else {
+        element.style.display = "";
+    }
+}
+
+
+function    setText(id, value) {
+    const element = $(id);
+    if (element) element.textContent = value;
+}
+
+function setMessage(id, message, color = "") {
+    const element = $(id);
+    if (!element) return;
+
+    element.textContent = message;
+    element.style.color = color;
+}
+
+function resetSelect(selectId, placeholder) {
+    const select = $(selectId);
+    if (!select) return;
+
+    select.innerHTML = "";
+
+    const option = document.createElement("option");
+    option.value = "";
+    option.textContent = placeholder;
+
+    select.appendChild(option);
+}
+
+
+/* ---------------------------------------------------------
+   3. LANGUAGE SELECTION
+--------------------------------------------------------- */
 
 const languageText = {
 
-    /* =========================
-       TAMIL
-       ========================= */
+  ta: {
+        languageHeading: "உங்கள் மொழியைத் தேர்வு செய்யுங்கள்",
+        userTypeHeading: "ஏற்கனவே உறுப்பினரா? Login செய்யுங்கள்",
+        existingMember: "ஏற்கனவே உறுப்பினரா?",
+        newMember: "புதிய உறுப்பினரா?",
 
-    ta: {
+        tagline: "இனிய வாழ்க்கை • நல்ல இணை",
+        stepPersonal: "தனிப்பட்ட தகவல்",
+        stepEducation: "கல்வி & தொழில்",
+        stepFamily: "குடும்ப தகவல்",
+        stepMedia: "ஆடியோ & ஒப்புதல்",
 
-        tagline:
-            "இனிய வாழ்க்கை • நல்ல இணை",
+        menuHome: "முகப்பு",
+        menuRegister: "பதிவு",
+        menuSearch: "தேடல்",
+        menuProfile: "என் பதிவு",
+        feedbackMenuText: "கருத்துக்கள் & புகார்கள்",
 
-        registerTitle:
-            "பதிவு செய்யுங்கள்",
+        homeTitle: "உங்கள் வாழ்க்கை துணையை இன்று கண்டுபிடியுங்கள்",
+        homeDescription: "நம்பகமான முஸ்லிம் திருமண தளம்",
+        homeRegisterButton: "பதிவு செய்யுங்கள்",
 
-        registerSubtitle:
-            "உங்கள் வாழ்க்கையின் புதிய அத்தியாயம் இங்கே தொடங்குகிறது...",
+        memberLoginTitle: "ஏற்கனவே உறுப்பினரா? Login செய்யுங்கள்",
+        memberLoginPhoneLabel: "கைபேசி எண்",
+        memberLoginPhonePlaceholder: "10 இலக்க மொபைல் எண்",
+        memberLoginPasswordLabel: "கடவுச்சொல்",
+        memberLoginPasswordPlaceholder: "கடவுச்சொல்",
+        memberLoginButton: "உறுப்பினர் Login",
 
-        nameLabel:
-            "பெயர்",
+        registerTitle: "பதிவு செய்யுங்கள்",
+        registerSubtitle: "உங்கள் வாழ்க்கையின் புதிய அத்தியாயம் இங்கே தொடங்குகிறது...",
 
-        namePlaceholder:
-            "உங்கள் பெயரை உள்ளிடுங்கள்",
+        nameLabel: "பெயர்",
+        namePlaceholder: "பெயர்",
+        genderLabel: "பாலினம்",
+        maleText: "ஆண்",
+        femaleText: "பெண்",
+        ageLabel: "வயது (18 - 80)",
+        agePlaceholder: "வயது (18 - 80)",
+        ageHelp: "18 முதல் 80 வயதிற்குள் மட்டும்",
 
-        genderLabel:
-            "பாலினம்",
+     complexion: "நிறம்",
+    selectComplexion: "தேர்வு செய்யவும்",
+    fair: "சிவப்பு",
+    medium: "மாநிறம்",
+    dark: "கருப்பு",
+        height: "உயரம்",
+        selectHeight: "உயரத்தை தேர்வு செய்யவும்",
+        weight: "எடை",
+        selectWeight: "எடையை தேர்வு செய்யவும்",
 
-        male:
-            "ஆண்",
+        stateLabel: "மாநிலம்",
+        districtLabel: "மாவட்டம்",
+        talukLabel: "வட்டம்",
+        motherTongueLabel: "தாய்மொழி",
+        statePlaceholder: "மாநிலத்தை தேர்வு செய்யவும்",
+        districtPlaceholder: "மாவட்டத்தை தேர்வு செய்யவும்",
+        talukPlaceholder: "வட்டத்தை தேர்வு செய்யவும்",
+        motherTonguePlaceholder: "தாய்மொழியை தேர்வு செய்யவும்",
 
-        female:
-            "பெண்",
+        educationLabel: "படிப்பு",
+        educationSchool: "பள்ளி",
+        educationHigherSecondary: "மேல்நிலைப்பள்ளி",
+        educationDiploma: "டிப்ளமோ",
+        educationUG: "இளங்கலை",
+        educationPG: "முதுகலை",
+        educationProfessional: "தொழில்முறை படிப்பு",
+        educationOther: "மற்றவை",
 
-        ageLabel:
-            "வயது",
+        occupationLabel: "வேலை / தொழில்",
+        occupationPlaceholder: "வேலை / தொழில்",
+        monthlyIncomeLabel: "மாத வருமானம்",
+        monthlyIncomePlaceholder: "மாத வருமானம்",
 
-        agePlaceholder:
-            "வயது (18 - 80)",
+        ownHouseLabel: "சொந்த வீடு இருக்கிறதா?",
+        ownHouseSelect: "தேர்வு செய்யவும்",
+        ownHouseYes: "ஆம்",
+        ownHouseNo: "இல்லை",
+        ownHouseCountLabel: "எத்தனை சொந்த வீடுகள்?",
 
-        ageHelp:
-            "18 முதல் 80 வயதிற்குள் மட்டும்",
-            
-            complexion: "நிறம்",
-height: "உயரம்",
-weight: "எடை",
-selectComplexion: "நிறத்தை தேர்வு செய்யவும்",
-selectHeight: "உயரத்தை தேர்வு செய்யவும்",
-selectWeight: "எடையை தேர்வு செய்யவும்",
-fair: "வெளிர்",
-medium: "மாநிறம்",
-dark: "கருமை",
+        familyInfoTitle: "குடும்ப தகவல்",
+        motherNameLabel: "தாய் பெயர்",
+        motherNamePlaceholder: "தாய் பெயர்",
+        fatherNameLabel: "தந்தை பெயர்",
+        fatherNamePlaceholder: "தந்தை பெயர்",
 
-        stateLabel:
-            "மாநிலம்",
+        phoneTitle: "கைபேசி சரிபார்ப்பு",
+        phoneLabel: "கைபேசி எண்ணை உள்ளிடுங்கள்",
+        phonePlaceholder: "10 இலக்க மொபைல் எண்",
+        sendOtpButton: "OTP அனுப்பு",
+        otpLabel: "OTP எண்ணை உள்ளிடுங்கள்",
+        otpPlaceholder: "6 இலக்க OTP",
+        verifyOtpButton: "OTP சரிபார்க்கவும்",
 
-        districtLabel:
-            "மாவட்டம்",
+        passwordLabel: "கடவுச்சொல் உருவாக்கவும்",
+        passwordPlaceholder: "கடவுச்சொல் உருவாக்கவும்",
+        confirmPasswordLabel: "கடவுச்சொல்லை உறுதிப்படுத்தவும்",
+        confirmPasswordPlaceholder: "மீண்டும் கடவுச்சொல் உள்ளிடவும்",
 
-        talukLabel:
-            "வட்டம்",
+        audioTitle: "ஆடியோ அறிமுகம்",
+        audioDescription: "அதிகபட்சம் 50 வினாடிகள்",
+        recordingText: "பதிவு செய்யப்படுகிறது...",
+        startRecordText: "பதிவு செய்யவும்",
+        stopRecordText: "நிறுத்து",
+        playAudioText: "Play",
+        pauseAudioText: "Pause",
 
-        motherTongueLabel:
-            "தாய்மொழி",
+        rulesLink: "விதிமுறைகளைப் படிக்க",
+        rulesAgreement: "விதிமுறைகளை ஏற்கிறேன்",
+        muslimDeclarationText: "நான் முஸ்லிம் என்பதை உறுதிப்படுத்துகிறேன்",
+        freeRegisterButton: "இலவசமாக பதிவு செய்யுங்கள்",
+        registering: "பதிவு செய்கிறது...",
 
-        stepEducation:
-            "கல்வி & தொழில்",
+        searchTitle: "தேடல்",
+        searchGenderLabel: "பாலினம்",
+        searchFemaleOption: "பெண்",
+        searchMaleOption: "ஆண்",
+        searchStateLabel: "மாநிலம்",
+        searchDistrictLabel: "மாவட்டம்",
+        searchTalukLabel: "வட்டம்",
+        searchButtonText: "தேடுங்கள்",
 
-        educationLabel:
-            "படிப்பு",
+        myProfileTitle: "என் பதிவு",
+        noProfileText: "இன்னும் பதிவு செய்யப்படவில்லை.",
 
-        educationOptions: {
-            school: "பள்ளி",
-            higherSecondary: "மேல்நிலைப்பள்ளி",
-            diploma: "டிப்ளமோ",
-            ug: "இளங்கலை",
-            pg: "முதுகலை",
-            professional: "தொழில்முறை படிப்பு",
-            other: "மற்றவை"
-        },
-        
         feedbackTitle: "கருத்துக்கள் & புகார்கள்",
-feedbackDescription: "உங்கள் கருத்து அல்லது புகாரை எங்களுக்கு தெரிவிக்கலாம்.",
-feedbackLabel: "கருத்து / புகார்",
-feedbackPlaceholder: "உங்கள் கருத்து அல்லது புகாரை இங்கே எழுதுங்கள்...",
-submitFeedbackText: "சமர்ப்பிக்கவும்",
-feedbackMenuText: "கருத்துக்கள் & புகார்கள்",
+        feedbackDescription: "உங்கள் கருத்து அல்லது புகாரை எங்களுக்கு தெரிவிக்கலாம்.",
+        feedbackLabel: "கருத்து / புகார்",
+        feedbackPlaceholder: "உங்கள் கருத்து அல்லது புகாரை இங்கே எழுதுங்கள்...",
+        submitFeedbackText: "சமர்ப்பிக்கவும்",
 
-        occupationLabel:
-            "வேலை / தொழில்",
-            
-            monthlyIncomeLabel: "மாத வருமானம்",
-    ownHouseLabel: "சொந்த வீடு இருக்கிறதா?",
-    ownHouseSelect: "தேர்வு செய்யவும்",
-    ownHouseYes: "ஆம்",
-    ownHouseNo: "இல்லை",
-    ownHouseCountLabel: "எத்தனை சொந்த வீடுகள்?",
-
-        motherNameLabel:
-            "தாய் பெயர்",
-
-        fatherNameLabel:
-            "தந்தை பெயர்",
-
-        phoneTitle:
-            "கைபேசி சரிபார்ப்பு",
-
-        phoneLabel:
-            "கைபேசி எண்",
-
-        audioTitle:
-            "ஆடியோ அறிமுகம்",
-
-        audioDescription:
-            "அதிகபட்சம் 50 வினாடிகள்",
-
-        recordingText:
-            "பதிவு செய்யப்படுகிறது...",
-
-        startRecordText:
-            "பதிவு செய்யவும்",
-
-        stopRecordText:
-            "நிறுத்து",
-
-        playAudioText:
-            "Play",
-
-        rulesLink:
-            "📜 விதிமுறைகளைப் படிக்க",
-
-        rulesAgreement:
-            "விதிமுறைகளை ஏற்கிறேன்",
-
-        feeTitle:
-            "₹1000 பதிவு கட்டணம்",
-
-        feeText:
-            "₹1000 செலுத்தி பதிவு செய்யுங்கள்",
-
-        payRegisterText:
-            "செலுத்தி பதிவு செய்யுங்கள்",
-
-        homeTitle:
-            "உங்கள் வாழ்க்கை துணையை இன்று கண்டுபிடியுங்கள்",
-
-        homeDescription:
-            "நம்பகமான முஸ்லிம் திருமண தளம்",
-
-        homeRegisterButton:
-            "பதிவு செய்யுங்கள்",
-
-        menuHome:
-            "முகப்பு",
-
-        menuRegister:
-            "பதிவு",
-
-        menuSearch:
-            "தேடல்",
-
-        menuProfile:
-            "என் பதிவு",
-
-        searchTitle:
-            "தேடல்",
-
-        searchGenderLabel:
-            "பாலினம்",
-
-        searchStateLabel:
-            "மாநிலம்",
-
-        searchDistrictLabel:
-            "மாவட்டம்",
-
-        searchTalukLabel:
-            "வட்டம்",
-
-        searchButtonText:
-            "தேடுங்கள்",
-
-        profileTitle:
-            "என் பதிவு",
-
-        select:
-            "தேர்வு செய்யவும்",
-
-        selectDistrict:
-            "மாவட்டத்தை தேர்வு செய்யவும்",
-
-        selectTaluk:
-            "வட்டத்தை தேர்வு செய்யவும்",
-
-        stepFamily:
-            "குடும்ப தகவல்",
-
-        noProfile:
-            "இன்னும் பதிவு செய்யப்படவில்லை."
+        rulesModalTitle: "Southern NikKah விதிமுறைகள்",
+        rulesCloseText: "மூடு"
     },
 
 
-    /* =========================
-       MALAYALAM
-       ========================= */
+    /* ================= MALAYALAM ================= */
 
     ml: {
+        languageHeading: "നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക",
+        userTypeHeading: "നിങ്ങൾ ഇതിനകം അംഗമാണോ? ലോഗിൻ ചെയ്യുക",
+        existingMember: "നിലവിലുള്ള അംഗം",
+        newMember: "പുതിയ അംഗം",
 
-        tagline:
-            "സന്തോഷകരമായ ജീവിതം • നല്ലൊരു പങ്കാളി",
+        tagline: "സന്തോഷകരമായ ജീവിതം • നല്ല പങ്കാളി",
+        stepPersonal: "വ്യക്തിഗത വിവരങ്ങൾ",
+        stepEducation: "വിദ്യാഭ്യാസം & തൊഴിൽ",
+        stepFamily: "കുടുംബ വിവരങ്ങൾ",
+        stepMedia: "ഓഡിയോ & സമ്മതം",
 
-        registerTitle:
-            "രജിസ്റ്റർ ചെയ്യുക",
+        menuHome: "ഹോം",
+        menuRegister: "രജിസ്ട്രേഷൻ",
+        menuSearch: "തിരയുക",
+        menuProfile: "എന്റെ പ്രൊഫൈൽ",
+        feedbackMenuText: "അഭിപ്രായങ്ങൾ & പരാതികൾ",
 
-        registerSubtitle:
-            "നിങ്ങളുടെ ജീവിതത്തിലെ പുതിയ അധ്യായം ഇവിടെ ആരംഭിക്കുന്നു...",
+        homeTitle: "നിങ്ങളുടെ ജീവിത പങ്കാളിയെ ഇന്ന് കണ്ടെത്തൂ",
+        homeDescription: "വിശ്വസനീയമായ മുസ്ലിം വിവാഹ പ്ലാറ്റ്ഫോം",
+        homeRegisterButton: "രജിസ്റ്റർ ചെയ്യുക",
 
-        nameLabel:
-            "പേര്",
+        memberLoginTitle: "നിലവിലുള്ള അംഗമാണോ? ലോഗിൻ ചെയ്യുക",
+        memberLoginPhoneLabel: "മൊബൈൽ നമ്പർ",
+        memberLoginPhonePlaceholder: "10 അക്ക മൊബൈൽ നമ്പർ",
+        memberLoginPasswordLabel: "പാസ്‌വേഡ്",
+        memberLoginPasswordPlaceholder: "പാസ്‌വേഡ്",
+        memberLoginButton: "അംഗ ലോഗിൻ",
 
-        namePlaceholder:
-            "നിങ്ങളുടെ പേര് നൽകുക",
+        registerTitle: "രജിസ്റ്റർ ചെയ്യുക",
+        registerSubtitle: "നിങ്ങളുടെ ജീവിതത്തിലെ പുതിയ അധ്യായം ഇവിടെ ആരംഭിക്കുന്നു...",
 
-        genderLabel:
-            "ലിംഗം",
+        nameLabel: "പേര്",
+        namePlaceholder: "പേര്",
+        genderLabel: "ലിംഗം",
+        maleText: "പുരുഷൻ",
+        femaleText: "സ്ത്രീ",
+        ageLabel: "പ്രായം (18 - 80)",
+        agePlaceholder: "പ്രായം (18 - 80)",
+        ageHelp: "18 മുതൽ 80 വയസ്സ് വരെ",
 
-        male:
-            "പുരുഷൻ",
+        complexion: "ചർമ്മനിറം",
+        selectComplexion: "തിരഞ്ഞെടുക്കുക",
+        fair: "വെളുത്ത നിറം",
+        medium: "ഇടത്തരം നിറം",
+        dark: "ഇരുണ്ട നിറം",
+        height: "ഉയരം",
+        selectHeight: "ഉയരം തിരഞ്ഞെടുക്കുക",
+        weight: "ഭാരം",
+        selectWeight: "ഭാരം തിരഞ്ഞെടുക്കുക",
 
-        female:
-            "സ്ത്രീ",
+        stateLabel: "സംസ്ഥാനം",
+        districtLabel: "ജില്ല",
+        talukLabel: "താലൂക്ക്",
+        motherTongueLabel: "മാതൃഭാഷ",
+        statePlaceholder: "സംസ്ഥാനം തിരഞ്ഞെടുക്കുക",
+        districtPlaceholder: "ജില്ല തിരഞ്ഞെടുക്കുക",
+        talukPlaceholder: "താലൂക്ക് തിരഞ്ഞെടുക്കുക",
+        motherTonguePlaceholder: "മാതൃഭാഷ തിരഞ്ഞെടുക്കുക",
 
-        ageLabel:
-            "പ്രായം",
+        educationLabel: "വിദ്യാഭ്യാസം",
+        educationSchool: "സ്കൂൾ",
+        educationHigherSecondary: "ഹയർ സെക്കൻഡറി",
+        educationDiploma: "ഡിപ്ലോമ",
+        educationUG: "ബിരുദം",
+        educationPG: "ബിരുദാനന്തര ബിരുദം",
+        educationProfessional: "പ്രൊഫഷണൽ പഠനം",
+        educationOther: "മറ്റുള്ളവ",
 
-        agePlaceholder:
-            "പ്രായം (18 - 80)",
-
-        ageHelp:
-            "18 മുതൽ 80 വയസ്സ് വരെ മാത്രം",
-            
-            complexion: "നിറം",
-height: "ഉയരം",
-weight: "ഭാരം",
-selectComplexion: "നിറം തിരഞ്ഞെടുക്കുക",
-selectHeight: "ഉയരം തിരഞ്ഞെടുക്കുക",
-selectWeight: "ഭാരം തിരഞ്ഞെടുക്കുക",
-fair: "വെളുപ്പ്",
-medium: "ഇടത്തരം",
-dark: "കറുപ്പ്",
-
-        stateLabel:
-            "സംസ്ഥാനം",
-
-        districtLabel:
-            "ജില്ല",
-
-        talukLabel:
-            "താലൂക്ക്",
-
-        motherTongueLabel:
-            "മാതൃഭാഷ",
-
-        stepEducation:
-            "വിദ്യാഭ്യാസം & തൊഴിൽ",
-
-        educationLabel:
-            "വിദ്യാഭ്യാസം",
-
-        educationOptions: {
-            school: "സ്കൂൾ",
-            higherSecondary: "ഹയർ സെക്കൻഡറി",
-            diploma: "ഡിപ്ലോമ",
-            ug: "ബിരുദം",
-            pg: "ബിരുദാനന്തര ബിരുദം",
-            professional: "പ്രൊഫഷണൽ പഠനം",
-            other: "മറ്റുള്ളവ"
-        },
-        
-        feedbackTitle: "അഭിപ്രായങ്ങളും പരാതികളും",
-feedbackDescription: "നിങ്ങളുടെ അഭിപ്രായമോ പരാതിയോ ഞങ്ങളെ അറിയിക്കാം.",
-feedbackLabel: "അഭിപ്രായം / പരാതി",
-feedbackPlaceholder: "നിങ്ങളുടെ അഭിപ്രായമോ പരാതിയോ ഇവിടെ എഴുതുക...",
-submitFeedbackText: "സമർപ്പിക്കുക",
-feedbackMenuText: "അഭിപ്രായങ്ങളും പരാതികളും",
-
-        occupationLabel:
-            "ജോലി / തൊഴിൽ",
-        
+        occupationLabel: "ജോലി / തൊഴിൽ",
+        occupationPlaceholder: "ജോലി / തൊഴിൽ",
         monthlyIncomeLabel: "പ്രതിമാസ വരുമാനം",
-    ownHouseLabel: "സ്വന്തമായി വീട് ഉണ്ടോ?",
-    ownHouseSelect: "തിരഞ്ഞെടുക്കുക",
-    ownHouseYes: "അതെ",
-    ownHouseNo: "ഇല്ല",
-    ownHouseCountLabel: "എത്ര സ്വന്തം വീടുകൾ?",
-        
-        motherNameLabel:
-            "അമ്മയുടെ പേര്",
+        monthlyIncomePlaceholder: "പ്രതിമാസ വരുമാനം",
 
-        fatherNameLabel:
-            "അച്ഛന്റെ പേര്",
+        ownHouseLabel: "സ്വന്തമായി വീടുണ്ടോ?",
+        ownHouseSelect: "തിരഞ്ഞെടുക്കുക",
+        ownHouseYes: "ഉണ്ട്",
+        ownHouseNo: "ഇല്ല",
+        ownHouseCountLabel: "എത്ര വീടുകളുണ്ട്?",
 
-        phoneTitle:
-            "മൊബൈൽ സ്ഥിരീകരണം",
+        familyInfoTitle: "കുടുംബ വിവരങ്ങൾ",
+        motherNameLabel: "അമ്മയുടെ പേര്",
+        motherNamePlaceholder: "അമ്മയുടെ പേര്",
+       fatherNameLabel: "വാപ്പയുടെ പേര്",
+fatherNamePlaceholder: "വാപ്പയുടെ പേര് ",
 
-        phoneLabel:
-            "മൊബൈൽ നമ്പർ",
+        phoneTitle: "മൊബൈൽ പരിശോധന",
+        phoneLabel: "മൊബൈൽ നമ്പർ നൽകുക",
+        phonePlaceholder: "10 അക്ക മൊബൈൽ നമ്പർ",
+        sendOtpButton: "OTP അയയ്ക്കുക",
+        otpLabel: "OTP നമ്പർ നൽകുക",
+        otpPlaceholder: "6 അക്ക OTP",
+        verifyOtpButton: "OTP പരിശോധിക്കുക",
 
-        audioTitle:
-            "ഓഡിയോ പരിചയം",
+        passwordLabel: "പാസ്‌വേഡ് സൃഷ്ടിക്കുക",
+        passwordPlaceholder: "പാസ്‌വേഡ് സൃഷ്ടിക്കുക",
+        confirmPasswordLabel: "പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക",
+        confirmPasswordPlaceholder: "പാസ്‌വേഡ് വീണ്ടും നൽകുക",
 
-        audioDescription:
-            "പരമാവധി 50 സെക്കൻഡ്",
+        audioTitle: "ഓഡിയോ പരിചയം",
+        audioDescription: "പരമാവധി 50 സെക്കൻഡ്",
+        recordingText: "റെക്കോർഡ് ചെയ്യുന്നു...",
+        startRecordText: "റെക്കോർഡ് ചെയ്യുക",
+        stopRecordText: "നിർത്തുക",
+        playAudioText: "പ്ലേ",
+        pauseAudioText: "താൽക്കാലികമായി നിർത്തുക",
 
-        recordingText:
-            "റെക്കോർഡ് ചെയ്യുന്നു...",
+        rulesLink: "നിയമങ്ങൾ വായിക്കുക",
+        rulesAgreement: "നിയമങ്ങൾ അംഗീകരിക്കുന്നു",
+        muslimDeclarationText: "ഞാൻ മുസ്ലിമാണെന്ന് സ്ഥിരീകരിക്കുന്നു",
+        freeRegisterButton: "സൗജന്യമായി രജിസ്റ്റർ ചെയ്യുക",
+        registering: "രജിസ്റ്റർ ചെയ്യുന്നു...",
 
-        startRecordText:
-            "റെക്കോർഡ് ചെയ്യുക",
+        searchTitle: "തിരയുക",
+        searchGenderLabel: "ലിംഗം",
+        searchFemaleOption: "സ്ത്രീ",
+        searchMaleOption: "പുരുഷൻ",
+        searchStateLabel: "സംസ്ഥാനം",
+        searchDistrictLabel: "ജില്ല",
+        searchTalukLabel: "താലൂക്ക്",
+        searchButtonText: "തിരയുക",
 
-        stopRecordText:
-            "നിർത്തുക",
+        myProfileTitle: "എന്റെ പ്രൊഫൈൽ",
+        noProfileText: "ഇതുവരെ രജിസ്റ്റർ ചെയ്തിട്ടില്ല.",
 
-        playAudioText:
-            "Play",
+        feedbackTitle: "അഭിപ്രായങ്ങൾ & പരാതികൾ",
+        feedbackDescription: "നിങ്ങളുടെ അഭിപ്രായമോ പരാതിയോ ഞങ്ങളെ അറിയിക്കുക.",
+        feedbackLabel: "അഭിപ്രായം / പരാതി",
+        feedbackPlaceholder: "നിങ്ങളുടെ അഭിപ്രായമോ പരാതിയോ ഇവിടെ എഴുതുക...",
+        submitFeedbackText: "സമർപ്പിക്കുക",
 
-        rulesLink:
-            "📜 നിയമങ്ങൾ വായിക്കുക",
-
-        rulesAgreement:
-            "നിയമങ്ങൾ അംഗീകരിക്കുന്നു",
-
-        feeTitle:
-            "₹1000 രജിസ്ട്രേഷൻ ഫീസ്",
-
-        feeText:
-            "₹1000 അടച്ച് രജിസ്റ്റർ ചെയ്യുക",
-
-        payRegisterText:
-            "അടച്ച് രജിസ്റ്റർ ചെയ്യുക",
-
-        homeTitle:
-            "നിങ്ങളുടെ ജീവിത പങ്കാളിയെ ഇന്ന് കണ്ടെത്തൂ",
-
-        homeDescription:
-            "വിശ്വസനീയമായ മുസ്ലിം മാട്രിമോണിയൽ പ്ലാറ്റ്ഫോം",
-
-        homeRegisterButton:
-            "രജിസ്റ്റർ ചെയ്യുക",
-
-        menuHome:
-            "ഹോം",
-
-        menuRegister:
-            "രജിസ്റ്റർ",
-
-        menuSearch:
-            "തിരയുക",
-
-        menuProfile:
-            "എന്റെ പ്രൊഫൈൽ",
-
-        searchTitle:
-            "തിരയുക",
-
-        searchGenderLabel:
-            "ലിംഗം",
-
-        searchStateLabel:
-            "സംസ്ഥാനം",
-
-        searchDistrictLabel:
-            "ജില്ല",
-
-        searchTalukLabel:
-            "താലൂക്ക്",
-
-        searchButtonText:
-            "തിരയുക",
-
-        profileTitle:
-            "എന്റെ പ്രൊഫൈൽ",
-
-        select:
-            "തിരഞ്ഞെടുക്കുക",
-
-        selectDistrict:
-            "ജില്ല തിരഞ്ഞെടുക്കുക",
-
-        selectTaluk:
-            "താലൂക്ക് തിരഞ്ഞെടുക്കുക",
-
-        stepFamily:
-            "കുടുംബ വിവരങ്ങൾ",
-
-        noProfile:
-            "ഇതുവരെ രജിസ്റ്റർ ചെയ്തിട്ടില്ല."
+        rulesModalTitle: "Southern NikKah നിയമങ്ങൾ",
+        rulesCloseText: "അടയ്ക്കുക"
     },
 
 
-    /* =========================
-       TELUGU
-       ========================= */
+    /* ================= TELUGU ================= */
 
     te: {
+        languageHeading: "మీ భాషను ఎంచుకోండి",
+        userTypeHeading: "మీరు ఇప్పటికే సభ్యులా? లాగిన్ చేయండి",
+        existingMember: "ఇప్పటికే సభ్యులా?",
+        newMember: "కొత్త సభ్యులా?",
 
-        tagline:
-            "మధురమైన జీవితం • మంచి భాగస్వామి",
+        tagline: "సంతోషకరమైన జీవితం • మంచి భాగస్వామి",
+        stepPersonal: "వ్యక్తిగత సమాచారం",
+        stepEducation: "విద్య & వృత్తి",
+        stepFamily: "కుటుంబ సమాచారం",
+        stepMedia: "ఆడియో & అంగీకారం",
 
-        registerTitle:
-            "నమోదు చేసుకోండి",
+        menuHome: "హోమ్",
+        menuRegister: "నమోదు",
+        menuSearch: "వెతకండి",
+        menuProfile: "నా ప్రొఫైల్",
+        feedbackMenuText: "అభిప్రాయాలు & ఫిర్యాదులు",
 
-        registerSubtitle:
-            "మీ జీవితంలోని కొత్త అధ్యాయం ఇక్కడ ప్రారంభమవుతుంది...",
+        homeTitle: "మీ జీవిత భాగస్వామిని ఈరోజే కనుగొనండి",
+        homeDescription: "నమ్మకమైన ముస్లిం వివాహ వేదిక",
+        homeRegisterButton: "నమోదు చేసుకోండి",
 
-        nameLabel:
-            "పేరు",
+        memberLoginTitle: "ఇప్పటికే సభ్యులా? లాగిన్ చేయండి",
+        memberLoginPhoneLabel: "మొబైల్ నంబర్",
+        memberLoginPhonePlaceholder: "10 అంకెల మొబైల్ నంబర్",
+        memberLoginPasswordLabel: "పాస్‌వర్డ్",
+        memberLoginPasswordPlaceholder: "పాస్‌వర్డ్",
+        memberLoginButton: "సభ్యుల లాగిన్",
 
-        namePlaceholder:
-            "మీ పేరును నమోదు చేయండి",
+        registerTitle: "నమోదు చేసుకోండి",
+        registerSubtitle: "మీ జీవితంలోని కొత్త అధ్యాయం ఇక్కడ ప్రారంభమవుతుంది...",
 
-        genderLabel:
-            "లింగం",
+        nameLabel: "పేరు",
+        namePlaceholder: "పేరు",
+        genderLabel: "లింగం",
+        maleText: "పురుషుడు",
+        femaleText: "స్త్రీ",
+        ageLabel: "వయస్సు (18 - 80)",
+        agePlaceholder: "వయస్సు (18 - 80)",
+        ageHelp: "18 నుండి 80 సంవత్సరాల మధ్య",
 
-        male:
-            "పురుషుడు",
+        complexion: "చర్మ రంగు",
+        selectComplexion: "ఎంచుకోండి",
+        fair: "తెలుపు",
+        medium: "మధ్యస్థ రంగు",
+        dark: "నలుపు",
+        height: "ఎత్తు",
+        selectHeight: "ఎత్తును ఎంచుకోండి",
+        weight: "బరువు",
+        selectWeight: "బరువును ఎంచుకోండి",
 
-        female:
-            "స్త్రీ",
+        stateLabel: "రాష్ట్రం",
+        districtLabel: "జిల్లా",
+        talukLabel: "తాలూకా",
+        motherTongueLabel: "మాతృభాష",
+        statePlaceholder: "రాష్ట్రాన్ని ఎంచుకోండి",
+        districtPlaceholder: "జిల్లాను ఎంచుకోండి",
+        talukPlaceholder: "తాలూకాను ఎంచుకోండి",
+        motherTonguePlaceholder: "మాతృభాషను ఎంచుకోండి",
 
-        ageLabel:
-            "వయస్సు",
+        educationLabel: "విద్య",
+        educationSchool: "పాఠశాల",
+        educationHigherSecondary: "హయ్యర్ సెకండరీ",
+        educationDiploma: "డిప్లొమా",
+        educationUG: "డిగ్రీ",
+        educationPG: "పోస్ట్ గ్రాడ్యుయేషన్",
+        educationProfessional: "వృత్తిపరమైన విద్య",
+        educationOther: "ఇతరాలు",
 
-        agePlaceholder:
-            "వయస్సు (18 - 80)",
+        occupationLabel: "ఉద్యోగం / వృత్తి",
+        occupationPlaceholder: "ఉద్యోగం / వృత్తి",
+        monthlyIncomeLabel: "నెలవారీ ఆదాయం",
+        monthlyIncomePlaceholder: "నెలవారీ ఆదాయం",
 
-        ageHelp:
-            "18 నుండి 80 సంవత్సరాల మధ్య మాత్రమే",
-            
-            
-            complexion: "చర్మవర్ణం",
-height: "ఎత్తు",
-weight: "బరువు",
-selectComplexion: "చర్మవర్ణాన్ని ఎంచుకోండి",
-selectHeight: "ఎత్తును ఎంచుకోండి",
-selectWeight: "బరువును ఎంచుకోండి",
-fair: "తెలుపు",
-medium: "మధ్యస్థం",
-dark: "నలుపు",
+        ownHouseLabel: "సొంత ఇల్లు ఉందా?",
+        ownHouseSelect: "ఎంచుకోండి",
+        ownHouseYes: "అవును",
+        ownHouseNo: "కాదు",
+        ownHouseCountLabel: "ఎన్ని సొంత ఇళ్లు?",
 
-        stateLabel:
-            "రాష్ట్రం",
+        familyInfoTitle: "కుటుంబ సమాచారం",
+        motherNameLabel: "తల్లి పేరు",
+        motherNamePlaceholder: "తల్లి పేరు",
+        fatherNameLabel: "తండ్రి పేరు",
+        fatherNamePlaceholder: "తండ్రి పేరు",
 
-        districtLabel:
-            "జిల్లా",
+        phoneTitle: "మొబైల్ ధృవీకరణ",
+        phoneLabel: "మొబైల్ నంబర్ నమోదు చేయండి",
+        phonePlaceholder: "10 అంకెల మొబైల్ నంబర్",
+        sendOtpButton: "OTP పంపండి",
+        otpLabel: "OTP నమోదు చేయండి",
+        otpPlaceholder: "6 అంకెల OTP",
+        verifyOtpButton: "OTP ధృవీకరించండి",
 
-        talukLabel:
-            "మండలం",
+        passwordLabel: "పాస్‌వర్డ్ సృష్టించండి",
+        passwordPlaceholder: "పాస్‌వర్డ్ సృష్టించండి",
+        confirmPasswordLabel: "పాస్‌వర్డ్ నిర్ధారించండి",
+        confirmPasswordPlaceholder: "మళ్లీ పాస్‌వర్డ్ నమోదు చేయండి",
 
-        motherTongueLabel:
-            "మాతృభాష",
+        audioTitle: "ఆడియో పరిచయం",
+        audioDescription: "గరిష్టంగా 50 సెకన్లు",
+        recordingText: "రికార్డింగ్ జరుగుతోంది...",
+        startRecordText: "రికార్డ్ చేయండి",
+        stopRecordText: "ఆపండి",
+        playAudioText: "ప్లే",
+        pauseAudioText: "పాజ్",
 
-        stepEducation:
-            "విద్య & వృత్తి",
+        rulesLink: "నియమాలను చదవండి",
+        rulesAgreement: "నియమాలను అంగీకరిస్తున్నాను",
+        muslimDeclarationText: "నేను ముస్లింనని ధృవీకరిస్తున్నాను",
+        freeRegisterButton: "ఉచితంగా నమోదు చేసుకోండి",
+        registering: "నమోదు జరుగుతోంది...",
 
-        educationLabel:
-            "విద్య",
+        searchTitle: "వెతకండి",
+        searchGenderLabel: "లింగం",
+        searchFemaleOption: "స్త్రీ",
+        searchMaleOption: "పురుషుడు",
+        searchStateLabel: "రాష్ట్రం",
+        searchDistrictLabel: "జిల్లా",
+        searchTalukLabel: "తాలూకా",
+        searchButtonText: "వెతకండి",
 
-        educationOptions: {
-            school: "పాఠశాల",
-            higherSecondary: "ఉన్నత పాఠశాల",
-            diploma: "డిప్లొమా",
-            ug: "డిగ్రీ",
-            pg: "పోస్ట్ గ్రాడ్యుయేషన్",
-            professional: "వృత్తిపరమైన విద్య",
-            other: "ఇతరాలు"
-        },
-        
+        myProfileTitle: "నా ప్రొఫైల్",
+        noProfileText: "ఇంకా నమోదు చేయబడలేదు.",
+
         feedbackTitle: "అభిప్రాయాలు & ఫిర్యాదులు",
-feedbackDescription: "మీ అభిప్రాయం లేదా ఫిర్యాదును మాకు తెలియజేయవచ్చు.",
-feedbackLabel: "అభిప్రాయం / ఫిర్యాదు",
-feedbackPlaceholder: "మీ అభిప్రాయం లేదా ఫిర్యాదును ఇక్కడ రాయండి...",
-submitFeedbackText: "సమర్పించండి",
-feedbackMenuText: "అభిప్రాయాలు & ఫిర్యాదులు",
+        feedbackDescription: "మీ అభిప్రాయం లేదా ఫిర్యాదును మాకు తెలియజేయండి.",
+        feedbackLabel: "అభిప్రాయం / ఫిర్యాదు",
+        feedbackPlaceholder: "మీ అభిప్రాయం లేదా ఫిర్యాదును ఇక్కడ రాయండి...",
+        submitFeedbackText: "సమర్పించండి",
 
-        occupationLabel:
-            "ఉద్యోగం / వృత్తి",
-            
-            monthlyIncomeLabel: "నెలవారీ ఆదాయం",
-    ownHouseLabel: "సొంత ఇల్లు ఉందా?",
-    ownHouseSelect: "ఎంచుకోండి",
-    ownHouseYes: "అవును",
-    ownHouseNo: "కాదు",
-    ownHouseCountLabel: "ఎన్ని సొంత ఇళ్లు ఉన్నాయి?",
-
-        motherNameLabel:
-            "తల్లి పేరు",
-
-        fatherNameLabel:
-            "తండ్రి పేరు",
-
-        phoneTitle:
-            "మొబైల్ ధృవీకరణ",
-
-        phoneLabel:
-            "మొబైల్ నంబర్",
-
-        audioTitle:
-            "ఆడియో పరిచయం",
-
-        audioDescription:
-            "గరిష్టంగా 50 సెకన్లు",
-
-        recordingText:
-            "రికార్డింగ్ జరుగుతోంది...",
-
-        startRecordText:
-            "రికార్డ్ చేయండి",
-
-        stopRecordText:
-            "ఆపండి",
-
-        playAudioText:
-            "Play",
-
-        rulesLink:
-            "📜 నియమాలను చదవండి",
-
-        rulesAgreement:
-            "నియమాలను అంగీకరిస్తున్నాను",
-
-        feeTitle:
-            "₹1000 నమోదు ఫీజు",
-
-        feeText:
-            "₹1000 చెల్లించి నమోదు చేసుకోండి",
-
-        payRegisterText:
-            "చెల్లించి నమోదు చేసుకోండి",
-
-        homeTitle:
-            "మీ జీవిత భాగస్వామిని ఈరోజే కనుగొనండి",
-
-        homeDescription:
-            "విశ్వసనీయమైన ముస్లిం మ్యాట్రిమోనియల్ ప్లాట్‌ఫారమ్",
-
-        homeRegisterButton:
-            "నమోదు చేసుకోండి",
-
-        menuHome:
-            "హోమ్",
-
-        menuRegister:
-            "నమోదు",
-
-        menuSearch:
-            "వెతకండి",
-
-        menuProfile:
-            "నా ప్రొఫైల్",
-
-        searchTitle:
-            "వెతకండి",
-
-        searchGenderLabel:
-            "లింగం",
-
-        searchStateLabel:
-            "రాష్ట్రం",
-
-        searchDistrictLabel:
-            "జిల్లా",
-
-        searchTalukLabel:
-            "మండలం",
-
-        searchButtonText:
-            "వెతకండి",
-
-        profileTitle:
-            "నా ప్రొఫైల్",
-
-        select:
-            "ఎంచుకోండి",
-
-        selectDistrict:
-            "జిల్లాను ఎంచుకోండి",
-
-        selectTaluk:
-            "మండలాన్ని ఎంచుకోండి",
-
-        stepFamily:
-            "కుటుంబ వివరాలు",
-
-        noProfile:
-            "ఇంకా నమోదు చేయలేదు."
+        rulesModalTitle: "Southern NikKah నియమాలు",
+        rulesCloseText: "మూసివేయండి"
     },
 
 
-    /* =========================
-       KANNADA
-       ========================= */
+    /* ================= KANNADA ================= */
 
     kn: {
+        languageHeading: "ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+        userTypeHeading: "ನೀವು ಈಗಾಗಲೇ ಸದಸ್ಯರೇ? ಲಾಗಿನ್ ಮಾಡಿ",
+        existingMember: "ಈಗಾಗಲೇ ಸದಸ್ಯರೇ?",
+        newMember: "ಹೊಸ ಸದಸ್ಯರೇ?",
 
-        tagline:
-            "ಸುಂದರ ಜೀವನ • ಉತ್ತಮ ಸಂಗಾತಿ",
+        tagline: "ಸಂತೋಷದ ಜೀವನ • ಉತ್ತಮ ಸಂಗಾತಿ",
+        stepPersonal: "ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ",
+        stepEducation: "ಶಿಕ್ಷಣ & ಉದ್ಯೋಗ",
+        stepFamily: "ಕುಟುಂಬದ ಮಾಹಿತಿ",
+        stepMedia: "ಆಡಿಯೋ & ಒಪ್ಪಿಗೆ",
 
-        registerTitle:
-            "ನೋಂದಣಿ ಮಾಡಿ",
+        menuHome: "ಮುಖಪುಟ",
+        menuRegister: "ನೋಂದಣಿ",
+        menuSearch: "ಹುಡುಕಿ",
+        menuProfile: "ನನ್ನ ಪ್ರೊಫೈಲ್",
+        feedbackMenuText: "ಅಭಿಪ್ರಾಯಗಳು & ದೂರುಗಳು",
 
-        registerSubtitle:
-            "ನಿಮ್ಮ ಜೀವನದ ಹೊಸ ಅಧ್ಯಾಯ ಇಲ್ಲಿ ಆರಂಭವಾಗುತ್ತದೆ...",
+        homeTitle: "ನಿಮ್ಮ ಜೀವನ ಸಂಗಾತಿಯನ್ನು ಇಂದೇ ಕಂಡುಕೊಳ್ಳಿ",
+        homeDescription: "ವಿಶ್ವಾಸಾರ್ಹ ಮುಸ್ಲಿಂ ವಿವಾಹ ವೇದಿಕೆ",
+        homeRegisterButton: "ನೋಂದಣಿ ಮಾಡಿ",
 
-        nameLabel:
-            "ಹೆಸರು",
+        memberLoginTitle: "ಈಗಾಗಲೇ ಸದಸ್ಯರೇ? ಲಾಗಿನ್ ಮಾಡಿ",
+        memberLoginPhoneLabel: "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+        memberLoginPhonePlaceholder: "10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+        memberLoginPasswordLabel: "ಪಾಸ್‌ವರ್ಡ್",
+        memberLoginPasswordPlaceholder: "ಪಾಸ್‌ವರ್ಡ್",
+        memberLoginButton: "ಸದಸ್ಯರ ಲಾಗಿನ್",
 
-        namePlaceholder:
-            "ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+        registerTitle: "ನೋಂದಣಿ ಮಾಡಿ",
+        registerSubtitle: "ನಿಮ್ಮ ಜೀವನದ ಹೊಸ ಅಧ್ಯಾಯ ಇಲ್ಲಿ ಪ್ರಾರಂಭವಾಗುತ್ತದೆ...",
 
-        genderLabel:
-            "ಲಿಂಗ",
+        nameLabel: "ಹೆಸರು",
+        namePlaceholder: "ಹೆಸರು",
+        genderLabel: "ಲಿಂಗ",
+        maleText: "ಪುರುಷ",
+        femaleText: "ಮಹಿಳೆ",
+        ageLabel: "ವಯಸ್ಸು (18 - 80)",
+        agePlaceholder: "ವಯಸ್ಸು (18 - 80)",
+        ageHelp: "18 ರಿಂದ 80 ವರ್ಷಗಳವರೆಗೆ",
 
-        male:
-            "ಪುರುಷ",
+        complexion: "ಚರ್ಮದ ಬಣ್ಣ",
+        selectComplexion: "ಆಯ್ಕೆಮಾಡಿ",
+        fair: "ತಿಳಿ ಬಣ್ಣ",
+        medium: "ಮಧ್ಯಮ ಬಣ್ಣ",
+        dark: "ಕಪ್ಪು",
+        height: "ಎತ್ತರ",
+        selectHeight: "ಎತ್ತರವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+        weight: "ತೂಕ",
+        selectWeight: "ತೂಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
 
-        female:
-            "ಮಹಿಳೆ",
+        stateLabel: "ರಾಜ್ಯ",
+        districtLabel: "ಜಿಲ್ಲೆ",
+        talukLabel: "ತಾಲೂಕು",
+        motherTongueLabel: "ಮಾತೃಭಾಷೆ",
+        statePlaceholder: "ರಾಜ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+        districtPlaceholder: "ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+        talukPlaceholder: "ತಾಲೂಕನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+        motherTonguePlaceholder: "ಮಾತೃಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
 
-        ageLabel:
-            "ವಯಸ್ಸು",
+        educationLabel: "ಶಿಕ್ಷಣ",
+        educationSchool: "ಶಾಲೆ",
+        educationHigherSecondary: "ಹೈಯರ್ ಸೆಕೆಂಡರಿ",
+        educationDiploma: "ಡಿಪ್ಲೊಮಾ",
+        educationUG: "ಪದವಿ",
+        educationPG: "ಸ್ನಾತಕೋತ್ತರ ಪದವಿ",
+        educationProfessional: "ವೃತ್ತಿಪರ ಶಿಕ್ಷಣ",
+        educationOther: "ಇತರೆ",
 
-        agePlaceholder:
-            "ವಯಸ್ಸು (18 - 80)",
+        occupationLabel: "ಉದ್ಯೋಗ / ವೃತ್ತಿ",
+        occupationPlaceholder: "ಉದ್ಯೋಗ / ವೃತ್ತಿ",
+        monthlyIncomeLabel: "ಮಾಸಿಕ ಆದಾಯ",
+        monthlyIncomePlaceholder: "ಮಾಸಿಕ ಆದಾಯ",
 
-        ageHelp:
-            "18 ರಿಂದ 80 ವರ್ಷಗಳ ನಡುವೆ ಮಾತ್ರ",
-            
-            
-            complexion: "ಬಣ್ಣ",
-    height: "ಎತ್ತರ",
-    weight: "ತೂಕ",
-    selectComplexion: "ಬಣ್ಣವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
-    selectHeight: "ಎತ್ತರವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
-    selectWeight: "ತೂಕವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
-    fair: "ತಿಳಿ",
-    medium: "ಮಧ್ಯಮ",
-    dark: "ಕಪ್ಪು",
+        ownHouseLabel: "ಸ್ವಂತ ಮನೆ ಇದೆಯೇ?",
+        ownHouseSelect: "ಆಯ್ಕೆಮಾಡಿ",
+        ownHouseYes: "ಹೌದು",
+        ownHouseNo: "ಇಲ್ಲ",
+        ownHouseCountLabel: "ಎಷ್ಟು ಸ್ವಂತ ಮನೆಗಳಿವೆ?",
 
-        stateLabel:
-            "ರಾಜ್ಯ",
+        familyInfoTitle: "ಕುಟುಂಬದ ಮಾಹಿತಿ",
+        motherNameLabel: "ತಾಯಿಯ ಹೆಸರು",
+        motherNamePlaceholder: "ತಾಯಿಯ ಹೆಸರು",
+        fatherNameLabel: "ತಂದೆಯ ಹೆಸರು",
+        fatherNamePlaceholder: "ತಂದೆಯ ಹೆಸರು",
 
-        districtLabel:
-            "ಜಿಲ್ಲೆ",
+        phoneTitle: "ಮೊಬೈಲ್ ಪರಿಶೀಲನೆ",
+        phoneLabel: "ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ",
+        phonePlaceholder: "10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
+        sendOtpButton: "OTP ಕಳುಹಿಸಿ",
+        otpLabel: "OTP ನಮೂದಿಸಿ",
+        otpPlaceholder: "6 ಅಂಕಿಯ OTP",
+        verifyOtpButton: "OTP ಪರಿಶೀಲಿಸಿ",
 
-        talukLabel:
-            "ತಾಲೂಕು",
+        passwordLabel: "ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸಿ",
+        passwordPlaceholder: "ಪಾಸ್‌ವರ್ಡ್ ರಚಿಸಿ",
+        confirmPasswordLabel: "ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ",
+        confirmPasswordPlaceholder: "ಮತ್ತೆ ಪಾಸ್‌ವರ್ಡ್ ನಮೂದಿಸಿ",
 
-        motherTongueLabel:
-            "ಮಾತೃಭಾಷೆ",
+        audioTitle: "ಆಡಿಯೋ ಪರಿಚಯ",
+        audioDescription: "ಗರಿಷ್ಠ 50 ಸೆಕೆಂಡುಗಳು",
+        recordingText: "ರೆಕಾರ್ಡ್ ಆಗುತ್ತಿದೆ...",
+        startRecordText: "ರೆಕಾರ್ಡ್ ಮಾಡಿ",
+        stopRecordText: "ನಿಲ್ಲಿಸಿ",
+        playAudioText: "ಪ್ಲೇ",
+        pauseAudioText: "ವಿರಾಮ",
 
-        stepEducation:
-            "ಶಿಕ್ಷಣ & ಉದ್ಯೋಗ",
+        rulesLink: "ನಿಯಮಗಳನ್ನು ಓದಿ",
+        rulesAgreement: "ನಿಯಮಗಳನ್ನು ಒಪ್ಪುತ್ತೇನೆ",
+        muslimDeclarationText: "ನಾನು ಮುಸ್ಲಿಂ ಎಂದು ದೃಢೀಕರಿಸುತ್ತೇನೆ",
+        freeRegisterButton: "ಉಚಿತವಾಗಿ ನೋಂದಣಿ ಮಾಡಿ",
+        registering: "ನೋಂದಣಿ ಆಗುತ್ತಿದೆ...",
 
-        educationLabel:
-            "ಶಿಕ್ಷಣ",
+        searchTitle: "ಹುಡುಕಿ",
+        searchGenderLabel: "ಲಿಂಗ",
+        searchFemaleOption: "ಮಹಿಳೆ",
+        searchMaleOption: "ಪುರುಷ",
+        searchStateLabel: "ರಾಜ್ಯ",
+        searchDistrictLabel: "ಜಿಲ್ಲೆ",
+        searchTalukLabel: "ತಾಲೂಕು",
+        searchButtonText: "ಹುಡುಕಿ",
 
-        educationOptions: {
-            school: "ಶಾಲೆ",
-            higherSecondary: "ಹೈಸ್ಕೂಲ್",
-            diploma: "ಡಿಪ್ಲೊಮಾ",
-            ug: "ಪದವಿ",
-            pg: "ಸ್ನಾತಕೋತ್ತರ ಪದವಿ",
-            professional: "ವೃತ್ತಿಪರ ಶಿಕ್ಷಣ",
-            other: "ಇತರೆ"
-        },
-        
+        myProfileTitle: "ನನ್ನ ಪ್ರೊಫೈಲ್",
+        noProfileText: "ಇನ್ನೂ ನೋಂದಣಿ ಮಾಡಿಲ್ಲ.",
+
         feedbackTitle: "ಅಭಿಪ್ರಾಯಗಳು & ದೂರುಗಳು",
-    feedbackDescription: "ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಅಥವಾ ದೂರನ್ನು ನಮಗೆ ತಿಳಿಸಬಹುದು.",
-    feedbackLabel: "ಅಭಿಪ್ರಾಯ / ದೂರು",
-    feedbackPlaceholder: "ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಅಥವಾ ದೂರನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ...",
-    submitFeedbackText: "ಸಲ್ಲಿಸಿ",
-    feedbackMenuText: "ಅಭಿಪ್ರಾಯಗಳು & ದೂರುಗಳು",
+        feedbackDescription: "ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಅಥವಾ ದೂರನ್ನು ನಮಗೆ ತಿಳಿಸಿ.",
+        feedbackLabel: "ಅಭಿಪ್ರಾಯ / ದೂರು",
+        feedbackPlaceholder: "ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಅಥವಾ ದೂರನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ...",
+        submitFeedbackText: "ಸಲ್ಲಿಸಿ",
 
-        occupationLabel:
-            "ಉದ್ಯೋಗ / ವೃತ್ತಿ",
-            
-            monthlyIncomeLabel: "ಮಾಸಿಕ ಆದಾಯ",
-    ownHouseLabel: "ಸ್ವಂತ ಮನೆ ಇದೆಯೇ?",
-    ownHouseSelect: "ಆಯ್ಕೆಮಾಡಿ",
-    ownHouseYes: "ಹೌದು",
-    ownHouseNo: "ಇಲ್ಲ",
-    ownHouseCountLabel: "ಎಷ್ಟು ಸ್ವಂತ ಮನೆಗಳಿವೆ?",
-
-        motherNameLabel:
-            "ತಾಯಿಯ ಹೆಸರು",
-
-        fatherNameLabel:
-            "ತಂದೆಯ ಹೆಸರು",
-
-        phoneTitle:
-            "ಮೊಬೈಲ್ ಪರಿಶೀಲನೆ",
-
-        phoneLabel:
-            "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ",
-
-        audioTitle:
-            "ಆಡಿಯೋ ಪರಿಚಯ",
-
-        audioDescription:
-            "ಗರಿಷ್ಠ 50 ಸೆಕೆಂಡುಗಳು",
-
-        recordingText:
-            "ರೆಕಾರ್ಡಿಂಗ್ ನಡೆಯುತ್ತಿದೆ...",
-
-        startRecordText:
-            "ರೆಕಾರ್ಡ್ ಮಾಡಿ",
-
-        stopRecordText:
-            "ನಿಲ್ಲಿಸಿ",
-
-        playAudioText:
-            "Play",
-
-        rulesLink:
-            "📜 ನಿಯಮಗಳನ್ನು ಓದಿ",
-
-        rulesAgreement:
-            "ನಿಯಮಗಳನ್ನು ಒಪ್ಪುತ್ತೇನೆ",
-
-        feeTitle:
-            "₹1000 ನೋಂದಣಿ ಶುಲ್ಕ",
-
-        feeText:
-            "₹1000 ಪಾವತಿಸಿ ನೋಂದಣಿ ಮಾಡಿ",
-
-        payRegisterText:
-            "ಪಾವತಿಸಿ ನೋಂದಣಿ ಮಾಡಿ",
-
-        homeTitle:
-            "ನಿಮ್ಮ ಜೀವನ ಸಂಗಾತಿಯನ್ನು ಇಂದು ಕಂಡುಕೊಳ್ಳಿ",
-
-        homeDescription:
-            "ವಿಶ್ವಾಸಾರ್ಹ ಮುಸ್ಲಿಂ ಮ್ಯಾಟ್ರಿಮೋನಿಯಲ್ ವೇದಿಕೆ",
-
-        homeRegisterButton:
-            "ನೋಂದಣಿ ಮಾಡಿ",
-
-        menuHome:
-            "ಮುಖಪುಟ",
-
-        menuRegister:
-            "ನೋಂದಣಿ",
-
-        menuSearch:
-            "ಹುಡುಕು",
-
-        menuProfile:
-            "ನನ್ನ ಪ್ರೊಫೈಲ್",
-
-        searchTitle:
-            "ಹುಡುಕು",
-
-        searchGenderLabel:
-            "ಲಿಂಗ",
-
-        searchStateLabel:
-            "ರಾಜ್ಯ",
-
-        searchDistrictLabel:
-            "ಜಿಲ್ಲೆ",
-
-        searchTalukLabel:
-            "ತಾಲೂಕು",
-
-        searchButtonText:
-            "ಹುಡುಕು",
-
-        profileTitle:
-            "ನನ್ನ ಪ್ರೊಫೈல்",
-
-        select:
-            "ಆಯ್ಕೆಮಾಡಿ",
-
-        selectDistrict:
-            "ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
-
-        selectTaluk:
-            "ತಾಲೂಕನ್ನು ಆಯ್ಕೆಮಾಡಿ",
-
-        stepFamily:
-            "ಕುಟುಂಬದ ವಿವರಗಳು",
-
-        noProfile:
-            "ಇನ್ನೂ ನೋಂದಣಿ ಮಾಡಲಾಗಿಲ್ಲ."
+        rulesModalTitle: "Southern NikKah ನಿಯಮಗಳು",
+        rulesCloseText: "ಮುಚ್ಚಿ"
     }
-};
 
-/* =========================================================
-   RULES DATA
-   ========================================================= */
-
-const rulesTextData = {
-
-    ta: {
-
-        title:
-            "📜 SKR NikKah விதிமுறைகள்",
-
-        close:
-            "✓ மூடு",
-
-        rules: [
-
-            [
-                "1. சரியான தகவல்கள்",
-                "பதிவு செய்யும் போது உங்கள் உண்மையான மற்றும் சரியான தகவல்களை மட்டுமே வழங்க வேண்டும்."
-            ],
-
-            [
-                "2. புகைப்படம்",
-                "பதிவேற்றும் புகைப்படம் உங்களுடையதாகவும் பொருத்தமானதாகவும் இருக்க வேண்டும்."
-            ],
-
-            [
-                "3. தவறான தகவல்கள்",
-                "போலியான பெயர், வயது, தொழில் அல்லது வேறு தவறான தகவல்களை வழங்கக்கூடாது."
-            ],
-
-            [
-                "4. மற்ற உறுப்பினர்களுக்கு மரியாதை",
-                "மற்ற உறுப்பினர்களை தொந்தரவு செய்தல் அல்லது தவறாக பயன்படுத்துதல் அனுமதிக்கப்படாது."
-            ],
-
-            [
-                "5. Contact Number",
-                "Contact Number பெறுவது paid feature ஆகும். Contact details-ஐ தவறாக பயன்படுத்தக்கூடாது."
-            ],
-
-            [
-                "6. Admin Approval",
-                "Registration முடிந்த உடனே profile பொதுவாக காட்டப்படாது. Admin approval கிடைத்த பிறகே profile activate செய்யப்படும்."
-            ],
-
-            [
-                "7. Profile பாதுகாப்பு",
-                "மற்ற உறுப்பினர்களின் profile தகவல்களை அவர்களின் அனுமதியின்றி பகிரக்கூடாது."
-            ],
-
-            [
-                "8. Account நடவடிக்கை",
-                "விதிமுறைகளை மீறும் profile-ஐ Admin review செய்து suspend அல்லது remove செய்யலாம்."
-            ],
-
-            [
-                "9. Acceptance",
-                "Registration செய்வதன் மூலம் மேலே உள்ள விதிமுறைகளை படித்து புரிந்துகொண்டு ஏற்றுக்கொள்கிறீர்கள்."
-            ]
-        ]
-    },
-
-
-    ml: {
-
-        title:
-            "📜 SKR NikKah നിയമങ്ങൾ",
-
-        close:
-            "✓ അടയ്ക്കുക",
-
-        rules: [
-
-            [
-                "1. ശരിയായ വിവരങ്ങൾ",
-                "രജിസ്റ്റർ ചെയ്യുമ്പോൾ നിങ്ങളുടെ യഥാർത്ഥവും ശരിയായതുമായ വിവരങ്ങൾ മാത്രം നൽകണം."
-            ],
-
-            [
-                "2. ഫോട്ടോ",
-                "അപ്‌ലോഡ് ചെയ്യുന്ന ഫോട്ടോ നിങ്ങളുടേതും അനുയോജ്യവുമായിരിക്കണം."
-            ],
-
-            [
-                "3. തെറ്റായ വിവരങ്ങൾ",
-                "വ്യാജ പേര്, വയസ്സ്, ജോലി അല്ലെങ്കിൽ തെറ്റായ വിവരങ്ങൾ നൽകാൻ പാടില്ല."
-            ],
-
-            [
-                "4. മറ്റ് അംഗങ്ങളോടുള്ള ബഹുമാനം",
-                "മറ്റ് അംഗങ്ങളെ ശല്യപ്പെടുത്തുകയോ അപമാനിക്കുകയോ ദുരുപയോഗം ചെയ്യുകയോ അനുവദനീയമല്ല."
-            ],
-
-            [
-                "5. Contact Number",
-                "Contact Number ലഭിക്കുന്നത് paid feature ആണ്. Contact details ദുരുപയോഗം ചെയ്യരുത്."
-            ],
-
-            [
-                "6. Admin Approval",
-                "Registration കഴിഞ്ഞ ഉടൻ profile പൊതുവായി കാണിക്കില്ല. Admin approval ലഭിച്ചതിന് ശേഷമേ profile activate ചെയ്യൂ."
-            ],
-
-            [
-                "7. Profile സുരക്ഷ",
-                "മറ്റ് അംഗങ്ങളുടെ profile വിവരങ്ങൾ അവരുടെ അനുമതിയില്ലാതെ പങ്കിടരുത്."
-            ],
-
-            [
-                "8. Account നടപടി",
-                "നിയമങ്ങൾ ലംഘിക്കുന്ന profile Admin review ചെയ്ത് suspend അല്ലെങ്കിൽ remove ചെയ്യാം."
-            ],
-
-            [
-                "9. Acceptance",
-                "Registration ചെയ്യുന്നതിലൂടെ മുകളിലുള്ള നിയമങ്ങൾ വായിച്ച് മനസ്സിലാക്കി അംഗീകരിക്കുന്നു."
-            ]
-        ]
-    },
-
-
-    te: {
-
-        title:
-            "📜 SKR NikKah నియమాలు",
-
-        close:
-            "✓ మూసివేయి",
-
-        rules: [
-
-            [
-                "1. సరైన సమాచారం",
-                "నమోదు చేసేటప్పుడు మీ నిజమైన మరియు సరైన సమాచారాన్ని మాత్రమే ఇవ్వాలి."
-            ],
-
-            [
-                "2. ఫోటో",
-                "అప్‌లోడ్ చేసే ఫోటో మీది మరియు తగినదిగా ఉండాలి."
-            ],
-
-            [
-                "3. తప్పుడు సమాచారం",
-                "నకిలీ పేరు, వయస్సు, ఉద్యోగం లేదా ఇతర తప్పుడు సమాచారాన్ని ఇవ్వకూడదు."
-            ],
-
-            [
-                "4. ఇతర సభ్యులకు గౌరవం",
-                "ఇతర సభ్యులను వేధించడం లేదా దుర్వినియోగం చేయడం అనుమతించబడదు."
-            ],
-
-            [
-                "5. Contact Number",
-                "Contact Number పొందడం paid feature. Contact details ను దుర్వినియోగం చేయకూడదు."
-            ],
-
-            [
-                "6. Admin Approval",
-                "Registration పూర్తైన వెంటనే profile పబ్లిక్‌గా చూపించబడదు. Admin approval తర్వాత మాత్రమే profile activate అవుతుంది."
-            ],
-
-            [
-                "7. Profile భద్రత",
-                "ఇతర సభ్యుల profile సమాచారాన్ని వారి అనుమతి లేకుండా పంచకూడదు."
-            ],
-
-            [
-                "8. Account చర్య",
-                "నియమాలను ఉల్లంఘించే profile ను Admin review చేసి suspend లేదా remove చేయవచ్చు."
-            ],
-
-            [
-                "9. Acceptance",
-                "Registration చేయడం ద్వారా పై నియమాలను చదివి అర్థం చేసుకుని అంగీకరిస్తున్నారు."
-            ]
-        ]
-    },
-
-
-    kn: {
-
-        title:
-            "📜 SKR NikKah ನಿಯಮಗಳು",
-
-        close:
-            "✓ ಮುಚ್ಚಿ",
-
-        rules: [
-
-            [
-                "1. ಸರಿಯಾದ ಮಾಹಿತಿ",
-                "ನೋಂದಣಿ ಮಾಡುವಾಗ ನಿಮ್ಮ ನಿಜವಾದ ಮತ್ತು ಸರಿಯಾದ ಮಾಹಿತಿಯನ್ನು ಮಾತ್ರ ನೀಡಬೇಕು."
-            ],
-
-            [
-                "2. ಫೋಟೋ",
-                "ಅಪ್‌ಲೋಡ್ ಮಾಡುವ ಫೋಟೋ ನಿಮ್ಮದೇ ಆಗಿದ್ದು ಸೂಕ್ತವಾಗಿರಬೇಕು."
-            ],
-
-            [
-                "3. ತಪ್ಪು ಮಾಹಿತಿ",
-                "ನಕಲಿ ಹೆಸರು, ವಯಸ್ಸು, ಉದ್ಯೋಗ ಅಥವಾ ಇತರ ತಪ್ಪು ಮಾಹಿತಿಯನ್ನು ನೀಡಬಾರದು."
-            ],
-
-            [
-                "4. ಇತರ ಸದಸ್ಯರಿಗೆ ಗೌರವ",
-                "ಇತರ ಸದಸ್ಯರಿಗೆ ತೊಂದರೆ ನೀಡುವುದು ಅಥವಾ ದುರುಪಯೋಗಪಡಿಸಿಕೊಳ್ಳುವುದು ಅನುಮತಿಸಲಾಗುವುದಿಲ್ಲ."
-            ],
-
-            [
-                "5. Contact Number",
-                "Contact Number ಪಡೆಯುವುದು paid feature ಆಗಿದೆ. Contact details ಅನ್ನು ದುರುಪಯೋಗಪಡಿಸಿಕೊಳ್ಳಬಾರದು."
-            ],
-
-            [
-                "6. Admin Approval",
-                "Registration ಪೂರ್ಣಗೊಂಡ ತಕ್ಷಣ profile ಸಾರ್ವಜನಿಕವಾಗಿ ತೋರಿಸಲಾಗುವುದಿಲ್ಲ. Admin approval ನಂತರ ಮಾತ್ರ profile activate ಆಗುತ್ತದೆ."
-            ],
-
-            [
-                "7. Profile ಸುರಕ್ಷತೆ",
-                "ಇತರ ಸದಸ್ಯರ profile ಮಾಹಿತಿಯನ್ನು ಅವರ ಅನುಮತಿಯಿಲ್ಲದೆ ಹಂಚಿಕೊಳ್ಳಬಾರದು."
-            ],
-
-            [
-                "8. Account ಕ್ರಮ",
-                "ನಿಯಮಗಳನ್ನು ಉಲ್ಲಂಘಿಸುವ profile ಅನ್ನು Admin review ಮಾಡಿ suspend ಅಥವಾ remove ಮಾಡಬಹುದು."
-            ],
-
-            [
-                "9. Acceptance",
-                "Registration ಮಾಡುವ ಮೂಲಕ ಮೇಲಿನ ನಿಯಮಗಳನ್ನು ಓದಿ, ಅರ್ಥಮಾಡಿಕೊಂಡು ಒಪ್ಪಿಕೊಳ್ಳುತ್ತೀರಿ."
-            ]
-        ]
-    }
 };
 
 
-/* =========================================================
-   SHORTCUT
-   ========================================================= */
-
-function $(id) {
-
-    return document.getElementById(id);
-}
-
-
-/* =========================================================
-   ADD OPTION
-   ========================================================= */
-
-function addOption(
-    select,
-    value,
-    text
-) {
-
-    if (!select) return;
-
-    const option =
-        document.createElement(
-            "option"
-        );
-
-    option.value =
-        value;
-
-    option.textContent =
-        text;
-
-    select.appendChild(
-        option
-    );
-}
-
-
-/* =========================================================
-   SELECT LANGUAGE
-   ========================================================= */
-
-function selectLanguage(language) {
-    
-    console.log(
-        "Language button pressed:",
-        language
-    );
-    
-    
-    if (!languageText[language]) {
-        
-        console.error(
-            "❌ Invalid language:",
-            language
-        );
-        
-        return;
-    }
-    
-    
-    if (
-        !window.locationData ||
-        !window.locationData[language]
-    ) {
-        
-        console.error(
-            "❌ Location data missing for:",
-            language
-        );
-        
-        return;
-    }
-    
-    
-    /* -----------------------------------------
-       SET CURRENT LANGUAGE
-       ----------------------------------------- */
-    
-    currentLanguage =
-        language;
-    
-    
-    console.log(
-        "CURRENT LANGUAGE =",
-        currentLanguage
-    );
-    
-    
-    /* -----------------------------------------
-       SAVE LANGUAGE
-       ----------------------------------------- */
-    
-    localStorage.setItem(
-        LANGUAGE_KEY,
-        currentLanguage
-    );
-    
-    
-    /* -----------------------------------------
-       HIDE LANGUAGE SCREEN
-       ----------------------------------------- */
-    
-    const languageScreen =
-        $("languageScreen");
-    
-    
-    if (languageScreen) {
-        
-        languageScreen.style.display =
-            "none";
-    }
-    
-    
-    /* -----------------------------------------
-       SHOW MAIN APP
-       ----------------------------------------- */
-    
-    const mainApp =
-        $("mainApp");
-    
-    
-    if (!mainApp) {
-        
-        console.error(
-            "❌ mainApp not found"
-        );
-        
-        return;
-    }
-    
-    
-    mainApp.classList.remove(
-        "hidden"
-    );
-    
-    
-    mainApp.style.display =
-        "block";
-    
-    
-    /* -----------------------------------------
-       UPDATE ALL LANGUAGE TEXT
-       ----------------------------------------- */
-    
-    updateLanguageUI();
-    
-    
-
-    /* -----------------------------------------
-       LOAD LOCATION
-       ----------------------------------------- */
-    
-    loadStates();
-    
-    
-    /* -----------------------------------------
-       LOAD MOTHER TONGUE
-       ----------------------------------------- */
-    
-    loadMotherTongue();
-    
-    
-    /* -----------------------------------------
-       LOAD EDUCATION
-       ----------------------------------------- */
-    
-    if (
-        typeof loadEducation ===
-        "function"
-    ) {
-        
-        loadEducation();
-    }
-    
-    
-    /* -----------------------------------------
-       OPEN HOME
-       ----------------------------------------- */
-    
-    showHome();
-    
-    
-    console.log(
-        "Family language:",
-        currentLanguage
-    );
-    
-    
-    console.log(
-        "✅ Language selected:",
-        currentLanguage
-    );
-    
-    
-    console.log(
-        "✅ Main app opened"
-    );
-}
-
-
-
-/* =========================================================
-   CHANGE LANGUAGE
-   ========================================================= */
-
-function changeLanguage(language) {
-
-    selectLanguage(
-        language
-    );
-}
-
-
-/* =========================================================
-   UPDATE LANGUAGE UI
-   ========================================================= */
+/* =====================================================
+   UPDATE COMPLETE APP LANGUAGE
+===================================================== */
 
 function updateLanguageUI() {
 
     const text =
-        languageText[
-            currentLanguage
-        ];
-
-
-    if (!text) return;
-
-
-    document.documentElement.lang =
-        currentLanguage;
-
-
-    const textMap = {
-
-        tagline:
-            text.tagline,
-
-        registerTitle:
-            text.registerTitle,
-
-        registerSubtitle:
-            text.registerSubtitle,
-
-        nameLabel:
-            text.nameLabel,
-
-        genderLabel:
-            text.genderLabel,
-
-        ageLabel:
-            text.ageLabel,
-
-        ageHelp:
-            text.ageHelp,
-
-        stateLabel:
-            text.stateLabel,
-
-        districtLabel:
-            text.districtLabel,
-
-        talukLabel:
-            text.talukLabel,
-
-        motherTongueLabel:
-            text.motherTongueLabel,
-
-        educationLabel:
-            text.educationLabel,
-
-        occupationLabel:
-            text.occupationLabel,
+        languageText[currentLanguage] || languageText.ta;
         
-        monthlyIncomeLabel:
-    text.monthlyIncomeLabel,
+        $("state")?.options[0] && ($("state").options[0].textContent = text.statePlaceholder);
+$("district")?.options[0] && ($("district").options[0].textContent = text.districtPlaceholder);
+$("taluk")?.options[0] && ($("taluk").options[0].textContent = text.talukPlaceholder);
+
+$("searchState")?.options[0] && ($("searchState").options[0].textContent = text.statePlaceholder);
+
+$("searchDistrict")?.options[0] && ($("searchDistrict").options[0].textContent = text.districtPlaceholder);
+
+$("searchTaluk")?.options[0] && ($("searchTaluk").options[0].textContent = text.talukPlaceholder);
+
+    // Update text by matching HTML IDs
+    const idMap = {
+        languageHeading: "languageHeading",
+        userTypeHeading: "userTypeHeading",
+        tagline: "tagline",
+
+        stepPersonal: "stepPersonal",
+        stepEducation: "stepEducation",
+        stepFamily: "stepFamily",
+        stepMedia: "stepMedia",
+
+        menuHome: "menuHome",
+        menuRegister: "menuRegister",
+        menuSearch: "menuSearch",
+        menuProfile: "menuProfile",
+        feedbackMenuText: "feedbackMenuText",
+
+        homeTitle: "homeTitle",
+        homeDescription: "homeDescription",
+        homeRegisterButton: "homeRegisterButton",
+
+        memberLoginTitle: "memberLoginTitle",
+        memberLoginPhoneLabel: "memberLoginPhoneLabel",
+        memberLoginPasswordLabel: "memberLoginPasswordLabel",
+        memberLoginButton: "memberLoginButton",
+
+        registerTitle: "registerTitle",
+        registerSubtitle: "registerSubtitle",
+
+        nameLabel: "nameLabel",
+        genderLabel: "genderLabel",
+        maleText: "maleText",
+        femaleText: "femaleText",
+        ageLabel: "ageLabel",
+        ageHelp: "ageHelp",
+
+       
+        selectComplexion: "selectComplexion",
+        fair: "fair",
+        medium: "medium",
+        dark: "dark",
+       
+        selectHeight: "selectHeight",
+        
+        selectWeight: "selectWeight",
+
+        stateLabel: "stateLabel",
+        districtLabel: "districtLabel",
+        talukLabel: "talukLabel",
+        motherTongueLabel: "motherTongueLabel",
+
+        educationLabel: "educationLabel",
+        educationSchool: "educationSchool",
+        educationHigherSecondary: "educationHigherSecondary",
+        educationDiploma: "educationDiploma",
+        educationUG: "educationUG",
+        educationPG: "educationPG",
+        educationProfessional: "educationProfessional",
+        educationOther: "educationOther",
+
+        occupationLabel: "occupationLabel",
+        monthlyIncomeLabel: "monthlyIncomeLabel",
+
+        ownHouseLabel: "ownHouseLabel",
+        ownHouseSelect: "ownHouseSelect",
+        ownHouseYes: "ownHouseYes",
+        ownHouseNo: "ownHouseNo",
+        ownHouseCountLabel: "ownHouseCountLabel",
+
+        familyInfoTitle: "familyInfoTitle",
+        motherNameLabel: "motherNameLabel",
+        fatherNameLabel: "fatherNameLabel",
+
+        phoneTitle: "phoneTitle",
+        phoneLabel: "phoneLabel",
+        sendOtpButton: "sendOtpButton",
+        otpLabel: "otpLabel",
+        verifyOtpButton: "verifyOtpButton",
+
+        passwordLabel: "memberPasswordLabel",
+        confirmPasswordLabel: "confirmPasswordLabel",
+
+        audioTitle: "audioTitle",
+        audioDescription: "audioDescription",
+        recordingText: "recordingText",
+        startRecordText: "startRecordText",
+        stopRecordText: "stopRecordText",
+        playAudioText: "playAudioText",
+
+        rulesLink: "rulesLink",
+        rulesAgreement: "rulesAgreement",
+        muslimDeclarationText: "muslimDeclarationText",
+        freeRegisterButton: "registerButton",
+
+        searchTitle: "searchTitle",
+        searchGenderLabel: "searchGenderLabel",
+        searchFemaleOption: "searchFemaleOption",
+        searchMaleOption: "searchMaleOption",
+        searchStateLabel: "searchStateLabel",
+        searchDistrictLabel: "searchDistrictLabel",
+        searchTalukLabel: "searchTalukLabel",
+        searchButtonText: "searchButtonText",
+
+        myProfileTitle: "myProfileTitle",
+        noProfileText: "noProfileText",
+
+        feedbackTitle: "feedbackTitle",
+        feedbackDescription: "feedbackDescription",
+        feedbackLabel: "feedbackLabel",
+        submitFeedbackText: "submitFeedbackText",
+
+        rulesModalTitle: "rulesModalTitle",
+        rulesCloseText: "rulesCloseText",
+        
+        existingMember: "existingMemberText",
     
-    ownHouseLabel:
-    text.ownHouseLabel,
+    newMember: "newMemberText",
+    };
+
+    Object.entries(idMap).forEach(([key, id]) => {
+
+        const element = $(id);
+
+        if (element && text[key] !== undefined) {
     
-    ownHouseSelect:
-    text.ownHouseSelect,
+    if (key === "languageHeading") {
+        element.textContent = "Please Select the Language";
+    } else {
+        element.textContent = text[key];
+    }
     
-    ownHouseYes:
-    text.ownHouseYes,
+}
+        
+    });
     
-    ownHouseNo:
-    text.ownHouseNo,
+    setText("languageHeading", "Select Your Language");
     
-    ownHouseCountLabel:
-    text.ownHouseCountLabel,
+    
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.getAttribute("data-i18n");
+    
+    if (text[key] !== undefined) {
+        element.textContent = text[key];
+    }
+});
 
-        motherNameLabel:
-            text.motherNameLabel,
 
-        fatherNameLabel:
-            text.fatherNameLabel,
+    // Update input placeholders
+    const placeholderMap = {
+        memberLoginPhone: "memberLoginPhonePlaceholder",
+        memberLoginPassword: "memberLoginPasswordPlaceholder",
+        name: "namePlaceholder",
+        age: "agePlaceholder",
+        occupation: "occupationPlaceholder",
+        monthlyIncome: "monthlyIncomePlaceholder",
+        motherName: "motherNamePlaceholder",
+        fatherName: "fatherNamePlaceholder",
+        phone: "phonePlaceholder",
+        otp: "otpPlaceholder",
+        memberPassword: "passwordPlaceholder",
+        confirmPassword: "confirmPasswordPlaceholder",
+        feedbackText: "feedbackPlaceholder"
+    };
 
-        phoneTitle:
-            text.phoneTitle,
+    Object.entries(placeholderMap).forEach(([id, key]) => {
 
-        phoneLabel:
-            text.phoneLabel,
+        const element = $(id);
 
-        audioTitle:
-            text.audioTitle,
-
-        audioDescription:
-            text.audioDescription,
-
-        recordingText:
-            text.recordingText,
-
-        startRecordText:
-            text.startRecordText,
-
-        stopRecordText:
-            text.stopRecordText,
-            
-           playAudioText:
-            text.playAudioText,
-
-        rulesLink:
-            text.rulesLink,
-
-        rulesAgreement:
-            text.rulesAgreement,
-
-        registrationFeeTitle:
-            text.feeTitle,
-
-        registrationFeeText:
-            text.feeText,
-
-        payRegisterText:
-            text.payRegisterText,
-
-        homeTitle:
-            text.homeTitle,
-
-        homeDescription:
-            text.homeDescription,
-
-        homeRegisterButton:
-            text.homeRegisterButton,
-
-        menuHome:
-            text.menuHome,
-
-        menuRegister:
-            text.menuRegister,
-
-        menuSearch:
-            text.menuSearch,
-
-        menuProfile:
-            text.menuProfile,
-
-        searchTitle:
-            text.searchTitle,
-
-        searchGenderLabel:
-            text.searchGenderLabel,
-
-        searchStateLabel:
-            text.searchStateLabel,
-
-        searchDistrictLabel:
-            text.searchDistrictLabel,
-
-        searchTalukLabel:
-            text.searchTalukLabel,
-
-        searchButtonText:
-            text.searchButtonText,
-
-        myProfileTitle:
-            text.profileTitle,
-
-                noProfileText:
-            text.noProfile,
-            
-            stepFamily:
-            text.stepFamily,
-            
-            familyInfoTitle: text.stepFamily,
-            
-            feedbackTitle:
-    text.feedbackTitle,
-
-feedbackDescription:
-    text.feedbackDescription,
-
-feedbackLabel:
-    text.feedbackLabel,
-
-submitFeedbackText:
-    text.submitFeedbackText,
-
-feedbackMenuText:
-    text.feedbackMenuText,
-        };
-        
-        
-        Object.keys(
-            textMap
-        ).forEach(
-            function(id) {
-                
-                const element =
-                    $(id);
-                
-                if (element) {
-                    
-                    element.textContent =
-                        textMap[id];
-                }
-            }
-        );
-        
-        
-        /* =====================================================
-           PLACEHOLDERS
-           ===================================================== */
-        
-        if ($("name")) {
-            
-            $("name").placeholder =
-                text.namePlaceholder;
+        if (element && text[key] !== undefined) {
+            element.placeholder = text[key];
         }
-        
-        
-        if ($("age")) {
-            
-            $("age").placeholder =
-                text.agePlaceholder;
+    });
+
+
+    // Update select placeholders
+    const selectPlaceholders = {
+        state: "statePlaceholder",
+        district: "districtPlaceholder",
+        taluk: "talukPlaceholder",
+        motherTongue: "motherTonguePlaceholder",
+        searchState: "statePlaceholder",
+        searchDistrict: "districtPlaceholder",
+        searchTaluk: "talukPlaceholder"
+    };
+
+    Object.entries(selectPlaceholders).forEach(([id, key]) => {
+
+        const element = $(id);
+
+        if (
+            element &&
+            element.options.length > 0 &&
+            text[key] !== undefined
+        ) {
+            element.options[0].textContent = text[key];
         }
-        
-        
-     /* =====================================================
-   EDUCATION OPTIONS
-   ===================================================== */
+    });
 
-if (text.educationOptions) {
 
-    const educationOptions =
-        text.educationOptions;
+    // Update registration button safely
+    const registerButton = $("registerButton");
 
-    if ($("educationSchool")) {
-        $("educationSchool").textContent =
-            educationOptions.school;
+    if (registerButton && text.freeRegisterButton) {
+        registerButton.textContent = text.freeRegisterButton;
     }
 
-    if ($("educationHigherSecondary")) {
-        $("educationHigherSecondary").textContent =
-            educationOptions.higherSecondary;
+
+    // Refresh rules if modal is open
+    if (
+        $("rulesModal") &&
+        !$("rulesModal").classList.contains("hidden")
+    ) {
+        showRules();
     }
 
-    if ($("educationDiploma")) {
-        $("educationDiploma").textContent =
-            educationOptions.diploma;
-    }
-
-    if ($("educationUG")) {
-        $("educationUG").textContent =
-            educationOptions.ug;
-    }
-
-    if ($("educationPG")) {
-        $("educationPG").textContent =
-            educationOptions.pg;
-    }
-
-    if ($("educationProfessional")) {
-        $("educationProfessional").textContent =
-            educationOptions.professional;
-    }
-
-    if ($("educationOther")) {
-        $("educationOther").textContent =
-            educationOptions.other;
-    }
-}
-        
-        if ($("occupation")) {
-            
-            $("occupation").placeholder =
-                text.occupationLabel;
-        }
-        
-        const monthlyIncome =
-    $("monthlyIncome");
-
-if (monthlyIncome) {
-    monthlyIncome.placeholder =
-        text.monthlyIncomeLabel;
-}
-
-const occupation =
-    $("occupation");
-
-if (occupation) {
-    occupation.placeholder =
-        text.occupationLabel;
-}
-
-const feedbackText = $("feedbackText");
-
-if (feedbackText) {
-    feedbackText.placeholder =
-        text.feedbackPlaceholder;
-}
-
-const ownHouseCount =
-    $("ownHouseCount");
-
-if (ownHouseCount) {
-    ownHouseCount.placeholder =
-        currentLanguage === "ta" ?
-        "1" :
-        currentLanguage === "ml" ?
-        "1" :
-        currentLanguage === "te" ?
-        "1" :
-        "1";
-}
-        
-        
-        if ($("motherName")) {
-            
-            $("motherName").placeholder =
-                text.motherNameLabel;
-        }
-        
-        
-        if ($("fatherName")) {
-            
-            $("fatherName").placeholder =
-                text.fatherNameLabel;
-        }
-        
-        
-        if ($("phone")) {
-            
-            $("phone").placeholder =
-                text.phoneLabel;
-        }
-        
-        
-        /* =====================================================
-           GENDER
-           ===================================================== */
-        
-        if ($("maleText")) {
-            
-            $("maleText").textContent =
-                text.male;
-        }
-        
-        
-        if ($("femaleText")) {
-            
-            $("femaleText").textContent =
-                text.female;
-        }
-        
-        
-        /* =====================================================
-           ACTIVE LANGUAGE
-           ===================================================== */
-        
-        updateActiveLanguageButton();
-        
-        
-        /* =====================================================
-           MOTHER TONGUE
-           ===================================================== */
-        
-        loadMotherTongue();
-        
-        
-        /* =====================================================
-           RULES
-           ===================================================== */
-        
-        updateRulesLanguage();
-
-        
-        
-
-        
-        }
-
-
-
-/* =========================================================
-   ACTIVE LANGUAGE
-   ========================================================= */
-
-function updateActiveLanguageButton() {
-
-    document
-        .querySelectorAll(
-            ".language-btn"
-        )
-        .forEach(
-            function(button) {
-
-                button.classList.toggle(
-                    "active",
-                    button.dataset.language ===
-                    currentLanguage
-                );
-            }
-        );
+    console.log(
+        "App language updated:",
+        currentLanguage
+    );
 }
 
 
-/* =========================================================
-   HOME
-   ========================================================= */
+
+
+const languageNames = {
+    ta: "தமிழ்",
+    ml: "മലയാളം",
+    te: "తెలుగు",
+    kn: "ಕನ್ನಡ"
+};
+
+function selectLanguage(language) {
+    
+    console.log("SELECT LANGUAGE CLICKED:", language);
+    
+    if (!["ta", "ml", "te", "kn"].includes(language)) {
+        console.error("Invalid language:", language);
+        return;
+    }
+    
+    currentLanguage = language;
+    
+    localStorage.setItem(LANGUAGE_KEY, language);
+    
+    setVisible($("languageScreen"), false);
+    setVisible($("userTypeScreen"), true);
+    setVisible($("mainApp"), false);
+    
+    populateStateSelect("state");
+    populateStateSelect("searchState");
+    
+    const text = languageText[currentLanguage] || languageText.ta;
+    
+    resetSelect("district", text.districtPlaceholder);
+    resetSelect("taluk", text.talukPlaceholder);
+    resetSelect("searchDistrict", text.districtPlaceholder);
+    resetSelect("searchTaluk", text.talukPlaceholder);
+    
+    updateMotherTongue();
+    updateLanguageUI();
+    
+    console.log("Language selected:", language);
+}
+
+window.selectLanguage = selectLanguage;
+/* ---------------------------------------------------------
+   4. USER TYPE SCREEN
+--------------------------------------------------------- */
+
+window.showMemberLogin = function () {
+
+    setVisible($("userTypeScreen"), false);
+    setVisible($("mainApp"), true);
+
+    showOnlySection("registerSection");
+
+    setVisible($("memberLoginCard"), true);
+    setVisible($("newRegistrationForm"), false);
+
+    setMessage("memberLoginMessage", "");
+};
+
+
+window.showNewRegistration = function () {
+
+    setVisible($("userTypeScreen"), false);
+    setVisible($("mainApp"), true);
+
+    showOnlySection("registerSection");
+
+    setVisible($("memberLoginCard"), false);
+    setVisible($("newRegistrationForm"), true);
+};
+
+
+/* ---------------------------------------------------------
+   5. APP SECTION NAVIGATION
+--------------------------------------------------------- */
+
+function showOnlySection(sectionId) {
+
+    const sectionIds = [
+        "homeSection",
+        "registerSection",
+        "searchSection",
+        "profileSection",
+        "feedbackSection"
+    ];
+
+    sectionIds.forEach(id => {
+        setVisible($(id), id === sectionId);
+    });
+
+    // Toggle Menu Auto Close
+    const menu = $("sideMenu");
+
+    if (menu) {
+        menu.classList.remove("open");
+        setVisible(menu, false);
+    }
+}
+
 
 function showHome() {
 
-    closeMenu();
-
-    hideAllSections();
-
-
-    const section =
-        $("homeSection");
-
-
-    if (section) {
-
-        section.classList.add(
-            "active-section"
-        );
-
-        section.style.display =
-            "block";
-    }
+    setVisible($("mainApp"), true);
+    showOnlySection("homeSection");
 }
 
-
-/* =========================================================
-   REGISTRATION
-   ========================================================= */
 
 function showRegistration() {
 
-    closeMenu();
+    setVisible($("mainApp"), true);
 
-    hideAllSections();
+    showOnlySection("registerSection");
 
-
-    const section =
-        $("registerSection");
-
-
-    if (section) {
-
-        section.classList.add(
-            "active-section"
-        );
-
-        section.style.display =
-            "block";
-    }
-
-
-    loadStates();
-
-    loadMotherTongue();
+    setVisible($("memberLoginCard"), false);
+    setVisible($("newRegistrationForm"), true);
 }
 
-
-/* =========================================================
-   SEARCH
-   ========================================================= */
 
 function showSearch() {
 
-    closeMenu();
+    setVisible($("mainApp"), true);
+    showOnlySection("searchSection");
 
-    hideAllSections();
-
-
-    const section =
-        $("searchSection");
-
-
-    if (section) {
-
-        section.classList.add(
-            "active-section"
-        );
-
-        section.style.display =
-            "block";
-    }
-
-
-    loadSearchStates();
+    populateStateSelect("searchState");
 }
 
-function showFeedback() {
-
-    // எல்லா sections-ஐ hide செய்யவும்
-    document.querySelectorAll(".app-section").forEach(function(section) {
-        section.style.display = "none";
-    });
-
-    // Feedback section மட்டும் show செய்யவும்
-    const feedbackSection = document.getElementById("feedbackSection");
-
-    if (feedbackSection) {
-        feedbackSection.style.display = "block";
-    }
-
-    // Menu இருந்தால் close செய்யவும்
-    if (typeof closeMenu === "function") {
-        closeMenu();
-    }
-
-    console.log("✅ Feedback section opened");
-}
-
-
-// =====================================================
-// ADMIN LOGIN - SUPABASE
-// =====================================================
-
-async function adminLogin() {
-    
-    const email =
-        $("adminEmail")?.value.trim() || "";
-    
-    const password =
-        $("adminPassword")?.value || "";
-    
-    const message =
-        $("adminLoginMessage");
-    
-    if (!email || !password) {
-        
-        if (message) {
-            message.textContent =
-                "Email மற்றும் Password உள்ளிடவும்.";
-        }
-        
-        return;
-    }
-    
-    if (message) {
-        message.textContent = "Login செய்கிறது...";
-    }
-    
-    const { data, error } =
-    await supabaseClient.auth.signInWithPassword({
-        email: email,
-        password: password
-    });
-    
-  if (error) {
-    
-    console.error("Admin login error:", error);
-    
-    if (message) {
-        message.textContent =
-            "❌ " + error.message;
-    }
-    
-    return;
-}
-    
-    console.log("✅ Admin Supabase login success");
-    
-    if (message) {
-        message.textContent =
-            "✅ Admin Login வெற்றி!";
-    }
-    
-    const loginSection =
-        $("adminLoginSection");
-    
-    if (loginSection) {
-        loginSection.style.display = "none";
-    }
-    
-    const mainApp =
-        $("mainApp");
-    
-    if (mainApp) {
-        mainApp.style.display = "block";
-    }
-}   
-/* =========================================================
-   MY PROFILE
-   ========================================================= */
 
 function showMyProfile() {
 
-    closeMenu();
+    setVisible($("mainApp"), true);
+    showOnlySection("profileSection");
 
-    hideAllSections();
-
-
-    const section =
-        $("profileSection");
-
-
-    if (section) {
-
-        section.classList.add(
-            "active-section"
-        );
-
-        section.style.display =
-            "block";
+    if (typeof loadMyProfile === "function") {
+        loadMyProfile();
     }
-
-
-    loadSavedProfile();
 }
 
 
-/* =========================================================
-   HIDE ALL SECTIONS
-   ========================================================= */
+function showFeedback() {
 
-function hideAllSections() {
-
-    document
-        .querySelectorAll(
-            ".main-container .app-section"
-        )
-        .forEach(
-            function(section) {
-
-                section.classList.remove(
-                    "active-section"
-                );
-
-                section.style.display =
-                    "none";
-            }
-        );
+    setVisible($("mainApp"), true);
+    showOnlySection("feedbackSection");
 }
 
 
-/* =========================================================
-   SIDE MENU
-   ========================================================= */
 
 function toggleMenu() {
-
-    const menu =
-        $("sideMenu");
-
-
-    if (!menu) return;
-
-
-    menu.classList.toggle(
-        "open"
-    );
-}
-
-
-function closeMenu() {
-
-    const menu =
-        $("sideMenu");
-
-
-    if (!menu) return;
-
-
-    menu.classList.remove(
-        "open"
-    );
-}
-
-
-/* =========================================================
-   LOCATION - LOAD STATES
-   ========================================================= */
-
-function loadStates() {
-
-    const stateSelect =
-        $("state");
-
-    const districtSelect =
-        $("district");
-
-    const talukSelect =
-        $("taluk");
-
-
-    if (
-        !stateSelect ||
-        !districtSelect ||
-        !talukSelect
-    ) {
-
+    
+    const menu = $("sideMenu");
+    
+    if (!menu) {
+        console.error("sideMenu element not found");
         return;
     }
-
-
-    const languageData =
-        window.locationData &&
-        window.locationData[
-            currentLanguage
-        ];
-
-
-    if (
-        !languageData ||
-        !languageData.states
-    ) {
-
-        console.error(
-            "❌ Location data missing for:",
-            currentLanguage
-        );
-
-        return;
-    }
-
-
-    stateSelect.innerHTML =
-        "";
-
-    districtSelect.innerHTML =
-        "";
-
-    talukSelect.innerHTML =
-        "";
-
-
-    const stateKeys =
-        Object.keys(
-            languageData.states
-        );
-
-
-    stateKeys.forEach(
-        function(stateKey) {
-
-            const stateData =
-                languageData.states[
-                    stateKey
-                ];
-
-
-            addOption(
-                stateSelect,
-                stateKey,
-                stateData.name
-            );
-        }
-    );
-
-
-    /*
-       Tamil:
-       Tamil Nadu
-
-       Malayalam:
-       Kerala
-
-       Telugu:
-       Andhra Pradesh
-       Telangana
-
-       Kannada:
-       Karnataka
-    */
-
-    if (
-        stateKeys.length > 0
-    ) {
-
-        stateSelect.value =
-            stateKeys[0];
-
-        loadDistricts();
+    
+    if (menu.classList.contains("open")) {
+        
+        menu.classList.remove("open");
+        setVisible(menu, false);
+        
+    } else {
+        
+        setVisible(menu, true);
+        menu.classList.add("open");
+        
     }
 }
 
+window.toggleMenu = toggleMenu;
+/* ---------------------------------------------------------
+   6. GET LOCATION DATA
+--------------------------------------------------------- */
 
-/* =========================================================
-   LOCATION - LOAD DISTRICTS
-   ========================================================= */
-
-function loadDistricts() {
-
-    const stateSelect =
-        $("state");
-
-    const districtSelect =
-        $("district");
-
-    const talukSelect =
-        $("taluk");
-
-
-    if (
-        !stateSelect ||
-        !districtSelect ||
-        !talukSelect
-    ) return;
-
+function getAvailableStates() {
 
     const languageData =
-        window.locationData &&
-        window.locationData[
-            currentLanguage
-        ];
+        window.locationData?.[currentLanguage];
 
-
-    if (
-        !languageData ||
-        !languageData.states
-    ) return;
-
-
-    const stateData =
-        languageData.states[
-            stateSelect.value
-        ];
-
-
-    if (!stateData) return;
-
-
-    const text =
-        languageText[
-            currentLanguage
-        ];
-
-
-    districtSelect.innerHTML =
-        "";
-
-    talukSelect.innerHTML =
-        "";
-
-
-    addOption(
-        districtSelect,
-        "",
-        text.selectDistrict
-    );
-
-
-    addOption(
-        talukSelect,
-        "",
-        text.selectTaluk
-    );
-
-
-    const districts =
-        stateData.districts ||
-        {};
-
-
-    Object.keys(
-        districts
-    ).forEach(
-        function(districtKey) {
-
-            addOption(
-                districtSelect,
-                districtKey,
-                districts[
-                    districtKey
-                ]
-            );
-        }
-    );
+    return languageData?.states || {};
 }
 
 
-/* =========================================================
-   LOCATION - LOAD TALUKS
-   ========================================================= */
-
-function loadTaluks() {
-
-    const stateSelect =
-        $("state");
-
-    const districtSelect =
-        $("district");
-
-    const talukSelect =
-        $("taluk");
+/* ---------------------------------------------------------
+   7. POPULATE STATE DROPDOWN
+--------------------------------------------------------- */
 
 
-    if (
-        !stateSelect ||
-        !districtSelect ||
-        !talukSelect
-    ) return;
+function populateStateSelect(selectId) {
 
-
-    const languageData =
-        window.locationData &&
-        window.locationData[
-            currentLanguage
-        ];
-
-
-    if (
-        !languageData ||
-        !languageData.states
-    ) return;
-
-
-    const stateData =
-        languageData.states[
-            stateSelect.value
-        ];
-
-
-    if (!stateData) return;
-
-
-    const text =
-        languageText[
-            currentLanguage
-        ];
-
-
-    talukSelect.innerHTML =
-        "";
-
-
-    addOption(
-        talukSelect,
-        "",
-        text.selectTaluk
-    );
-
-
-    const taluks =
-        stateData.taluks &&
-        stateData.taluks[
-            districtSelect.value
-        ];
-
-
-    if (!taluks) return;
-
-
-    taluks.forEach(
-        function(taluk) {
-
-            addOption(
-                talukSelect,
-                taluk,
-                taluk
-            );
-        }
-    );
-}
-
-
-/* =========================================================
-   MOTHER TONGUE
-   ========================================================= */
-
-function loadMotherTongue() {
-
-    const select =
-        $("motherTongue");
-
-
+    const select = $(selectId);
     if (!select) return;
 
+    const text =
+        languageText[currentLanguage] || languageText.ta;
 
-    select.innerHTML =
-        "";
+    const states = getAvailableStates();
 
+    resetSelect(selectId, text.statePlaceholder);
 
-    /* Tamil Nadu */
+    Object.entries(states).forEach(([key, state]) => {
 
-    if (
-        currentLanguage ===
-        "ta"
-    ) {
+        const option = document.createElement("option");
 
-        addOption(
-            select,
-            "ta",
-            "தமிழ்"
-        );
+        option.value = key;
+        option.textContent = state.name;
 
-        addOption(
-            select,
-            "ur",
-            "உருது"
-        );
+        select.appendChild(option);
+    });
+}
 
-        return;
-    }
+console.log("Location Data:", window.locationData);
 
+console.log(
+    "Current Language:",
+    currentLanguage
+);
 
-    /* Kerala */
-
-    if (
-        currentLanguage ===
-        "ml"
-    ) {
-
-        addOption(
-            select,
-            "ml",
-            "മലയാളം"
-        );
-
-        select.value =
-            "ml";
-
-        return;
-    }
+console.log(
+    "Available States:",
+    getAvailableStates()
+);
 
 
-    /* Andhra Pradesh / Telangana */
 
-    if (
-        currentLanguage ===
-        "te"
-    ) {
+/* ---------------------------------------------------------
+   8. GET SELECTED STATE DATA
+--------------------------------------------------------- */
 
-        addOption(
-            select,
-            "te",
-            "తెలుగు"
-        );
+function getSelectedStateData(selectId) {
 
-        select.value =
-            "te";
+    const select = $(selectId);
+    if (!select || !select.value) return null;
 
-        return;
-    }
+    const states = getAvailableStates();
 
-
-    /* Karnataka */
-
-    if (
-        currentLanguage ===
-        "kn"
-    ) {
-
-        addOption(
-            select,
-            "kn",
-            "ಕನ್ನಡ"
-        );
-
-        select.value =
-            "kn";
-
-        return;
-    }
+    return states[select.value] || null;
 }
 
 
-/* =========================================================
-   AGE LIMIT
-   ========================================================= */
+/* ---------------------------------------------------------
+   9. REGISTRATION DISTRICTS
+--------------------------------------------------------- */
+
+function loadDistricts() {
+    
+    const text =
+        languageText[currentLanguage] || languageText.ta;
+    
+    const stateData =
+        getSelectedStateData("state");
+    
+    resetSelect(
+        "district",
+        text.districtPlaceholder
+    );
+    
+    resetSelect(
+        "taluk",
+        text.talukPlaceholder
+    );
+    
+    if (!stateData) {
+        updateMotherTongue();
+        return;
+    }
+    
+    Object.entries(stateData.districts || {})
+        .forEach(([key, districtName]) => {
+            
+            const option =
+                document.createElement("option");
+            
+            option.value = key;
+            option.textContent = districtName;
+            
+            $("district").appendChild(option);
+        });
+    
+    updateMotherTongue();
+}
+/* ---------------------------------------------------------
+   10. REGISTRATION TALUKS
+--------------------------------------------------------- */
+
+function loadTaluks() {
+    
+    const text =
+        languageText[currentLanguage] || languageText.ta;
+    
+    const stateData =
+        getSelectedStateData("state");
+    
+    resetSelect(
+        "taluk",
+        text.talukPlaceholder
+    );
+    
+    if (!stateData) return;
+    
+    const districtKey = $("district")?.value;
+    
+    if (!districtKey) return;
+    
+    const taluks =
+        stateData.taluks?.[districtKey] || [];
+    
+    taluks.forEach(talukName => {
+        
+        const option =
+            document.createElement("option");
+        
+        option.value = talukName;
+        option.textContent = talukName;
+        
+        $("taluk").appendChild(option);
+    });
+}
+
+/* ---------------------------------------------------------
+   11. SEARCH DISTRICTS
+--------------------------------------------------------- */
+
+function loadSearchDistricts() {
+    
+    const text =
+        languageText[currentLanguage] || languageText.ta;
+    
+    const stateData =
+        getSelectedStateData("searchState");
+    
+    resetSelect(
+        "searchDistrict",
+        text.districtPlaceholder
+    );
+    
+    resetSelect(
+        "searchTaluk",
+        text.talukPlaceholder
+    );
+    
+    if (!stateData) return;
+    
+    Object.entries(stateData.districts || {})
+        .forEach(([key, districtName]) => {
+            
+            const option =
+                document.createElement("option");
+            
+            option.value = key;
+            option.textContent = districtName;
+            
+            $("searchDistrict").appendChild(option);
+        });
+}
+/* ---------------------------------------------------------
+   12. SEARCH TALUKS
+--------------------------------------------------------- */
+
+function loadSearchTaluks() {
+    
+    const text =
+        languageText[currentLanguage] || languageText.ta;
+    
+    const stateData =
+        getSelectedStateData("searchState");
+    
+    resetSelect(
+        "searchTaluk",
+        text.talukPlaceholder
+    );
+    
+    if (!stateData) return;
+    
+    const districtKey =
+        $("searchDistrict")?.value;
+    
+    if (!districtKey) return;
+    
+    const taluks =
+        stateData.taluks?.[districtKey] || [];
+    
+    taluks.forEach(talukName => {
+        
+        const option =
+            document.createElement("option");
+        
+        option.value = talukName;
+        option.textContent = talukName;
+        
+        $("searchTaluk").appendChild(option);
+    });
+}
+/* ---------------------------------------------------------
+   13. MOTHER TONGUE
+--------------------------------------------------------- */
+
+
+function updateMotherTongue() {
+
+    const select = $("motherTongue");
+    if (!select) return;
+
+    const text =
+        languageText[currentLanguage] || languageText.ta;
+
+    resetSelect(
+        "motherTongue",
+        text.motherTonguePlaceholder
+    );
+
+    const stateKey = $("state")?.value;
+
+    if (!stateKey) return;
+
+    let languages = [];
+
+    if (stateKey === "tamilNadu") {
+
+        languages = [
+            { value: "ta", label: "தமிழ்" },
+            { value: "ur", label: "உருது" }
+        ];
+
+    } else if (stateKey === "kerala") {
+
+        languages = [
+            { value: "ml", label: "മലയാളം" }
+        ];
+
+    } else if (
+        stateKey === "andhraPradesh" ||
+        stateKey === "telangana"
+    ) {
+
+        languages = [
+            { value: "te", label: "తెలుగు" }
+        ];
+
+    } else if (stateKey === "karnataka") {
+
+        languages = [
+            { value: "kn", label: "ಕನ್ನಡ" }
+        ];
+    }
+
+    languages.forEach(language => {
+
+        const option = document.createElement("option");
+
+        option.value = language.value;
+        option.textContent = language.label;
+
+        select.appendChild(option);
+    });
+}
+
+/* ---------------------------------------------------------
+   14. AGE VALIDATION
+--------------------------------------------------------- */
 
 function limitAge(input) {
 
     if (!input) return;
 
+    let value = Number(input.value);
 
-    let value =
-        Number(
-            input.value
-        );
+    if (input.value === "") return;
 
-
-    if (
-        value > 80
-    ) {
-
-        input.value =
-            80;
+    if (value > 80) {
+        input.value = 80;
     }
 
-
-    if (
-        input.value !== "" &&
-        value < 18
-    ) {
-
-        input.value =
-            18;
+    if (value < 18 && input.value.length >= 2) {
+        input.setCustomValidity(
+            "வயது 18 முதல் 80 வரை இருக்க வேண்டும்"
+        );
+    } else {
+        input.setCustomValidity("");
     }
 }
 
 
+/* ---------------------------------------------------------
+   15. OWN HOUSE
+--------------------------------------------------------- */
+
+function handleOwnHouse() {
+
+    const ownHouse = $("ownHouse")?.value;
+
+    const group = $("ownHouseCountGroup");
+
+    if (!group) return;
+
+    if (ownHouse === "yes") {
+
+        setVisible(group, true);
+
+    } else {
+
+        setVisible(group, false);
+
+        if ($("ownHouseCount")) {
+            $("ownHouseCount").value = "";
+        }
+    }
+}
+
+
+/* ---------------------------------------------------------
+   16. INITIAL STARTUP
+--------------------------------------------------------- */
+document.addEventListener("DOMContentLoaded", async () => {
+
+    setVisible($("mainApp"), false);
+    setVisible($("userTypeScreen"), false);
+    
+    setVisible($("adminLoginSection"), false);
+setVisible($("adminDashboardSection"), false);
+
+    // Always show language selection first
+    setVisible($("languageScreen"), true);
+
+    setVisible($("otpSection"), false);
+    setVisible($("ownHouseCountGroup"), false);
+
+    updateLanguageUI();
+
+await verifyAdminSession();
+
+    console.log("Southern NikKah Part 1 loaded");
+
+});
+
+
 /* =========================================================
-   RULES - UPDATE
+   Southern NikKah - MAIN.JS
+   PART 2: REGISTRATION + VALIDATION
    ========================================================= */
 
-function updateRulesLanguage() {
+/* =========================================================
+   Southern NikKah - MSG91 OTP + MEMBER REGISTRATION
+========================================================= */
 
-    const data =
-        rulesTextData[
-            currentLanguage
-        ];
+let otpVerified = false;
+let verifiedPhone = "";
+let otpAccessToken = "";
+let otpRequestId = "";
 
-
-    if (!data) return;
-
-
-    const modalTitle =
-        document.querySelector(
-            "#rulesModal h2"
-        );
+let pendingProfileDraft = null;
 
 
-    const rulesContent =
-        $("rulesContent");
+/* ---------------------------------------------------------
+   COMMON HELPERS
+--------------------------------------------------------- */
+
+function getValue(id) {
+    return $(id)?.value?.trim() || "";
+}
+
+function getSelectedGender() {
+    const selected = document.querySelector(
+        'input[name="gender"]:checked'
+    );
+
+    return selected?.value || "";
+}
+
+function isValidPhone(phone) {
+    return /^[6-9]\d{9}$/.test(phone);
+}
 
 
-    const closeText =
-        $("rulesCloseText");
+/* ---------------------------------------------------------
+   SEND OTP
+--------------------------------------------------------- */
 
+async function sendOTP() {
 
-    if (modalTitle) {
+    const phone = getValue("phone");
 
-        modalTitle.textContent =
-            data.title;
+    if (!isValidPhone(phone)) {
+        alert("சரியான 10 இலக்க Mobile Number உள்ளிடுங்கள்.");
+        $("phone")?.focus();
+        return;
     }
 
+    if (typeof window.sendOtp !== "function") {
+        alert("MSG91 Widget இன்னும் தயாராகவில்லை. பக்கத்தை Refresh செய்து முயற்சி செய்யுங்கள்.");
+        return;
+    }
 
-    if (rulesContent) {
+    const button = $("sendOtpButton");
 
-        rulesContent.innerHTML =
-            "";
+    if (button) {
+        button.disabled = true;
+        button.textContent = "OTP அனுப்பப்படுகிறது...";
+    }
 
+    otpVerified = false;
+    verifiedPhone = "";
+    otpAccessToken = "";
+    otpRequestId = "";
 
-        data.rules.forEach(
-            function(rule) {
+    try {
 
-                const heading =
-                    document.createElement(
-                        "h3"
+        window.sendOtp(
+            "91" + phone,
+
+            (data) => {
+
+                console.log("MSG91 OTP sent:", data);
+
+                otpRequestId =
+                    data?.reqId ||
+                    data?.requestId ||
+                    data?.message ||
+                    "";
+
+                if (!otpRequestId) {
+                    console.error("MSG91 request ID missing:", data);
+
+                    setMessage(
+                        "otpStatus",
+                        "OTP Request ID கிடைக்கவில்லை. மீண்டும் முயற்சி செய்யுங்கள்.",
+                        "red"
                     );
 
+                    if (button) {
+                        button.disabled = false;
+                        button.textContent = "OTP அனுப்பு";
+                    }
 
-                heading.textContent =
-                    rule[0];
+                    return;
+                }
 
+                setVisible($("otpSection"), true);
 
-                const paragraph =
-                    document.createElement(
-                        "p"
-                    );
-
-
-                paragraph.textContent =
-                    rule[1];
-
-
-                rulesContent.appendChild(
-                    heading
+                setMessage(
+                    "otpStatus",
+                    "OTP அனுப்பப்பட்டுள்ளது. SMS-ல் வந்த OTP-ஐ உள்ளிடுங்கள்.",
+                    "green"
                 );
 
+                if ($("otp")) {
+                    $("otp").value = "";
+                    $("otp").focus();
+                }
 
-                rulesContent.appendChild(
-                    paragraph
+                if (button) {
+                    button.disabled = false;
+                    button.textContent = "OTP மீண்டும் அனுப்பு";
+                }
+            },
+
+            (error) => {
+
+                console.error("MSG91 Send OTP Error:", error);
+
+                setMessage(
+                    "otpStatus",
+                    "OTP அனுப்ப முடியவில்லை. MSG91 Logs-ல் பிழையைப் பாருங்கள்.",
+                    "red"
                 );
+
+                if (button) {
+                    button.disabled = false;
+                    button.textContent = "OTP அனுப்பு";
+                }
             }
         );
+
+    } catch (error) {
+
+        console.error("Send OTP Error:", error);
+
+        setMessage(
+            "otpStatus",
+            "OTP அனுப்பும்போது பிழை ஏற்பட்டது.",
+            "red"
+        );
+
+        if (button) {
+            button.disabled = false;
+            button.textContent = "OTP அனுப்பு";
+        }
+    }
+}
+
+
+/* ---------------------------------------------------------
+   VERIFY OTP
+--------------------------------------------------------- */
+
+async function verifyOTP() {
+
+    const otp = getValue("otp");
+    const phone = getValue("phone");
+
+    if (!isValidPhone(phone)) {
+        alert("சரியான கைபேசி எண்ணை உள்ளிடுங்கள்.");
+        return;
     }
 
+    if (!otpRequestId) {
+        alert("முதலில் OTP அனுப்புங்கள்.");
+        return;
+    }
 
-    if (closeText) {
+    if (!/^\d{4,9}$/.test(otp)) {
+        alert("சரியான OTP எண்ணை உள்ளிடுங்கள்.");
+        $("otp")?.focus();
+        return;
+    }
 
-        closeText.textContent =
-            data.close;
+    if (typeof window.verifyOtp !== "function") {
+        alert("MSG91 Verify வசதி தயாராகவில்லை.");
+        return;
+    }
+
+    const button = $("verifyOtpButton");
+
+    if (button) {
+        button.disabled = true;
+        button.textContent = "சரிபார்க்கப்படுகிறது...";
+    }
+
+    try {
+
+        window.verifyOtp(
+            otp,
+
+            (data) => {
+
+                console.log("MSG91 OTP verified:", data);
+
+                otpAccessToken =
+                    data?.message ||
+                    data?.accessToken ||
+                    data?.token ||
+                    "";
+
+                if (!otpAccessToken) {
+
+                    otpVerified = false;
+
+                    setMessage(
+                        "otpStatus",
+                        "OTP வெற்றியடைந்தது. ஆனால் Access Token கிடைக்கவில்லை.",
+                        "red"
+                    );
+
+                    if (button) {
+                        button.disabled = false;
+                        button.textContent = "Verify OTP";
+                    }
+
+                    return;
+                }
+
+                otpVerified = true;
+                verifiedPhone = phone;
+
+                setMessage(
+                    "otpStatus",
+                    "Mobile Number வெற்றிகரமாக சரிபார்க்கப்பட்டது.",
+                    "green"
+                );
+
+                if ($("phone")) {
+                    $("phone").readOnly = true;
+                }
+
+                if (button) {
+                    button.disabled = true;
+                    button.textContent = "Verified ✓";
+                }
+            },
+
+            (error) => {
+
+                console.error("MSG91 Verify Error:", error);
+
+                otpVerified = false;
+                otpAccessToken = "";
+
+                setMessage(
+                    "otpStatus",
+                    "தவறான அல்லது காலாவதியான OTP. மீண்டும் முயற்சி செய்யுங்கள்.",
+                    "red"
+                );
+
+                if (button) {
+                    button.disabled = false;
+                    button.textContent = "Verify OTP";
+                }
+            },
+
+            otpRequestId
+        );
+
+    } catch (error) {
+
+        console.error("Verify OTP Exception:", error);
+
+        setMessage(
+            "otpStatus",
+            "OTP சரிபார்ப்பில் பிழை ஏற்பட்டது.",
+            "red"
+        );
+
+        if (button) {
+            button.disabled = false;
+            button.textContent = "Verify OTP";
+        }
     }
 }
 
 
-/* =========================================================
-   SHOW RULES
-   ========================================================= */
+/* ---------------------------------------------------------
+   REGISTRATION VALIDATION
+--------------------------------------------------------- */
 
-function showRules() {
+function validateRegistration() {
 
-    const modal =
-        $("rulesModal");
+    const name = getValue("name");
+    const age = Number(getValue("age"));
+    const gender = getSelectedGender();
 
+    const state = getValue("state");
+    const district = getValue("district");
+    const taluk = getValue("taluk");
 
-    if (!modal) return;
+    const motherTongue = getValue("motherTongue");
+    const phone = getValue("phone");
 
+    const password = getValue("memberPassword");
+    const confirmPassword = getValue("confirmPassword");
 
-    updateRulesLanguage();
+    if (name.length < 2) {
+        alert("சரியான பெயரை உள்ளிடுங்கள்.");
+        $("name")?.focus();
+        return false;
+    }
 
+    if (!Number.isInteger(age) || age < 18 || age > 80) {
+        alert("வயது 18 முதல் 80 வரை இருக்க வேண்டும்.");
+        $("age")?.focus();
+        return false;
+    }
 
-    modal.classList.remove(
-        "hidden"
-    );
+    if (!gender) {
+        alert("பாலினத்தை தேர்வு செய்யுங்கள்.");
+        return false;
+    }
 
+    if (!state || !district || !taluk) {
+        alert("மாநிலம், மாவட்டம், வட்டம் தேர்வு செய்யுங்கள்.");
+        return false;
+    }
 
-    modal.style.display =
-        "block";
+    if (!motherTongue) {
+        alert("தாய்மொழியை தேர்வு செய்யுங்கள்.");
+        return false;
+    }
+
+    if (!isValidPhone(phone)) {
+        alert("சரியான Mobile Number உள்ளிடுங்கள்.");
+        return false;
+    }
+
+    if (!otpVerified ||
+        !otpAccessToken ||
+        verifiedPhone !== phone) {
+
+        alert("முதலில் OTP சரிபார்ப்பை முடிக்க வேண்டும்.");
+        return false;
+    }
+
+    if (password.length < 8 || password.length > 72) {
+        alert("Password 8 முதல் 72 எழுத்துகளுக்குள் இருக்க வேண்டும்.");
+        $("memberPassword")?.focus();
+        return false;
+    }
+
+    if (password !== confirmPassword) {
+        alert("இரண்டு Password-களும் ஒன்றாக இல்லை.");
+        $("confirmPassword")?.focus();
+        return false;
+    }
+
+    if (!$("agreeRules")?.checked) {
+        alert("விதிமுறைகளை ஏற்க வேண்டும்.");
+        return false;
+    }
+
+    if (!$("muslimDeclaration")?.checked) {
+        alert("முஸ்லிம் உறுதிமொழியை ஏற்க வேண்டும்.");
+        return false;
+    }
+
+    return true;
 }
 
 
-/* =========================================================
-   CLOSE RULES
-   ========================================================= */
+/* ---------------------------------------------------------
+   COLLECT PROFILE
+--------------------------------------------------------- */
 
-function closeRules() {
+function collectProfileData() {
 
-    const modal =
-        $("rulesModal");
+    return {
+        name: getValue("name"),
+        age: Number(getValue("age")),
+        gender: getSelectedGender(),
 
+        complexion: getValue("complexion"),
+        height: getValue("height"),
+        weight: getValue("weight"),
 
-    if (!modal) return;
+        state: getValue("state"),
+        district: getValue("district"),
+        taluk: getValue("taluk"),
 
+        motherTongue: getValue("motherTongue"),
 
-    modal.classList.add(
-        "hidden"
-    );
+        education: getValue("education"),
+        occupation: getValue("occupation"),
+        monthlyIncome: getValue("monthlyIncome"),
 
+        ownHouse: getValue("ownHouse"),
+        ownHouseCount: getValue("ownHouseCount"),
 
-    modal.style.display =
-        "none";
+        motherName: getValue("motherName"),
+        fatherName: getValue("fatherName"),
+
+        phone: getValue("phone"),
+
+        status: "pending",
+
+        createdAt: new Date().toISOString()
+    };
 }
 
 
+/* ---------------------------------------------------------
+   CREATE MEMBER ACCOUNT THROUGH EDGE FUNCTION
+--------------------------------------------------------- */
+
+async function createProfile(event) {
+
+    if (event) {
+        event.preventDefault();
+    }
+
+    if (!validateRegistration()) {
+        return;
+    }
+
+    const button = $("registerButton");
+
+    if (button) {
+        button.disabled = true;
+        button.textContent = "பதிவு செய்கிறது...";
+    }
+
+    try {
+
+        const profile = collectProfileData();
+
+        const password = getValue("memberPassword");
+
+        const { data, error } =
+            await supabaseClient.functions.invoke(
+                "verify-msg91-otp",
+                {
+                    body: {
+                        accessToken: otpAccessToken,
+                        password: password
+                    }
+                }
+            );
+
+        if (error) {
+            console.error("Edge Function Error:", error);
+            throw new Error(
+                "Server இணைப்பில் பிழை. Edge Function Logs பாருங்கள்."
+            );
+        }
+
+        if (!data?.success || !data?.session) {
+            throw new Error(
+                data?.message || "Member Account உருவாக்க முடியவில்லை."
+            );
+        }
+
+        const { error: sessionError } =
+            await supabaseClient.auth.setSession({
+                access_token: data.session.access_token,
+                refresh_token: data.session.refresh_token
+            });
+
+        if (sessionError) {
+            throw sessionError;
+        }
+
+        pendingProfileDraft = profile;
+
+        /*
+          IMPORTANT:
+          Auth account created.
+          Profile table insert is NOT done yet.
+          Actual profile saving needs your database schema.
+        */
+
+        alert(
+            "Member Account உருவாக்கப்பட்டது.\n\n" +
+            "உங்கள் Profile விவரங்கள் இன்னும் Database-ல் சேமிக்கப்படவில்லை. " +
+            "Table இணைத்த பிறகு Admin Approval செயல்பாட்டை முடிப்போம்."
+        );
+
+        console.log("Member account created:", data.phone);
+
+    } catch (error) {
+
+        console.error("Registration Error:", error);
+
+        alert(
+            error.message ||
+            "பதிவு செய்யும்போது பிழை ஏற்பட்டது."
+        );
+
+    } finally {
+
+        if (button) {
+            button.disabled = false;
+            button.textContent = "இலவசமாக பதிவு செய்யுங்கள்";
+        }
+    }
+}
+
+
+/* ---------------------------------------------------------
+   PHONE CHANGE INVALIDATES OTP
+--------------------------------------------------------- */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const phoneInput = $("phone");
+
+    if (!phoneInput) return;
+
+    phoneInput.addEventListener("input", () => {
+
+        phoneInput.readOnly = false;
+
+        if (phoneInput.value.trim() !== verifiedPhone) {
+
+            otpVerified = false;
+            verifiedPhone = "";
+            otpAccessToken = "";
+            otpRequestId = "";
+
+            if ($("verifyOtpButton")) {
+                $("verifyOtpButton").disabled = false;
+                $("verifyOtpButton").textContent = "Verify OTP";
+            }
+
+            setMessage(
+                "otpStatus",
+                "Mobile Number மாற்றப்பட்டுள்ளது. மீண்டும் OTP அனுப்புங்கள்.",
+                "red"
+            );
+        }
+    });
+});
+
+
 /* =========================================================
-   END OF PART 1
-   ========================================================= */
-   /* =========================================================
-   SKR NikKah - MAIN.JS
-   PART 2 / 2
-   ========================================================= */
-/* =========================================================
-   AUDIO RECORDING
-   Maximum: 50 seconds
+   Southern NikKah - MAIN.JS
+   PART 3: AUDIO RECORDING + RULES
    ========================================================= */
 
 let mediaRecorder = null;
 let audioChunks = [];
 let audioBlob = null;
-let audioURL = null;
+let audioUrl = null;
+let audioStream = null;
+let audioStartTime = 0;
+let audioElapsed = 0;
+let audioTimerInterval = null;
+let isAudioPlaying = false;
 
-let recordingTimer = null;
-let recordingInterval = null;
-let recordingStartTime = 0;
-
-let audioPlayer = null;
+const MAX_AUDIO_SECONDS = 50;
 
 
-/* =========================================================
-   FORMAT TIME
-   ========================================================= */
+/* ---------------------------------------------------------
+   1. AUDIO TIMER DISPLAY
+--------------------------------------------------------- */
 
-function formatTime(seconds) {
+function updateAudioTimer(seconds) {
 
-    seconds = Math.max(
-        0,
-        Math.floor(
-            Number(seconds) || 0
-        )
-    );
+    const minutes = Math.floor(seconds / 60);
+    const remainingSeconds = seconds % 60;
 
-    const minutes =
-        Math.floor(seconds / 60);
-
-    const secs =
-        seconds % 60;
-
-    return (
+    const current =
         String(minutes).padStart(2, "0") +
         ":" +
-        String(secs).padStart(2, "0")
+        String(remainingSeconds).padStart(2, "0");
+
+    setText("audioTimer", current + " / 00:50");
+
+    const progress = Math.min(
+        100,
+        (seconds / MAX_AUDIO_SECONDS) * 100
     );
-}
 
-
-/* =========================================================
-   AUDIO UI
-   ========================================================= */
-
-function updateAudioUI(seconds) {
-
-    const timer =
-        $("audioTimer");
-
-    const progressBar =
-        $("audioProgressBar");
-
-    const recordIndicator =
-        $("recordIndicator");
-
-
-    if (timer) {
-
-        timer.textContent =
-            formatTime(seconds) +
-            " / 00:50";
-    }
-
+    const progressBar = $("audioProgressBar");
 
     if (progressBar) {
-
-        const percent =
-            Math.min(
-                100,
-                (seconds / 50) * 100
-            );
-
-        progressBar.style.width =
-            percent + "%";
-    }
-
-
-    if (recordIndicator) {
-
-        if (
-            mediaRecorder &&
-            mediaRecorder.state ===
-            "recording"
-        ) {
-
-            recordIndicator.classList.remove(
-                "hidden"
-            );
-
-        }
-        else {
-
-            recordIndicator.classList.add(
-                "hidden"
-            );
-        }
+        progressBar.style.width = progress + "%";
     }
 }
 
 
-/* =========================================================
-   RESET AUDIO UI
-   ========================================================= */
+/* ---------------------------------------------------------
+   2. AUDIO BUTTON DISPLAY
+--------------------------------------------------------- */
 
-function resetAudioUI() {
+function updateAudioButtons(recording) {
 
-    updateAudioUI(0);
-
-
-    const pauseButton =
-        $("pauseAudioButton");
-
-    if (pauseButton) {
-
-        pauseButton.classList.add(
-            "hidden"
-        );
-    }
+    setVisible($("startRecordButton"), !recording);
+    setVisible($("stopRecordButton"), recording);
+    setVisible($("recordIndicator"), recording);
 }
 
 
-/* =========================================================
-   START RECORDING
-   ========================================================= */
+/* ---------------------------------------------------------
+   3. START AUDIO RECORDING
+--------------------------------------------------------- */
 
 async function startRecording() {
 
+    if (!navigator.mediaDevices ||
+        !navigator.mediaDevices.getUserMedia) {
+
+        alert("இந்த browser-ல் Audio Recording வசதி இல்லை.");
+        return;
+    }
+
+    if (!window.MediaRecorder) {
+        alert("இந்த browser MediaRecorder-ஐ ஆதரிக்கவில்லை.");
+        return;
+    }
+
     try {
 
-        if (
-            !navigator.mediaDevices ||
-            !navigator.mediaDevices.getUserMedia
-        ) {
-
-            alert(
-                "Audio recording is not supported on this device/browser."
-            );
-
-            return;
-        }
-
-
-        const stream =
+        audioStream =
             await navigator.mediaDevices.getUserMedia({
                 audio: true
             });
 
-
         audioChunks = [];
-
         audioBlob = null;
 
-
-        if (audioURL) {
-
-            URL.revokeObjectURL(
-                audioURL
-            );
-
-            audioURL = null;
+        if (audioUrl) {
+            URL.revokeObjectURL(audioUrl);
+            audioUrl = null;
         }
 
+        const mimeTypes = [
+            "audio/webm;codecs=opus",
+            "audio/webm",
+            "audio/mp4"
+        ];
 
-        mediaRecorder =
-            new MediaRecorder(
-                stream
+        const supportedType =
+            mimeTypes.find(type =>
+                MediaRecorder.isTypeSupported(type)
             );
 
+        mediaRecorder = supportedType
+            ? new MediaRecorder(audioStream, {
+                mimeType: supportedType
+            })
+            : new MediaRecorder(audioStream);
 
-        mediaRecorder.ondataavailable =
-            function(event) {
+        mediaRecorder.ondataavailable = event => {
 
-                if (
-                    event.data &&
-                    event.data.size > 0
-                ) {
+            if (event.data && event.data.size > 0) {
+                audioChunks.push(event.data);
+            }
+        };
 
-                    audioChunks.push(
-                        event.data
-                    );
-                }
-            };
+        mediaRecorder.onstop = () => {
 
+            audioBlob = new Blob(audioChunks, {
+                type: mediaRecorder.mimeType || "audio/webm"
+            });
 
-        mediaRecorder.onstop =
-            function() {
+            audioUrl = URL.createObjectURL(audioBlob);
 
-                audioBlob =
-                    new Blob(
-                        audioChunks,
-                        {
-                            type:
-                                mediaRecorder.mimeType ||
-                                "audio/webm"
-                        }
-                    );
+            const preview = $("audioPreview");
 
+            if (preview) {
+                preview.src = audioUrl;
+                preview.load();
+            }
 
-                audioURL =
-                    URL.createObjectURL(
-                        audioBlob
-                    );
+            setVisible($("playAudioButton"), true);
+            setVisible($("pauseAudioButton"), false);
 
+            updateAudioButtons(false);
 
-                const preview =
-                    $("audioPreview");
+            stopAudioTimer();
+            stopAudioStream();
 
-
-                if (preview) {
-
-                    preview.src =
-                        audioURL;
-
-                    preview.style.display =
-                        "block";
-
-                    preview.load();
-                }
-
-
-                const playButton =
-                    $("playAudioButton");
-
-
-                if (playButton) {
-
-                    playButton.classList.remove(
-                        "hidden"
-                    );
-                }
-
-
-                stream
-                    .getTracks()
-                    .forEach(
-                        function(track) {
-
-                            track.stop();
-                        }
-                    );
-
-
-                updateAudioUI(0);
-            };
-
+            setMessage(
+                "otpStatus",
+                "",
+                ""
+            );
+        };
 
         mediaRecorder.start();
 
+        audioStartTime = Date.now();
+        audioElapsed = 0;
 
-        recordingStartTime =
-            Date.now();
+        updateAudioTimer(0);
+        updateAudioButtons(true);
 
+        setVisible($("playAudioButton"), false);
+        setVisible($("pauseAudioButton"), false);
 
-        const startButton =
-            $("startRecordButton");
+        audioTimerInterval = setInterval(() => {
 
-        const stopButton =
-            $("stopRecordButton");
-
-
-        if (startButton) {
-
-            startButton.classList.add(
-                "hidden"
-            );
-        }
-
-
-        if (stopButton) {
-
-            stopButton.classList.remove(
-                "hidden"
-            );
-        }
-
-
-        const playButton =
-            $("playAudioButton");
-
-        if (playButton) {
-
-            playButton.classList.add(
-                "hidden"
-            );
-        }
-
-
-        const pauseButton =
-            $("pauseAudioButton");
-
-        if (pauseButton) {
-
-            pauseButton.classList.add(
-                "hidden"
-            );
-        }
-
-
-        updateAudioUI(0);
-
-
-        /* -----------------------------------------
-           LIVE TIMER + VISUAL PROGRESS
-           ----------------------------------------- */
-
-        recordingInterval =
-            setInterval(
-                function() {
-
-                    const elapsed =
-                        Math.floor(
-                            (
-                                Date.now() -
-                                recordingStartTime
-                            ) / 1000
-                        );
-
-
-                    updateAudioUI(
-                        elapsed
-                    );
-
-
-                    if (
-                        elapsed >= 50
-                    ) {
-
-                        stopRecording();
-                    }
-
-                },
-                100
+            audioElapsed = Math.floor(
+                (Date.now() - audioStartTime) / 1000
             );
 
+            updateAudioTimer(audioElapsed);
 
-        /* -----------------------------------------
-           HARD 50 SECOND LIMIT
-           ----------------------------------------- */
+            if (audioElapsed >= MAX_AUDIO_SECONDS) {
+                stopRecording();
+            }
 
-        recordingTimer =
-            setTimeout(
-                function() {
+        }, 250);
 
-                    if (
-                        mediaRecorder &&
-                        mediaRecorder.state ===
-                        "recording"
-                    ) {
+    } catch (error) {
 
-                        stopRecording();
-
-                        alert(
-                            currentLanguage === "ta"
-                                ? "50 வினாடிகள் முடிந்தது."
-                                : currentLanguage === "ml"
-                                ? "50 സെക്കൻഡ് പൂർത്തിയായി."
-                                : currentLanguage === "te"
-                                ? "50 సెకన్లు పూర్తయ్యాయి."
-                                : "50 ಸೆಕೆಂಡುಗಳು ಪೂರ್ಣಗೊಂಡಿವೆ."
-                        );
-                    }
-
-                },
-                50000
-            );
-
-    }
-    catch (error) {
-
-        console.error(
-            "Audio recording error:",
-            error
-        );
-
+        console.error("Audio recording error:", error);
 
         alert(
-            currentLanguage === "ta"
-                ? "மைக்ரோஃபோன் அனுமதி தேவை."
-                : currentLanguage === "ml"
-                ? "മൈക്രോഫോൺ അനുമതി ആവശ്യമാണ്."
-                : currentLanguage === "te"
-                ? "మైక్రోఫోన్ అనుమతి అవసరం."
-                : "ಮೈಕ್ರೋಫೋನ್ ಅನುಮತಿ ಅಗತ್ಯವಿದೆ."
+            "Microphone அனுமதி தேவை. Browser Settings-ல் அனுமதி வழங்குங்கள்."
         );
+
+        stopAudioStream();
     }
 }
 
 
-/* =========================================================
-   STOP RECORDING
-   ========================================================= */
+/* ---------------------------------------------------------
+   4. STOP AUDIO RECORDING
+--------------------------------------------------------- */
 
 function stopRecording() {
 
-    if (recordingTimer) {
-
-        clearTimeout(
-            recordingTimer
-        );
-
-        recordingTimer =
-            null;
-    }
-
-
-    if (recordingInterval) {
-
-        clearInterval(
-            recordingInterval
-        );
-
-        recordingInterval =
-            null;
-    }
-
-
     if (
         mediaRecorder &&
-        mediaRecorder.state ===
-        "recording"
+        mediaRecorder.state === "recording"
     ) {
-        
-        recordedAudioDuration =
-    Math.min(
-        50,
-        Math.max(
-            0,
-            Math.floor(
-                (Date.now() - recordingStartTime) / 1000
-            )
-        )
-    );
-
         mediaRecorder.stop();
     }
 
-
-    const startButton =
-        $("startRecordButton");
-
-    const stopButton =
-        $("stopRecordButton");
-
-
-    if (startButton) {
-
-        startButton.classList.remove(
-            "hidden"
-        );
-    }
-
-
-    if (stopButton) {
-
-        stopButton.classList.add(
-            "hidden"
-        );
-    }
-
-
-    updateAudioUI(
-        Math.min(
-            50,
-            Math.floor(
-                (
-                    Date.now() -
-                    recordingStartTime
-                ) / 1000
-            )
-        )
-    );
+    stopAudioTimer();
 }
 
-/* =========================================================
-   PLAY / PAUSE AUDIO
-   ========================================================= */
+
+/* ---------------------------------------------------------
+   5. STOP AUDIO TIMER
+--------------------------------------------------------- */
+
+function stopAudioTimer() {
+
+    if (audioTimerInterval) {
+
+        clearInterval(audioTimerInterval);
+        audioTimerInterval = null;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   6. STOP MICROPHONE STREAM
+--------------------------------------------------------- */
+
+function stopAudioStream() {
+
+    if (audioStream) {
+
+        audioStream.getTracks().forEach(track => {
+            track.stop();
+        });
+
+        audioStream = null;
+    }
+}
+
+
+/* ---------------------------------------------------------
+   7. PLAY AUDIO
+--------------------------------------------------------- */
 
 function toggleAudioPlayback() {
-    
+
     const preview = $("audioPreview");
-    
+
     if (!preview || !preview.src) {
+        alert("முதலில் Audio பதிவு செய்யுங்கள்.");
         return;
     }
-    
-    if (preview.paused) {
-        
-        preview.play()
-            .then(function() {
-                
-                const pauseButton =
-                    $("pauseAudioButton");
-                
-                if (pauseButton) {
-                    pauseButton.classList.remove("hidden");
-                }
-                
-            })
-            .catch(function(error) {
-                
-                console.error(
-                    "Audio play error:",
-                    error
-                );
-                
-            });
-        
-    } else {
-        
-        preview.pause();
-        
-        const pauseButton =
-            $("pauseAudioButton");
-        
-        if (pauseButton) {
-            pauseButton.classList.add("hidden");
-        }
-    }
+
+    preview.play()
+        .then(() => {
+
+            isAudioPlaying = true;
+
+            setVisible($("pauseAudioButton"), true);
+        })
+        .catch(error => {
+
+            console.error("Audio playback error:", error);
+
+            alert("Audio Play செய்ய முடியவில்லை.");
+        });
 }
 
 
-/* =========================================================
-   PAUSE AUDIO
-   ========================================================= */
+/* ---------------------------------------------------------
+   8. PAUSE AUDIO
+--------------------------------------------------------- */
 
 function pauseAudioPlayback() {
-    
+
     const preview = $("audioPreview");
-    
-    if (!preview) {
-        return;
-    }
-    
-    preview.pause();
-    
-    const pauseButton =
-        $("pauseAudioButton");
-    
-    if (pauseButton) {
-        pauseButton.classList.add("hidden");
-    }
-}
-/* =========================================================
-   AUDIO PLAYBACK PROGRESS
-   ========================================================= */
-
-document.addEventListener(
-    "DOMContentLoaded",
-    function() {
-        
-        const preview = $("audioPreview");
-        
-        if (!preview) return;
-        
-        
-        /* -----------------------------------------
-           AUDIO TIME UPDATE
-           ----------------------------------------- */
-        
-        preview.addEventListener(
-            "timeupdate",
-            function() {
-                
-                let current =
-                    Number(preview.currentTime);
-                
-                let total =
-                    Number(preview.duration);
-                
-                
-                /* ---------------------------------
-                   INVALID VALUES PROTECTION
-                   --------------------------------- */
-                
-                if (
-                    !Number.isFinite(current) ||
-                    current < 0
-                ) {
-                    current = 0;
-                }
-                
-                
-                if (
-                    !Number.isFinite(total) ||
-                    total <= 0
-                ) {
-                    
-                    /*
-                     * MediaRecorder WebM audio
-                     * சில browser-ல் duration
-                     * Infinity / NaN ஆக இருக்கலாம்.
-                     *
-                     * Recording time-ஐ fallback ஆக
-                     * பயன்படுத்துகிறோம்.
-                     */
-                    
-                    if (
-                        typeof recordedAudioDuration ===
-                        "number" &&
-                        Number.isFinite(
-                            recordedAudioDuration
-                        ) &&
-                        recordedAudioDuration > 0
-                    ) {
-                        
-                        total =
-                            recordedAudioDuration;
-                        
-                    } else {
-                        
-                        total = 50;
-                    }
-                }
-                
-                
-                /* ---------------------------------
-                   MAX 50 SECONDS
-                   --------------------------------- */
-                
-                current =
-                    Math.min(
-                        current,
-                        50
-                    );
-                
-                total =
-                    Math.min(
-                        total,
-                        50
-                    );
-                
-                
-                /* ---------------------------------
-                   TIMER
-                   --------------------------------- */
-                
-                const timer =
-                    $("audioTimer");
-                
-                if (timer) {
-                    
-                    timer.textContent =
-                        formatTime(current) +
-                        " / " +
-                        formatTime(total);
-                }
-                
-                
-                /* ---------------------------------
-                   PROGRESS BAR
-                   --------------------------------- */
-                
-                const progressBar =
-                    $("audioProgressBar");
-                
-                if (progressBar) {
-                    
-                    let percent = 0;
-                    
-                    if (
-                        Number.isFinite(total) &&
-                        total > 0
-                    ) {
-                        
-                        percent =
-                            (
-                                current /
-                                total
-                            ) * 100;
-                    }
-                    
-                    
-                    if (
-                        !Number.isFinite(percent)
-                    ) {
-                        percent = 0;
-                    }
-                    
-                    
-                    percent =
-                        Math.max(
-                            0,
-                            Math.min(
-                                100,
-                                percent
-                            )
-                        );
-                    
-                    
-                    progressBar.style.width =
-                        percent + "%";
-                }
-            }
-        );
-        
-        
-        /* -----------------------------------------
-           AUDIO ENDED
-           ----------------------------------------- */
-        
-        preview.addEventListener(
-            "ended",
-            function() {
-                
-                const pauseButton =
-                    $("pauseAudioButton");
-                
-                if (pauseButton) {
-                    
-                    pauseButton.classList.add(
-                        "hidden"
-                    );
-                }
-                
-                
-                const playButton =
-                    $("playAudioButton");
-                
-                if (playButton) {
-                    
-                    playButton.classList.remove(
-                        "hidden"
-                    );
-                }
-                
-                
-                /*
-                 * Playback முடிந்ததும்
-                 * progress 100% ஆக வைத்திருக்கலாம்.
-                 */
-                
-                const progressBar =
-                    $("audioProgressBar");
-                
-                if (progressBar) {
-                    
-                    progressBar.style.width =
-                        "100%";
-                }
-            }
-        );
-    }
-);
-/* =========================================================
-   OTP - DEMO
-   ========================================================= */
-
-let generatedOTP = null;
-
-
-/* =========================================================
-   SEND OTP
-   ========================================================= */
-
-function sendOTP() {
-
-    const phone =
-        $("phone");
-
-
-    if (!phone) return;
-
-
-    const number =
-        phone.value.trim();
-
-
-    if (
-        !/^[0-9]{10}$/.test(
-            number
-        )
-    ) {
-
-        alert(
-            currentLanguage === "ta"
-                ? "சரியான 10 இலக்க கைபேசி எண்ணை உள்ளிடுங்கள்."
-                : currentLanguage === "ml"
-                ? "ശരിയായ 10 അക്ക മൊബൈൽ നമ്പർ നൽകുക."
-                : currentLanguage === "te"
-                ? "సరైన 10 అంకెల మొబైల్ నంబర్ నమోదు చేయండి."
-                : "ಸರಿಯಾದ 10 ಅಂಕಿಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ."
-        );
-
-        return;
-    }
-
-
-    /*
-       DEMO OTP ONLY.
-
-       Real SMS OTP requires a backend/SMS provider.
-    */
-
-    generatedOTP =
-        String(
-            Math.floor(
-                100000 +
-                Math.random() *
-                900000
-            )
-        );
-
-
-    console.log(
-        "DEMO OTP:",
-        generatedOTP
-    );
-
-
-    const otpSection =
-        $("otpSection");
-
-
-    if (otpSection) {
-
-        otpSection.style.display =
-            "block";
-    }
-
-
-    alert(
-        currentLanguage === "ta"
-            ? "Demo OTP உருவாக்கப்பட்டது. Console-ல் பார்க்கலாம்."
-            : currentLanguage === "ml"
-            ? "Demo OTP സൃഷ്ടിച്ചു. Console-ൽ കാണാം."
-            : currentLanguage === "te"
-            ? "Demo OTP రూపొందించబడింది. Console లో చూడవచ్చు."
-            : "Demo OTP ರಚಿಸಲಾಗಿದೆ. Console ನಲ್ಲಿ ನೋಡಬಹುದು."
-    );
-}
-
-
-/* =========================================================
-   VERIFY OTP
-   ========================================================= */
-
-function verifyOTP() {
-
-    const otpInput =
-        $("otp");
-
-
-    if (!otpInput) return;
-
-
-    const entered =
-        otpInput.value.trim();
-
-
-    if (
-        !generatedOTP
-    ) {
-
-        alert(
-            currentLanguage === "ta"
-                ? "முதலில் OTP அனுப்புங்கள்."
-                : currentLanguage === "ml"
-                ? "ആദ്യം OTP അയയ്ക്കുക."
-                : currentLanguage === "te"
-                ? "ముందుగా OTP పంపండి."
-                : "ಮೊದಲು OTP ಕಳುಹಿಸಿ."
-        );
-
-        return;
-    }
-
-
-    if (
-        entered !==
-        generatedOTP
-    ) {
-
-        alert(
-            currentLanguage === "ta"
-                ? "OTP தவறாக உள்ளது."
-                : currentLanguage === "ml"
-                ? "OTP തെറ്റാണ്."
-                : currentLanguage === "te"
-                ? "OTP తప్పుగా ఉంది."
-                : "OTP ತಪ್ಪಾಗಿದೆ."
-        );
-
-        return;
-    }
-
-
-    alert(
-        currentLanguage === "ta"
-            ? "கைபேசி எண் சரிபார்க்கப்பட்டது."
-            : currentLanguage === "ml"
-            ? "മൊബൈൽ നമ്പർ സ്ഥിരീകരിച്ചു."
-            : currentLanguage === "te"
-            ? "మొబైల్ నంబర్ ధృవీకరించబడింది."
-            : "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ ಪರಿಶೀಲಿಸಲಾಗಿದೆ."
-    );
-
-
-    phoneVerified =
-        true;
-}
-
-
-let phoneVerified = false;
-
-
-/* =========================================================
-   REGISTRATION PAYMENT
-   ========================================================= */
-
-function startRegistrationPayment() {
-
-    const form =
-        $("registrationForm");
-
-
-    /*
-       Payment gateway is not connected here.
-
-       This function currently performs validation
-       and then saves the profile as a demo flow.
-
-       Real payment should be connected to a backend
-       and verified server-side before activation.
-    */
-
-
-    if (form) {
-
-        if (
-            typeof form.checkValidity ===
-            "function" &&
-            !form.checkValidity()
-        ) {
-
-            form.reportValidity();
-
-            return;
-        }
-    }
-
-
-    const agreeRules =
-        $("agreeRules");
-
-
-    if (
-        agreeRules &&
-        !agreeRules.checked
-    ) {
-
-        alert(
-            currentLanguage === "ta"
-                ? "விதிமுறைகளை ஏற்க வேண்டும்."
-                : currentLanguage === "ml"
-                ? "നിയമങ്ങൾ അംഗീകരിക്കണം."
-                : currentLanguage === "te"
-                ? "నియమాలను అంగీకరించాలి."
-                : "ನಿಯಮಗಳನ್ನು ಒಪ್ಪಿಕೊಳ್ಳಬೇಕು."
-        );
-
-        return;
-    }
-
-
-    /*
-       If OTP UI is being used,
-       require verification.
-    */
-
-    const phone =
-        $("phone");
-
-
-    if (
-        phone &&
-        phone.value.trim() !== "" &&
-        !phoneVerified
-    ) {
-
-        /*
-           Do not block if the HTML does not contain
-           OTP controls.
-        */
-
-        if (
-            $("otpSection") ||
-            $("otp")
-        ) {
-
-            alert(
-                currentLanguage === "ta"
-                    ? "முதலில் கைபேசி எண்ணை OTP மூலம் சரிபார்க்கவும்."
-                    : currentLanguage === "ml"
-                    ? "ആദ്യം മൊബൈൽ നമ്പർ OTP വഴി സ്ഥിരീകരിക്കുക."
-                    : currentLanguage === "te"
-                    ? "ముందుగా మొబైల్ నంబర్‌ను OTP ద్వారా ధృవీకరించండి."
-                    : "ಮೊದಲು ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು OTP ಮೂಲಕ ಪರಿಶೀಲಿಸಿ."
-            );
-
-            return;
-        }
-    }
-
-
-    createProfile();
-}
-
-
-/* =========================================================
-   COLLECT FORM VALUE
-   ========================================================= */
-
-function getGenderValue() {
-
-    const checked =
-        document.querySelector(
-            'input[name="gender"]:checked'
-        );
-
-
-    if (checked) {
-
-        return checked.value;
-    }
-
-
-    const gender =
-        $("gender");
-
-
-    if (gender) {
-
-        return gender.value;
-    }
-
-
-    return "";
-}
-
-
-/* =========================================================
-   CREATE PROFILE
-   ========================================================= */
-
-function createProfile(
-    event
-) {
-
-    if (event) {
-
-        event.preventDefault();
-    }
-
-
-  const name =
-    $("name")?.value.trim().substring(0, 30) || "";
-
-
-    const age =
-        $("age")?.value || "";
-
-
-    const gender =
-        getGenderValue();
-
-
-    const state =
-        $("state")?.value || "";
-
-
-    const district =
-        $("district")?.value || "";
-
-
-    const taluk =
-        $("taluk")?.value || "";
-
-
-    const motherTongue =
-        $("motherTongue")?.value || "";
-
-
-    const education =
-        $("education")?.value.trim() || "";
-
-
-    const occupation =
-    $("occupation")?.value.trim() || "";
-
-
-const monthlyIncome =
-    $("monthlyIncome")?.value.slice(0, 6) || "";
-
-
-const ownHouse =
-    $("ownHouse")?.value || "";
-
-
-const ownHouseCount =
-    $("ownHouseCount")?.value || "";
-
-const motherName =
-    $("motherName")?.value.trim().slice(0, 30) || "";
-
-const fatherName =
-    $("fatherName")?.value.trim().slice(0, 30) || "";
-    
-const phone =
-    $("phone")?.value.trim() || "";
-    /* -----------------------------------------
-       VALIDATION
-       ----------------------------------------- */
-
-    if (!name) {
-
-        alert(
-            getValidationText(
-                "name"
-            )
-        );
-
-        $("name")?.focus();
-
-        return;
-    }
-
-
-    if (
-        !gender
-    ) {
-
-        alert(
-            getValidationText(
-                "gender"
-            )
-        );
-
-        return;
-    }
-
-
-    const ageNumber =
-        Number(age);
-
-
-    if (
-        !ageNumber ||
-        ageNumber < 18 ||
-        ageNumber > 80
-    ) {
-
-        alert(
-            getValidationText(
-                "age"
-            )
-        );
-
-        $("age")?.focus();
-
-        return;
-    }
-
-
-    if (!state) {
-
-        alert(
-            getValidationText(
-                "state"
-            )
-        );
-
-        return;
-    }
-
-
-    if (!district) {
-
-        alert(
-            getValidationText(
-                "district"
-            )
-        );
-
-        return;
-    }
-
-
-    if (!taluk) {
-
-        alert(
-            getValidationText(
-                "taluk"
-            )
-        );
-
-        return;
-    }
-
-
-    if (!motherTongue) {
-
-        alert(
-            getValidationText(
-                "motherTongue"
-            )
-        );
-
-        return;
-    }
-
-
-    if (!phone) {
-
-        alert(
-            getValidationText(
-                "phone"
-            )
-        );
-
-        return;
-    }
-
-
-    const agreeRules =
-        $("agreeRules");
-
-
-    if (
-        agreeRules &&
-        !agreeRules.checked
-    ) {
-
-        alert(
-            currentLanguage === "ta"
-                ? "விதிமுறைகளை ஏற்க வேண்டும்."
-                : currentLanguage === "ml"
-                ? "നിയമങ്ങൾ അംഗീകരിക്കണം."
-                : currentLanguage === "te"
-                ? "నియమాలను అంగీకరించాలి."
-                : "ನಿಯಮಗಳನ್ನು ಒಪ್ಪಿಕೊಳ್ಳಬೇಕು."
-        );
-
-        return;
-    }
-
-
-    /* -----------------------------------------
-       PHOTO
-       ----------------------------------------- */
-
-    let photo =
-        "";
-
-
-    const photoInput =
-        $("photo");
-
-
-    if (
-        photoInput &&
-        photoInput.files &&
-        photoInput.files[0]
-    ) {
-
-        /*
-           Actual file upload needs backend/storage.
-           For now use local preview if available.
-        */
-
-        photo =
-            photoInput.files[0].name;
-    }
-
-
-    /* -----------------------------------------
-       PROFILE OBJECT
-       ----------------------------------------- */
-
-    const profile = {
-
-        id:
-            "SKR-" +
-            Date.now(),
-
-        name:
-            name,
-
-        age:
-            ageNumber,
-            
-            complexion: document.getElementById("complexion").value,
-    height: document.getElementById("height").value,
-    weight: document.getElementById("weight").value,
-
-        gender:
-            gender,
-
-        state:
-            state,
-
-        district:
-            district,
-
-        taluk:
-            taluk,
-
-        motherTongue:
-            motherTongue,
-
-        education:
-            education,
-
-                occupation:
-            occupation,
-            
-            monthlyIncome:
-            monthlyIncome,
-            
-            ownHouse:
-            ownHouse,
-            
-            ownHouseCount:
-            ownHouseCount,
-            
-            motherName:
-            motherName,
-            
-        fatherName:
-            fatherName,
-
-        phone:
-            phone,
-
-        photo:
-            photo,
-
-        audio:
-            audioURL || "",
-
-        createdAt:
-            new Date().toISOString(),
-
-        status:
-            "pending",
-
-        adminApproved:
-            false
-    };
-
-
-    try {
-
-        localStorage.setItem(
-            PROFILE_KEY,
-            JSON.stringify(
-                profile
-            )
-        );
-
-    }
-    catch (error) {
-
-        console.error(
-            "Profile save error:",
-            error
-        );
-
-
-        alert(
-            "Profile save செய்ய முடியவில்லை."
-        );
-
-        return;
-    }
-
-
-    /* -----------------------------------------
-       SUCCESS
-       ----------------------------------------- */
-
-    alert(
-        currentLanguage === "ta"
-            ? "உங்கள் பதிவு வெற்றிகரமாக சேமிக்கப்பட்டது. Admin approval பிறகு profile activate செய்யப்படும்."
-            : currentLanguage === "ml"
-            ? "നിങ്ങളുടെ രജിസ്ട്രേഷൻ വിജയകരമായി സംരക്ഷിച്ചു. Admin approval കഴിഞ്ഞാൽ profile activate ചെയ്യും."
-            : currentLanguage === "te"
-            ? "మీ నమోదు విజయవంతంగా సేవ్ చేయబడింది. Admin approval తర్వాత profile activate అవుతుంది."
-            : "ನಿಮ್ಮ ನೋಂದಣಿ ಯಶಸ್ವಿಯಾಗಿ ಉಳಿಸಲಾಗಿದೆ. Admin approval ನಂತರ profile activate ಆಗುತ್ತದೆ."
-    );
-
-
-    loadSavedProfile();
-
-    showMyProfile();
-}
-
-
-/* =========================================================
-   VALIDATION TEXT
-   ========================================================= */
-
-function getValidationText(
-    field
-) {
-
-    const messages = {
-
-        ta: {
-
-            name:
-                "பெயரை உள்ளிடுங்கள்.",
-
-            gender:
-                "பாலினத்தை தேர்வு செய்யுங்கள்.",
-
-            age:
-                "18 முதல் 80 வயதிற்குள் உள்ளிடுங்கள்.",
-
-            state:
-                "மாநிலத்தை தேர்வு செய்யுங்கள்.",
-
-            district:
-                "மாவட்டத்தை தேர்வு செய்யுங்கள்.",
-
-            taluk:
-                "வட்டத்தை தேர்வு செய்யுங்கள்.",
-
-            motherTongue:
-                "தாய்மொழியை தேர்வு செய்யுங்கள்.",
-
-            phone:
-                "கைபேசி எண்ணை உள்ளிடுங்கள்."
-        },
-
-
-        ml: {
-
-            name:
-                "പേര് നൽകുക.",
-
-            gender:
-                "ലിംഗം തിരഞ്ഞെടുക്കുക.",
-
-            age:
-                "18 മുതൽ 80 വരെ പ്രായം നൽകുക.",
-
-            state:
-                "സംസ്ഥാനം തിരഞ്ഞെടുക്കുക.",
-
-            district:
-                "ജില്ല തിരഞ്ഞെടുക്കുക.",
-
-            taluk:
-                "താലൂക്ക് തിരഞ്ഞെടുക്കുക.",
-
-            motherTongue:
-                "മാതൃഭാഷ തിരഞ്ഞെടുക്കുക.",
-
-            phone:
-                "മൊബൈൽ നമ്പർ നൽകുക."
-        },
-
-
-        te: {
-
-            name:
-                "పేరు నమోదు చేయండి.",
-
-            gender:
-                "లింగాన్ని ఎంచుకోండి.",
-
-            age:
-                "18 నుండి 80 మధ్య వయస్సు నమోదు చేయండి.",
-
-            state:
-                "రాష్ట్రాన్ని ఎంచుకోండి.",
-
-            district:
-                "జిల్లాను ఎంచుకోండి.",
-
-            taluk:
-                "మండలాన్ని ఎంచుకోండి.",
-
-            motherTongue:
-                "మాతృభాషను ఎంచుకోండి.",
-
-            phone:
-                "మొబైల్ నంబర్ నమోదు చేయండి."
-        },
-
-
-        kn: {
-
-            name:
-                "ಹೆಸರನ್ನು ನಮೂದಿಸಿ.",
-
-            gender:
-                "ಲಿಂಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
-
-            age:
-                "18 ರಿಂದ 80 ರವರೆಗೆ ವಯಸ್ಸನ್ನು ನಮೂದಿಸಿ.",
-
-            state:
-                "ರಾಜ್ಯವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
-
-            district:
-                "ಜಿಲ್ಲೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
-
-            taluk:
-                "ತಾಲೂಕನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
-
-            motherTongue:
-                "ಮಾತೃಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
-
-            phone:
-                "ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ."
-        }
-    };
-
-
-    return (
-        messages[
-            currentLanguage
-        ]?.[field] ||
-        "Please enter the required information."
-    );
-}
-
-
-/* =========================================================
-   DISPLAY PROFILE
-   ========================================================= */
-
-function displayProfile(
-    profile
-) {
-
-    if (!profile) return;
-
-
-    const container =
-        $("profileContent");
-
-
-    if (!container) return;
-
-
-    const genderText =
-        profile.gender === "male"
-            ? languageText[currentLanguage].male
-            : profile.gender === "female"
-            ? languageText[currentLanguage].female
-            : profile.gender;
-
-
-    container.innerHTML =
-        "";
-
-
-    const card =
-        document.createElement(
-            "div"
-        );
-
-
-    card.className =
-        "profile-card";
-
-
-    const title =
-        document.createElement(
-            "h3"
-        );
-
-
-    title.textContent =
-        profile.name;
-
-
-    card.appendChild(
-        title
-    );
-
-
-    const details = [
-
-        [
-            languageText[
-                currentLanguage
-            ].ageLabel,
-            profile.age
-            
-        ],
-        
-        [
-    languageText[
-        currentLanguage
-    ].complexion,
-    profile.complexion
-],
-
-[
-    languageText[
-        currentLanguage
-    ].height,
-    profile.height
-],
-
-[
-    languageText[
-        currentLanguage
-    ].weight,
-    profile.weight
-],
-
-        [
-            languageText[
-                currentLanguage
-            ].genderLabel,
-            genderText
-        ],
-
-        [
-            languageText[
-                currentLanguage
-            ].stateLabel,
-            getLocationDisplayName(
-                "state",
-                profile.state
-            )
-        ],
-
-        [
-            languageText[
-                currentLanguage
-            ].districtLabel,
-            getLocationDisplayName(
-                "district",
-                profile.district,
-                profile.state
-            )
-        ],
-
-        [
-            languageText[
-                currentLanguage
-            ].talukLabel,
-            profile.taluk
-        ],
-
-        [
-            languageText[
-                currentLanguage
-            ].motherTongueLabel,
-            getMotherTongueDisplay(
-                profile.motherTongue
-            )
-        ],
-
-        [
-            languageText[
-                currentLanguage
-            ].educationLabel,
-            profile.education
-        ],
-
-        [
-            languageText[
-                currentLanguage
-            ].occupationLabel,
-            profile.occupation
-        ],
-
-        [
-            languageText[
-                currentLanguage
-            ].motherNameLabel,
-            profile.motherName
-        ],
-
-        [
-            languageText[
-                currentLanguage
-            ].fatherNameLabel,
-            profile.fatherName
-        ]
-    ];
-
-
-    details.forEach(
-        function(item) {
-
-            if (
-                item[1] ===
-                undefined ||
-                item[1] ===
-                ""
-            ) {
-
-                return;
-            }
-
-
-            const row =
-                document.createElement(
-                    "p"
-                );
-
-
-            const strong =
-                document.createElement(
-                    "strong"
-                );
-
-
-            strong.textContent =
-                item[0] +
-                ": ";
-
-
-            row.appendChild(
-                strong
-            );
-
-
-            row.appendChild(
-                document.createTextNode(
-                    String(
-                        item[1]
-                    )
-                )
-            );
-
-
-            card.appendChild(
-                row
-            );
-        }
-    );
-
-
-    const status =
-        document.createElement(
-            "p"
-        );
-
-
-    status.textContent =
-        currentLanguage === "ta"
-            ? "நிலை: Admin Approval நிலுவையில்"
-            : currentLanguage === "ml"
-            ? "നില: Admin Approval കാത്തിരിക്കുന്നു"
-            : currentLanguage === "te"
-            ? "స్థితి: Admin Approval పెండింగ్‌లో ఉంది"
-            : "ಸ್ಥಿತಿ: Admin Approval ಬಾಕಿಯಿದೆ";
-
-
-    card.appendChild(
-        status
-    );
-
-
-    container.appendChild(
-        card
-    );
-}
-
-
-/* =========================================================
-   LOAD SAVED PROFILE
-   ========================================================= */
-
-function loadSavedProfile() {
-
-    const saved =
-        localStorage.getItem(
-            PROFILE_KEY
-        );
-
-
-    if (!saved) {
-
-        const container =
-            $("profileContent");
-
-
-        if (container) {
-
-            container.innerHTML =
-                "";
-
-
-            const message =
-                document.createElement(
-                    "p"
-                );
-
-
-            message.textContent =
-                languageText[
-                    currentLanguage
-                ].noProfile;
-
-
-            container.appendChild(
-                message
-            );
-        }
-
-
-        return;
-    }
-
-
-    try {
-
-        const profile =
-            JSON.parse(
-                saved
-            );
-
-
-        displayProfile(
-            profile
-        );
-
-    }
-    catch (error) {
-
-        console.error(
-            "Profile parse error:",
-            error
-        );
-    }
-}
-
-
-/* =========================================================
-   LOCATION DISPLAY NAME
-   ========================================================= */
-
-function getLocationDisplayName(
-    type,
-    key,
-    stateKey
-) {
-
-    if (!key) return "";
-
-
-    const languageData =
-        window.locationData &&
-        window.locationData[
-            currentLanguage
-        ];
-
-
-    if (!languageData) {
-
-        return key;
-    }
-
-
-    if (
-        type === "state"
-    ) {
-
-        const stateData =
-            languageData.states &&
-            languageData.states[
-                key
-            ];
-
-
-        return (
-            stateData?.name ||
-            key
-        );
-    }
-
-
-    if (
-        type === "district"
-    ) {
-
-        const stateData =
-            languageData.states &&
-            languageData.states[
-                stateKey
-            ];
-
-
-        return (
-            stateData?.districts?.[
-                key
-            ] ||
-            key
-        );
-    }
-
-
-    return key;
-}
-
-
-/* =========================================================
-   MOTHER TONGUE DISPLAY
-   ========================================================= */
-
-function getMotherTongueDisplay(
-    value
-) {
-
-    if (
-        currentLanguage === "ta"
-    ) {
-
-        if (
-            value === "ta"
-        ) return "தமிழ்";
-
-        if (
-            value === "ur"
-        ) return "உருது";
-    }
-
-
-    if (
-        currentLanguage === "ml"
-    ) {
-
-        return "മലയാളം";
-    }
-
-
-    if (
-        currentLanguage === "te"
-    ) {
-
-        return "తెలుగు";
-    }
-
-
-    if (
-        currentLanguage === "kn"
-    ) {
-
-        return "ಕನ್ನಡ";
-    }
-
-
-    return value || "";
-}
-
-
-/* =========================================================
-   SEARCH - LOAD STATES
-   ========================================================= */
-
-function loadSearchStates() {
-
-    const stateSelect =
-        $("searchState");
-
-    const districtSelect =
-        $("searchDistrict");
-
-    const talukSelect =
-        $("searchTaluk");
-
-
-    if (
-        !stateSelect
-    ) return;
-
-
-    const languageData =
-        window.locationData &&
-        window.locationData[
-            currentLanguage
-        ];
-
-
-    if (
-        !languageData ||
-        !languageData.states
-    ) return;
-
-
-    const text =
-        languageText[
-            currentLanguage
-        ];
-
-
-    stateSelect.innerHTML =
-        "";
-
-
-    if (districtSelect) {
-
-        districtSelect.innerHTML =
-            "";
-    }
-
-
-    if (talukSelect) {
-
-        talukSelect.innerHTML =
-            "";
-    }
-
-
-    addOption(
-        stateSelect,
-        "",
-        text.select
-    );
-
-
-    Object.keys(
-        languageData.states
-    ).forEach(
-        function(stateKey) {
-
-            addOption(
-                stateSelect,
-                stateKey,
-                languageData.states[
-                    stateKey
-                ].name
-            );
-        }
-    );
-}
-
-
-/* =========================================================
-   SEARCH - LOAD DISTRICTS
-   ========================================================= */
-
-function loadSearchDistricts() {
-
-    const stateSelect =
-        $("searchState");
-
-    const districtSelect =
-        $("searchDistrict");
-
-    const talukSelect =
-        $("searchTaluk");
-
-
-    if (
-        !stateSelect ||
-        !districtSelect
-    ) return;
-
-
-    const languageData =
-        window.locationData &&
-        window.locationData[
-            currentLanguage
-        ];
-
-
-    const text =
-        languageText[
-            currentLanguage
-        ];
-
-
-    districtSelect.innerHTML =
-        "";
-
-
-    if (talukSelect) {
-
-        talukSelect.innerHTML =
-            "";
-    }
-
-
-    addOption(
-        districtSelect,
-        "",
-        text.selectDistrict
-    );
-
-
-    if (
-        !stateSelect.value ||
-        !languageData
-    ) return;
-
-
-    const stateData =
-        languageData.states[
-            stateSelect.value
-        ];
-
-
-    if (!stateData) return;
-
-
-    Object.keys(
-        stateData.districts ||
-        {}
-    ).forEach(
-        function(districtKey) {
-
-            addOption(
-                districtSelect,
-                districtKey,
-                stateData.districts[
-                    districtKey
-                ]
-            );
-        }
-    );
-}
-
-
-/* =========================================================
-   SEARCH - LOAD TALUKS
-   ========================================================= */
-
-function loadSearchTaluks() {
-
-    const stateSelect =
-        $("searchState");
-
-    const districtSelect =
-        $("searchDistrict");
-
-    const talukSelect =
-        $("searchTaluk");
-
-
-    if (
-        !stateSelect ||
-        !districtSelect ||
-        !talukSelect
-    ) return;
-
-
-    const text =
-        languageText[
-            currentLanguage
-        ];
-
-
-    talukSelect.innerHTML =
-        "";
-
-
-    addOption(
-        talukSelect,
-        "",
-        text.selectTaluk
-    );
-
-
-    if (
-        !stateSelect.value ||
-        !districtSelect.value
-    ) return;
-
-
-    const languageData =
-        window.locationData &&
-        window.locationData[
-            currentLanguage
-        ];
-
-
-    const stateData =
-        languageData?.states?.[
-            stateSelect.value
-        ];
-
-
-    if (!stateData) return;
-
-
-    const taluks =
-        stateData.taluks?.[
-            districtSelect.value
-        ] || [];
-
-
-    taluks.forEach(
-        function(taluk) {
-
-            addOption(
-                talukSelect,
-                taluk,
-                taluk
-            );
-        }
-    );
-}
-
-
-/* =========================================================
-   SEARCH PROFILES
-   ========================================================= */
-
-function searchProfiles() {
-
-    const gender =
-        $("searchGender")?.value || "";
-
-
-    const state =
-        $("searchState")?.value || "";
-
-
-    const district =
-        $("searchDistrict")?.value || "";
-
-
-    const taluk =
-        $("searchTaluk")?.value || "";
-
-
-    const results =
-        $("searchResults");
-
-
-    if (!results) return;
-
-
-    /*
-       Currently localStorage contains only
-       the current user's profile.
-
-       Real multi-user search will require
-       Supabase/backend database.
-    */
-
-    results.innerHTML =
-        "";
-
-
-    const message =
-        document.createElement(
-            "p"
-        );
-
-
-    message.textContent =
-        currentLanguage === "ta"
-            ? "Search database இணைப்பு இன்னும் செய்யப்படவில்லை. Supabase இணைத்த பிறகு உண்மையான profiles இங்கே காட்டப்படும்."
-            : currentLanguage === "ml"
-            ? "Search database കണക്ഷൻ ഇതുവരെ ചേർത്തിട്ടില്ല. Supabase കണക്റ്റ് ചെയ്ത ശേഷം യഥാർത്ഥ profiles ഇവിടെ കാണിക്കും."
-            : currentLanguage === "te"
-            ? "Search database ఇంకా కనెక్ట్ చేయలేదు. Supabase కనెక్ట్ చేసిన తర్వాత నిజమైన profiles ఇక్కడ చూపിക്കും."
-            : "Search database ಇನ್ನೂ ಸಂಪರ್ಕಿಸಲಾಗಿಲ್ಲ. Supabase ಸಂಪರ್ಕಿಸಿದ ನಂತರ ನಿಜವಾದ profiles ಇಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ.";
-
-
-    results.appendChild(
-        message
-    );
-
-
-    console.log(
-        "Search filters:",
-        {
-            gender,
-            state,
-            district,
-            taluk
-        }
-    );
-}
-
-
-/* =========================================================
-   REMOVE OLD MUSLIM DECLARATION UI
-   ========================================================= */
-
-function removeOldMuslimDeclaration() {
-
-    const possibleIds = [
-
-        "muslimDeclaration",
-
-        "muslimDeclarationText",
-
-        "muslimText",
-
-        "muslimDeclarationLabel"
-    ];
-
-
-    possibleIds.forEach(
-        function(id) {
-
-            const element =
-                $(id);
-
-
-            if (!element) return;
-
-
-            /*
-               If the element is inside a label,
-               remove the whole label where possible.
-            */
-
-            const label =
-                element.closest(
-                    "label"
-                );
-
-
-            if (
-                label &&
-                label !== element
-            ) {
-
-                label.remove();
-
-            }
-            else {
-
-                element.remove();
-            }
-        }
-    );
-}
-
-
-/* =========================================================
-   REGISTRATION BUTTON CHECK
-   ========================================================= */
-
-function toggleRegisterButton() {
-
-    const agree =
-        $("agreeRules");
-
-
-    const button =
-        $("registrationPaymentButton");
-
-
-    if (
-        !agree ||
-        !button
-    ) return;
-
-
-    button.disabled =
-        !agree.checked;
-}
-
-
-/* =========================================================
-   PHOTO PREVIEW
-   ========================================================= */
-
-function previewPhoto(
-    event
-) {
-
-    const file =
-        event?.target?.files?.[0];
-
-
-    if (!file) return;
-
-
-    const preview =
-        $("photoPreview");
-
 
     if (!preview) return;
 
+    preview.pause();
 
-    const url =
-        URL.createObjectURL(
-            file
-        );
+    isAudioPlaying = false;
 
-
-    preview.src =
-        url;
-
-
-    preview.style.display =
-        "block";
+    setVisible($("pauseAudioButton"), false);
 }
 
 
-/* =========================================================
-   CHECK AUDIO / VIDEO
-   ========================================================= */
+/* ---------------------------------------------------------
+   9. AUDIO EVENTS
+--------------------------------------------------------- */
 
-function checkVideoDuration(
-    event
-) {
+document.addEventListener("DOMContentLoaded", () => {
 
-    /*
-       Video upload is intentionally disabled
-       for SKR NikKah.
+    const preview = $("audioPreview");
 
-       Audio only.
-    */
+    if (!preview) return;
 
-    if (
-        event?.target
-    ) {
+    preview.addEventListener("ended", () => {
 
-        event.target.value =
-            "";
-    }
+        isAudioPlaying = false;
 
-
-    alert(
-        currentLanguage === "ta"
-            ? "வீடியோ வசதி இல்லை. ஆடியோ மட்டும் பயன்படுத்தலாம்."
-            : currentLanguage === "ml"
-            ? "വീഡിയോ സൗകര്യമില്ല. ഓഡിയോ മാത്രം ഉപയോഗിക്കാം."
-            : currentLanguage === "te"
-            ? "వీడియో సౌకర్యం లేదు. ఆడియో మాత్రమే ఉపయోగించవచ్చు."
-            : "ವೀಡಿಯೊ ಸೌಲಭ್ಯವಿಲ್ಲ. ಆಡಿಯೋ ಮಾತ್ರ ಬಳಸಬಹುದು."
-    );
-}
-
-
-/* =========================================================
-   LOGOUT
-   ========================================================= */
-
-function logout() {
-
-    const confirmed =
-        confirm(
-            currentLanguage === "ta"
-                ? "Logout செய்ய வேண்டுமா?"
-                : currentLanguage === "ml"
-                ? "Logout ചെയ്യണോ?"
-                : currentLanguage === "te"
-                ? "Logout చేయాలా?"
-                : "Logout ಮಾಡಬೇಕೇ?"
-        );
-
-
-    if (!confirmed) return;
-
-
-    localStorage.removeItem(
-        PROFILE_KEY
-    );
-
-
-    /*
-       Language remains saved.
-       User can continue using selected language.
-    */
-
-    showHome();
-}
-
-
-/* =========================================================
-   ESCAPE HTML
-   ========================================================= */
-
-function escapeHTML(
-    value
-) {
-
-    if (
-        value === null ||
-        value === undefined
-    ) {
-
-        return "";
-    }
-
-
-    return String(value)
-        .replace(
-            /&/g,
-            "&amp;"
-        )
-        .replace(
-            /</g,
-            "&lt;"
-        )
-        .replace(
-            />/g,
-            "&gt;"
-        )
-        .replace(
-            /"/g,
-            "&quot;"
-        )
-        .replace(
-            /'/g,
-            "&#039;"
-        );
-}
-
-
-/* =========================================================
-   DOM CONTENT LOADED
-   ========================================================= */
-
-document.addEventListener(
-    "DOMContentLoaded",
-    function() {
-
-        console.log(
-            "SKR NikKah MAIN.JS loaded"
-        );
-        
-        document.addEventListener("DOMContentLoaded", function() {
-    
-    const nameInput = $("name");
-    
-    if (nameInput) {
-        
-        nameInput.addEventListener("input", function() {
-            
-            if (this.value.length > 30) {
-                this.value =
-                    this.value.substring(0, 30);
-            }
-            
-        });
-        
-    }
-    
+        setVisible($("pauseAudioButton"), false);
+    });
 });
 
 
-        /* -----------------------------------------
-           CHECK LOCATION.JS
-           ----------------------------------------- */
+/* ---------------------------------------------------------
+   10. RULES CONTENT
+--------------------------------------------------------- */
 
-        if (
-            window.locationData
-        ) {
+const rulesText = {
 
-            console.log(
-                "✅ location.js loaded"
-            );
+    ta: `
+        <h3>Southern NikKah விதிமுறைகள்</h3>
+        <p>1. சரியான தனிப்பட்ட தகவல்களை மட்டும் பதிவு செய்ய வேண்டும்.</p>
+        <p>2. வயது 18 முதல் 80 வரை இருக்க வேண்டும்.</p>
+        <p>3. மற்றவர்களின் புகைப்படம் அல்லது தகவல்களை அனுமதியின்றி பயன்படுத்தக்கூடாது.</p>
+        <p>4. தவறான தகவல்கள் அல்லது போலி பதிவுகள் அனுமதிக்கப்படாது.</p>
+        <p>5. ஒவ்வொரு புதிய பதிவும் Admin Approval பெற்ற பிறகே பொதுவில் காணப்படும்.</p>
+        <p>6. Profile திருத்தப்பட்டால் மீண்டும் Admin Approval தேவைப்படும்.</p>
+        <p>7. Contact Number பார்ப்பது கட்டண வசதி.</p>
+        <p>8. மற்ற உறுப்பினர்களைத் தொந்தரவு செய்யக்கூடாது.</p>
+        <p>9. தவறான பயன்பாடு கண்டறியப்பட்டால் கணக்கு தடை செய்யப்படலாம்.</p>
+        <p>10. பதிவு செய்வது இலவசம்.</p>
+    `,
 
-            console.log(
-                "Available languages:",
-                Object.keys(
-                    window.locationData
-                )
-            );
+    ml: `
+        <h3>Southern NikKah നിയമങ്ങൾ</h3>
+        <p>1. ശരിയായ വ്യക്തിഗത വിവരങ്ങൾ മാത്രം നൽകുക.</p>
+        <p>2. പ്രായം 18 മുതൽ 80 വരെ ആയിരിക്കണം.</p>
+        <p>3. വ്യാജ വിവരങ്ങൾ അനുവദനീയമല്ല.</p>
+        <p>4. അഡ്മിൻ അംഗീകരിച്ച ശേഷമേ പ്രൊഫൈൽ പൊതുവിൽ കാണൂ.</p>
+        <p>5. തിരുത്തിയ പ്രൊഫൈലിനും വീണ്ടും അംഗീകാരം ആവശ്യമാണ്.</p>
+        <p>6. ഫോൺ നമ്പർ കാണുന്നത് പണമടച്ചുള്ള സൗകര്യമാണ്.</p>
+        <p>7. രജിസ്ട്രേഷൻ സൗജന്യമാണ്.</p>
+    `,
 
+    te: `
+        <h3>Southern NikKah నియమాలు</h3>
+        <p>1. సరైన వ్యక్తిగత వివరాలను మాత్రమే నమోదు చేయాలి.</p>
+        <p>2. వయస్సు 18 నుండి 80 మధ్య ఉండాలి.</p>
+        <p>3. తప్పుడు వివరాలు అనుమతించబడవు.</p>
+        <p>4. అడ్మిన్ ఆమోదించిన తర్వాతే ప్రొఫైల్ అందరికీ కనిపిస్తుంది.</p>
+        <p>5. మార్చిన ప్రొఫైల్‌కు మళ్లీ ఆమోదం అవసరం.</p>
+        <p>6. ఫోన్ నంబర్ చూడటం చెల్లింపు సదుపాయం.</p>
+        <p>7. నమోదు ఉచితం.</p>
+    `,
+
+    kn: `
+        <h3>Southern NikKah ನಿಯಮಗಳು</h3>
+        <p>1. ಸರಿಯಾದ ವೈಯಕ್ತಿಕ ಮಾಹಿತಿಯನ್ನು ಮಾತ್ರ ನಮೂದಿಸಿ.</p>
+        <p>2. ವಯಸ್ಸು 18 ರಿಂದ 80ರ ನಡುವೆ ಇರಬೇಕು.</p>
+        <p>3. ತಪ್ಪು ಮಾಹಿತಿಯನ್ನು ಅನುಮತಿಸಲಾಗುವುದಿಲ್ಲ.</p>
+        <p>4. ನಿರ್ವಾಹಕರ ಅನುಮೋದನೆಯ ನಂತರವೇ ಪ್ರೊಫೈಲ್ ಸಾರ್ವಜನಿಕವಾಗಿ ಕಾಣುತ್ತದೆ.</p>
+        <p>5. ತಿದ್ದುಪಡಿ ಮಾಡಿದ ಪ್ರೊಫೈಲ್‌ಗೆ ಮತ್ತೆ ಅನುಮೋದನೆ ಅಗತ್ಯ.</p>
+        <p>6. ಸಂಪರ್ಕ ಸಂಖ್ಯೆಯನ್ನು ನೋಡುವುದು ಪಾವತಿ ಸೌಲಭ್ಯವಾಗಿದೆ.</p>
+        <p>7. ನೋಂದಣಿ ಉಚಿತವಾಗಿದೆ.</p>
+    `
+};
+
+
+/* ---------------------------------------------------------
+   11. SHOW RULES
+--------------------------------------------------------- */
+
+function showRules() {
+
+    const modal = $("rulesModal");
+    const content = $("rulesContent");
+
+    if (!modal || !content) return;
+
+    content.innerHTML =
+        rulesText[currentLanguage] || rulesText.ta;
+
+    setVisible(modal, true);
+}
+
+
+/* ---------------------------------------------------------
+   12. CLOSE RULES
+--------------------------------------------------------- */
+
+function closeRules() {
+
+    setVisible($("rulesModal"), false);
+}
+
+
+/* ---------------------------------------------------------
+   13. CLOSE MODAL WHEN BACKGROUND CLICKED
+--------------------------------------------------------- */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const modal = $("rulesModal");
+
+    if (!modal) return;
+
+    modal.addEventListener("click", event => {
+
+        if (event.target === modal) {
+            closeRules();
         }
-        else {
+    });
+});
 
-            console.error(
-                "❌ location.js NOT loaded"
-            );
-        }
 
-
-        /* -----------------------------------------
-           IMPORTANT:
-           ALWAYS START ON LANGUAGE SCREEN
-           ----------------------------------------- */
-
-        const languageScreen =
-            $("languageScreen");
-
-
-        const mainApp =
-            $("mainApp");
-
-
-        if (languageScreen) {
-
-            languageScreen.style.display =
-                "block";
-        }
-
-
-        if (mainApp) {
-
-            mainApp.classList.add(
-                "hidden"
-            );
-
-            mainApp.style.display =
-                "none";
-        }
-
-
-        /*
-           Do NOT call selectLanguage()
-           automatically here.
-
-           User must press one of the
-           four language buttons.
-        */
-
-
-        /* -----------------------------------------
-           REMOVE OLD MUSLIM DECLARATION
-           ----------------------------------------- */
-
-        removeOldMuslimDeclaration();
-
-
-        /* -----------------------------------------
-           RULE CHECKBOX
-           ----------------------------------------- */
-
-        const agreeRules =
-            $("agreeRules");
-
-
-        if (agreeRules) {
-
-            agreeRules.addEventListener(
-                "change",
-                toggleRegisterButton
-            );
-        }
-
-
-        toggleRegisterButton();
-
-
-        /* -----------------------------------------
-           AGE
-           ----------------------------------------- */
-
-        const ageInput =
-            $("age");
-
-
-        if (ageInput) {
-
-            ageInput.setAttribute(
-                "min",
-                "18"
-            );
-
-            ageInput.setAttribute(
-                "max",
-                "80"
-            );
-
-
-            ageInput.addEventListener(
-                "input",
-                function() {
-
-                    limitAge(
-                        ageInput
-                    );
-                }
-            );
-        }
-
-
-        /* -----------------------------------------
-           STATE
-           ----------------------------------------- */
-
-        const stateSelect =
-            $("state");
-
-
-        if (stateSelect) {
-
-            stateSelect.addEventListener(
-                "change",
-                loadDistricts
-            );
-        }
-
-
-        /* -----------------------------------------
-           DISTRICT
-           ----------------------------------------- */
-
-        const districtSelect =
-            $("district");
-
-
-        if (districtSelect) {
-
-            districtSelect.addEventListener(
-                "change",
-                loadTaluks
-            );
-        }
-
-
-        /* -----------------------------------------
-           SEARCH STATE
-           ----------------------------------------- */
-
-        const searchState =
-            $("searchState");
-
-
-        if (searchState) {
-
-            searchState.addEventListener(
-                "change",
-                loadSearchDistricts
-            );
-        }
-
-
-        /* -----------------------------------------
-           SEARCH DISTRICT
-           ----------------------------------------- */
-
-        const searchDistrict =
-            $("searchDistrict");
-
-
-        if (searchDistrict) {
-
-            searchDistrict.addEventListener(
-                "change",
-                loadSearchTaluks
-            );
-        }
-
-
-        /* -----------------------------------------
-           PHONE INPUT
-           ----------------------------------------- */
-
-        const phone =
-            $("phone");
-
-
-        if (phone) {
-
-            phone.setAttribute(
-                "maxlength",
-                "10"
-            );
-
-
-            phone.addEventListener(
-                "input",
-                function() {
-
-                    phone.value =
-                        phone.value
-                            .replace(
-                                /\D/g,
-                                ""
-                            )
-                            .slice(
-                                0,
-                                10
-                            );
-
-                    phoneVerified =
-                        false;
-                }
-            );
-        }
-
-
-        /* -----------------------------------------
-           CLOSE RULE MODAL ON BACKDROP
-           ----------------------------------------- */
-
-        const rulesModal =
-            $("rulesModal");
-
-
-        if (rulesModal) {
-
-            rulesModal.addEventListener(
-                "click",
-                function(event) {
-
-                    if (
-                        event.target ===
-                        rulesModal
-                    ) {
-
-                        closeRules();
-                    }
-                }
-            );
-        }
-
-
-        /* -----------------------------------------
-           ESC KEY
-           ----------------------------------------- */
-
-        document.addEventListener(
-            "keydown",
-            function(event) {
-
-                if (
-                    event.key ===
-                    "Escape"
-                ) {
-
-                    closeRules();
-
-                    closeMenu();
-                }
-            }
-        );
-
-
-        console.log(
-            "✅ SKR NikKah ready"
-        );
-
-    }
-);
-
+console.log("Southern NikKah Part 3 loaded");
 
 /* =========================================================
-   GLOBAL FUNCTIONS
+   Southern NikKah - MAIN.JS
+   PART 4: SEARCH + MY PROFILE + ADMIN ENTRY
    ========================================================= */
 
-window.selectLanguage =
-    selectLanguage;
+/* ---------------------------------------------------------
+   1. SECRET ADMIN ENTRY
+--------------------------------------------------------- */
 
-window.changeLanguage =
-    changeLanguage;
+let adminTapCount = 0;
+let adminTapTimer = null;
 
-window.showHome =
-    showHome;
+function handleSecretAdminTap() {
 
-window.showRegistration =
-    showRegistration;
+    adminTapCount++;
 
-window.showSearch =
-    showSearch;
+    if (adminTapTimer) {
+        clearTimeout(adminTapTimer);
+    }
 
-window.showMyProfile =
-    showMyProfile;
+    adminTapTimer = setTimeout(() => {
+        adminTapCount = 0;
+    }, 3000);
 
-window.toggleMenu =
-    toggleMenu;
+    if (adminTapCount >= 5) {
 
-window.closeMenu =
-    closeMenu;
+        adminTapCount = 0;
 
-window.loadStates =
-    loadStates;
+        clearTimeout(adminTapTimer);
 
-window.loadDistricts =
-    loadDistricts;
+        setVisible($("mainApp"), false);
+        setVisible($("languageScreen"), false);
+        setVisible($("userTypeScreen"), false);
 
-window.loadTaluks =
-    loadTaluks;
+        setVisible($("adminLoginSection"), true);
+        setVisible($("adminDashboardSection"), false);
 
-window.loadMotherTongue =
-    loadMotherTongue;
+        setMessage("adminLoginMessage", "");
+    }
+}
 
-window.limitAge =
-    limitAge;
 
-window.showRules =
-    showRules;
+/* ---------------------------------------------------------
+   2. SEARCH PROFILES
+--------------------------------------------------------- */
 
-window.closeRules =
-    closeRules;
+// PUBLIC PROFILE SEARCH
 
-window.startRecording =
-    startRecording;
+async function searchProfiles() {
 
-window.stopRecording =
-    stopRecording;
-
-window.toggleAudioPlayback =
-    toggleAudioPlayback;
-
-window.sendOTP =
-    sendOTP;
-
-window.verifyOTP =
-    verifyOTP;
-
-window.startRegistrationPayment =
-    startRegistrationPayment;
-
-window.createProfile =
-    createProfile;
-
-window.loadSavedProfile =
-    loadSavedProfile;
-
-window.loadSearchStates =
-    loadSearchStates;
-
-window.loadSearchDistricts =
-    loadSearchDistricts;
-
-window.loadSearchTaluks =
-    loadSearchTaluks;
-
-window.searchProfiles =
-    searchProfiles;
-
-window.toggleRegisterButton =
-    toggleRegisterButton;
-
-window.previewPhoto =
-    previewPhoto;
-
-window.checkVideoDuration =
-    checkVideoDuration;
-
-window.logout =
-    logout;
-
-window.escapeHTML =
-    escapeHTML;
+    const gender = getValue("searchGender");
+    const state = getValue("searchState");
+    const district = getValue("searchDistrict");
+    const taluk = getValue("searchTaluk");
+    console.log("SEARCH VALUES:", {
+    gender,
+    state,
+    district,
+    taluk
+});
     
-    // =========================================================
-// OWN HOUSE
-// =========================================================
+    
+    
+    
+    
 
-function handleOwnHouse() {
+    const results = $("searchResults");
+    if (!results) return;
+
+    if (!state) {
+        alert("மாநிலத்தை தேர்வு செய்யுங்கள்.");
+        return;
+    }
+
+    if (!district) {
+        alert("மாவட்டத்தை தேர்வு செய்யுங்கள்.");
+        return;
+    }
+
+    results.replaceChildren();
+
+    const loading = document.createElement("p");
+    loading.textContent = "Profiles தேடப்படுகிறது...";
+    results.appendChild(loading);
+
+    try {
+
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) throw userError;
+
+        if (!user) {
+            throw new Error("முதலில் Member Login செய்யுங்கள்.");
+        }
+
+        let query = supabaseClient
+            .from("profiles")
+            .select("*")
+            .eq("approval_status", "approved")
+            .eq("is_blocked", false)
+            .neq("user_id", user.id);
+
+        if (gender) query = query.eq("gender", gender);
+        if (state) query = query.eq("state", state);
+        if (district) query = query.eq("district", district);
+        if (taluk) query = query.eq("taluk", taluk);
+
+        const { data, error } = await query;
+        
+        console.log("SEARCH ERROR:", error);
+console.log("SEARCH DATA:", data);
+
+        if (error) throw error;
+
+        results.replaceChildren();
+
+        if (!data || data.length === 0) {
+            const message = document.createElement("p");
+            message.textContent =
+                "பொருத்தமான Profiles எதுவும் இல்லை.";
+            results.appendChild(message);
+            return;
+        }
+
+        // Get likes made by current member
+        const { data: myLikes, error: likesError } =
+            await supabaseClient
+                .from("profile_likes")
+                .select("liked_user_id")
+                .eq("liker_user_id", user.id);
+
+        if (likesError) throw likesError;
+
+        const likedUsers = new Set(
+            (myLikes || []).map(item => item.liked_user_id)
+        );
+
+        data.forEach(profile => {
+
+            const card = document.createElement("div");
+            card.className = "form-card";
+
+            const name = document.createElement("h3");
+            name.textContent = profile.name || "பெயர் இல்லை";
+
+            const age = document.createElement("p");
+            age.textContent = "Age: " + (profile.age || "-");
+
+            const location = document.createElement("p");
+            location.textContent =
+                "District: " + (profile.district || "-");
+
+            const status = document.createElement("p");
+            status.textContent =
+                "Status: " + profile.approval_status;
+
+            const likeButton = document.createElement("button");
+            likeButton.type = "button";
+
+            let isLiked = likedUsers.has(profile.user_id);
+
+            function updateLikeButton() {
+                likeButton.textContent = isLiked
+                    ? "♥ Liked"
+                    : "♡ Like";
+
+                likeButton.style.background =
+                    isLiked ? "#e54865" : "#087f5b";
+
+                likeButton.style.color = "#ffffff";
+            }
+
+            updateLikeButton();
+
+            likeButton.onclick = async () => {
+
+                likeButton.disabled = true;
+
+                try {
+
+                    if (isLiked) {
+
+                        const { error: deleteError } =
+                            await supabaseClient
+                                .from("profile_likes")
+                                .delete()
+                                .eq("liker_user_id", user.id)
+                                .eq("liked_user_id", profile.user_id);
+
+                        if (deleteError) throw deleteError;
+
+                        isLiked = false;
+                        likedUsers.delete(profile.user_id);
+
+                    } else {
+
+                        const { error: insertError } =
+                            await supabaseClient
+                                .from("profile_likes")
+                                .insert({
+                                    liker_user_id: user.id,
+                                    liked_user_id: profile.user_id
+                                });
+
+                        if (insertError) throw insertError;
+
+                        isLiked = true;
+                        likedUsers.add(profile.user_id);
+                    }
+
+                    updateLikeButton();
+
+                } catch (error) {
+
+                    console.error("Like Error:", error);
+                    alert("Like மாற்ற முடியவில்லை: " + error.message);
+
+                } finally {
+                    likeButton.disabled = false;
+                }
+            };
+
+            card.append(
+                name,
+                age,
+                location,
+                status,
+                likeButton
+            );
+
+            results.appendChild(card);
+        });
+
+    } catch (error) {
+
+        console.error("Profile Search Error:", error);
+
+        results.replaceChildren();
+
+        const message = document.createElement("p");
+        message.textContent = "Search Error: " + error.message;
+
+        results.appendChild(message);
+    }
+}
+
+window.searchProfiles = searchProfiles;
+
+/* ---------------------------------------------------------
+   3. MY PROFILE
+--------------------------------------------------------- */
+
+
+async function loadMyProfile() {
+
+    const profileCard = $("profileCard");
+
+    if (!profileCard) return;
+
+    profileCard.replaceChildren();
+
+    const message = document.createElement("p");
+    message.textContent = "உங்கள் Profile ஏற்றப்படுகிறது...";
+    profileCard.appendChild(message);
+
+    try {
+
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) throw userError;
+
+        if (!user) {
+            throw new Error("முதலில் Member Login செய்யுங்கள்.");
+        }
+
+        const { data: profile, error } =
+            await supabaseClient
+                .from("profiles")
+                .select("*")
+                .eq("user_id", user.id)
+                .maybeSingle();
+
+        if (error) throw error;
+
+        profileCard.replaceChildren();
+
+        if (!profile) {
+            const p = document.createElement("p");
+            p.textContent =
+                "உங்கள் Profile Database-ல் இன்னும் இல்லை.";
+            profileCard.appendChild(p);
+            return;
+        }
+             const profileDetailsCard = document.createElement("div");
+profileDetailsCard.className = "profile-details-card";
+profileCard.appendChild(profileDetailsCard);
+             
+             const fields = [
+            ["பெயர்", profile.name],
+            ["வயது", profile.age],
+            ["பாலினம்", profile.gender],
+            ["மாவட்டம்", profile.district],
+            ["வட்டம்", profile.taluk],
+            ["Profile Status", profile.approval_status]
+        ];
+
+        fields.forEach(([label, value]) => {
+
+            const p = document.createElement("p");
+            p.textContent = label + ": " + (value ?? "-");
+            profileDetailsCard.appendChild(p);
+        });
+
+        if (profile.approval_status === "pending") {
+            const p = document.createElement("p");
+            p.textContent =
+                "உங்கள் Profile Admin Approval-க்காக காத்திருக்கிறது.";
+            profileDetailsCard.appendChild(p);
+        }
+            
+            // PROFILE EDIT BUTTON
+const editButton = document.createElement("button");
+
+editButton.type = "button";
+editButton.className = "primary-btn";
+editButton.textContent = "✏️ Profile Edit";
+
+editButton.onclick = showMemberProfileEdit;
+
+profileDetailsCard.appendChild(editButton);
+         
+        // MEMBER FEEDBACK & ADMIN REPLIES
+        const feedbackSection = document.createElement("div");
+feedbackSection.className = "my-feedback-section";
+profileCard.appendChild(feedbackSection);
+        
+        
+        
+        const feedbackHeading = document.createElement("h3");
+        feedbackHeading.textContent =
+            "💬 எனது கருத்துகள் & Admin பதில்கள்";
+
+        feedbackSection.appendChild(feedbackHeading);
+
+        const { data: feedbackList, error: feedbackError } =
+            await supabaseClient
+                .from("feedback")
+                .select("id, subject, message, status, admin_reply, created_at")
+                .eq("user_id", user.id)
+                .order("created_at", { ascending: false });
+
+        if (feedbackError) throw feedbackError;
+
+        if (!feedbackList || feedbackList.length === 0) {
+
+            const emptyMessage = document.createElement("p");
+            emptyMessage.textContent =
+                "நீங்கள் இதுவரை கருத்து அல்லது புகார் அனுப்பவில்லை.";
+
+            profileCard.appendChild(emptyMessage);
+
+        } else {
+
+            feedbackList.forEach(item => {
+
+                const card = document.createElement("div");
+             
+             card.className = "my-feedback-card";
+
+                const subject = document.createElement("h4");
+                subject.textContent =
+                    item.subject || "கருத்து / புகார்";
+
+                const message = document.createElement("p");
+                message.textContent =
+                    "உங்கள் கருத்து: " + (item.message || "");
+
+            
+const status = document.createElement("span");
+
+const currentStatus =
+    (item.status || "pending").toLowerCase();
+
+status.className =
+    "feedback-status " +
+    (currentStatus === "resolved" ? "resolved" : "pending");
+
+status.textContent =
+    currentStatus === "resolved"
+        ? "✓ Resolved"
+        : "⏳ Pending";
+
+                const reply = document.createElement("p");
+                reply.textContent = item.admin_reply
+                    ? "Admin பதில்: " + item.admin_reply
+                    : "Admin பதில் இன்னும் வரவில்லை.";
+
+                card.append(
+                    subject,
+                    message,
+                    status,
+                    reply
+                );
+
+                feedbackSection.appendChild(card);
+
+            });
+        }
+
+    } catch (error) {
+
+        console.error("Load My Profile Error:", error);
+
+        profileCard.replaceChildren();
+
+        const p = document.createElement("p");
+        p.textContent = "Profile Error: " + error.message;
+        profileCard.appendChild(p);
+    }
+}
+
+window.loadMyProfile = loadMyProfile;
+
+
+/* ---------------------------------------------------------
+   4. FEEDBACK SUBMISSION
+--------------------------------------------------------- */
+
+
+async function submitFeedback() {
+
+    const feedback = getValue("feedbackText");
+
+    if (feedback.length < 5) {
+        alert("குறைந்தது 5 எழுத்துகள் கொண்ட கருத்தை உள்ளிடுங்கள்.");
+        $("feedbackText")?.focus();
+        return;
+    }
+
+    if (feedback.length > 1000) {
+        alert("கருத்து 1000 எழுத்துகளுக்குள் இருக்க வேண்டும்.");
+        return;
+    }
+
+    try {
+
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) throw userError;
+
+        if (!user) {
+            alert("முதலில் Member Login செய்யுங்கள்.");
+            return;
+        }
+
+        const { error } = await supabaseClient
+            .from("feedback")
+       .insert({
+    user_id: user.id,
+    subject: "கருத்து / புகார்",
+    message: feedback,
+    status: "pending"
+});
+
+        if (error) throw error;
+
+        alert("உங்கள் கருத்து வெற்றிகரமாக அனுப்பப்பட்டது.");
+
+        $("feedbackText").value = "";
+
+    } catch (error) {
+
+        console.error("Feedback Submit Error:", error);
+        alert("கருத்தை அனுப்ப முடியவில்லை: " + error.message);
+    }
+}
+
+window.submitFeedback = submitFeedback;
+
+
+/* ---------------------------------------------------------
+   5. MENU INITIALIZATION
+--------------------------------------------------------- */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    setVisible($("sideMenu"), false);
+
+    const secretTrigger = $("secretAdminTrigger");
+
+    if (secretTrigger) {
+        secretTrigger.style.cursor = "pointer";
+    }
+
+    console.log("Southern NikKah Part 4 loaded");
+});
+
+
+console.log("Southern NikKah Search and Profile ready");
+
+// SECRET ADMIN ENTRY
+let adminLogoTapCount = 0;
+let adminLogoTapTimer = null;
+
+document.addEventListener("DOMContentLoaded", () => {
     
-    const ownHouse =
-        $("ownHouse");
+    const logo = document.getElementById("secretAdminLogo");
     
-    const countGroup =
-        $("ownHouseCountGroup");
+    if (!logo) return;
     
-    const countInput =
-        $("ownHouseCount");
+    logo.addEventListener("click", () => {
+        
+        adminLogoTapCount++;
+        
+        clearTimeout(adminLogoTapTimer);
+        
+        adminLogoTapTimer = setTimeout(() => {
+            adminLogoTapCount = 0;
+        }, 2000);
+        
+        if (adminLogoTapCount >= 5) {
+            
+            adminLogoTapCount = 0;
+            
+            const adminLogin =
+                document.getElementById("adminLoginSection");
+            
+            if (adminLogin) {
+                adminLogin.classList.remove("hidden");
+                adminLogin.scrollIntoView({
+                    behavior: "smooth"
+                });
+            }
+            
+            console.log("Secret Admin Entry opened");
+        }
+        
+    });
     
-    if (!ownHouse || !countGroup) {
+});
+
+// ADMIN LOGIN
+async function adminLogin() {
+    
+    const email =
+        $("adminEmail")?.value.trim();
+    
+    const password =
+        $("adminPassword")?.value;
+    
+    if (!email || !password) {
+        setMessage(
+            "adminLoginMessage",
+            "Email மற்றும் Password உள்ளிடுங்கள்"
+        );
         return;
     }
     
-    if (ownHouse.value === "yes") {
-        
-        countGroup.style.display = "block";
-        
-    } else {
-        
-        countGroup.style.display = "none";
-        
-        if (countInput) {
-            countInput.value = "";
-        }
-    }
-}
-const ownHouseCountInput = $("ownHouseCount");
-
-if (ownHouseCountInput) {
-    
-    ownHouseCountInput.addEventListener(
-        "input",
-        function() {
-            
-            let value = this.value
-                .replace(/\D/g, "")
-                .slice(0, 2);
-            
-            this.value = value;
-        }
+    setMessage(
+        "adminLoginMessage",
+        "சரிபார்க்கப்படுகிறது..."
     );
+    
+    try {
+        
+        const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+            email,
+            password
+        });
+        
+        if (error) throw error;
+        
+        const { data: isAdmin, error: adminError } =
+        await supabaseClient.rpc("is_admin");
+        
+        if (adminError) throw adminError;
+        
+        if (isAdmin !== true) {
+            
+            await supabaseClient.auth.signOut();
+            
+            throw new Error(
+                "இந்தக் கணக்கிற்கு Admin அனுமதி இல்லை."
+            );
+        }
+        
+        setVisible($("adminLoginSection"), false);
+        setVisible($("adminDashboardSection"), true);
+        
+        await loadAdminDashboard();
+        
+        setMessage(
+            "adminLoginMessage",
+            "Admin Login வெற்றிகரமாக முடிந்தது."
+        );
+        
+        console.log("Admin authenticated");
+        
+    } catch (error) {
+        
+        console.error("Admin Login Error:", error);
+        
+        setMessage(
+            "adminLoginMessage",
+            error.message || "Login தோல்வியடைந்தது."
+        );
+    }
 }
 
 
-function showAdminLogin() {
+// ADMIN LOGOUT
+async function adminLogout() {
     
-    const loginSection =
-        $("adminLoginSection");
+    const { error } =
+    await supabaseClient.auth.signOut();
     
-    if (loginSection) {
-        loginSection.style.display = "block";
+    if (error) {
+        console.error("Admin Logout Error:", error);
+        return;
     }
     
-    const mainApp =
-        $("mainApp");
+    if ($("adminEmail")) {
+        $("adminEmail").value = "";
+    }
     
-    if (mainApp) {
-        mainApp.style.display = "none";
+    if ($("adminPassword")) {
+        $("adminPassword").value = "";
+    }
+    
+    setVisible($("adminDashboardSection"), false);
+    setVisible($("adminLoginSection"), false);
+    setVisible($("languageScreen"), true);
+    
+    console.log("Admin logged out");
+}
+
+window.adminLogin = adminLogin;
+window.adminLogout = adminLogout;
+
+// ADMIN SESSION VERIFICATION
+async function verifyAdminSession() {
+    
+    try {
+        
+        const { data: sessionData, error } =
+        await supabaseClient.auth.getSession();
+        
+        if (error) throw error;
+        
+        const session = sessionData.session;
+        
+        if (!session) {
+            setVisible($("adminDashboardSection"), false);
+            return false;
+        }
+        
+        const { data: isAdmin, error: adminError } =
+        await supabaseClient.rpc("is_admin");
+        
+        if (adminError) throw adminError;
+        
+        if (isAdmin !== true) {
+            await supabaseClient.auth.signOut();
+            setVisible($("adminDashboardSection"), false);
+            return false;
+        }
+        
+        return true;
+        
+    } catch (error) {
+        
+        console.error("Admin Session Error:", error);
+        
+        setVisible($("adminDashboardSection"), false);
+        
+        return false;
     }
 }
+
+window.verifyAdminSession = verifyAdminSession;
+// LOAD PENDING PROFILES
+async function loadPendingProfiles() {
+    
+    const container = $("adminPendingProfiles");
+    
+    if (!container) {
+        console.error("adminPendingProfiles element not found");
+        return;
+    }
+    
+    container.innerHTML = "Pending Profiles ஏற்றப்படுகிறது...";
+    
+    try {
+        
+        const { data, error } = await supabaseClient
+            .from("profiles")
+            .select("*")
+            .eq("approval_status", "pending");
+        
+        if (error) throw error;
+        
+        if (!data || data.length === 0) {
+            container.innerHTML = "Pending Profiles எதுவும் இல்லை.";
+            return;
+        }
+        container.innerHTML = data.map(profile => `
+    <div class="form-card">
+
+        <h3>${profile.name || "பெயர் இல்லை"}</h3>
+
+        <p>Age: ${profile.age || "-"}</p>
+
+        <p>District: ${profile.district || "-"}</p>
+
+        <p>Status: ${profile.approval_status}</p>
+
+        <button type="button"
+            onclick="updateProfileApproval('${profile.id}', 'approved')">
+            ✅ Approve
+        </button>
+
+        <button type="button"
+            onclick="updateProfileApproval('${profile.id}', 'rejected')">
+            ❌ Reject
+        </button>
+
+    </div>
+`).join("");
+    } catch (error) {
+        
+        console.error("Pending Profiles Error:", error);
+        
+        container.innerHTML =
+            "Profiles ஏற்றுவதில் பிழை: " + error.message;
+    }
+    }
+    
+    window.loadPendingProfiles = loadPendingProfiles;
+    // UPDATE PROFILE APPROVAL
+async function updateProfileApproval(profileId, status) {
+    
+    if (!["approved", "rejected"].includes(status)) {
+        return;
+    }
+    
+    const { error } = await supabaseClient
+        .from("profiles")
+        .update({ approval_status: status })
+        .eq("id", profileId);
+    
+    if (error) {
+        console.error("Approval Error:", error);
+        alert(error.message);
+        return;
+    }
+    
+    alert("Profile Status Updated: " + status);
+    
+    await loadPendingProfiles();
+    await loadAdminDashboard();
+}
+
+window.updateProfileApproval = updateProfileApproval;
+// LOAD ALL PROFILES
+
+// LOAD ALL PROFILES
+async function loadAllProfiles() {
+    
+    const container = $("adminContent");
+    
+    if (!container) {
+        console.error("adminContent not found");
+        return;
+    }
+    
+    container.innerHTML = "All Profiles ஏற்றப்படுகிறது...";
+    
+    try {
+        
+        const { data, error } = await supabaseClient
+            .from("profiles")
+            .select("*")
+            .order("created_at", { ascending: false });
+        
+        if (error) throw error;
+        
+        if (!data || data.length === 0) {
+            container.innerHTML = "Profiles எதுவும் இல்லை.";
+            return;
+        }
+        
+        await loadAdminDashboard();
+        
+        container.innerHTML = data.map(profile => `
+            <div class="form-card">
+
+                <h3>${profile.name || "பெயர் இல்லை"}</h3>
+
+                <p>Age: ${profile.age || "-"}</p>
+
+                <p>District: ${profile.district || "-"}</p>
+
+                <p>Status: ${profile.approval_status || "-"}</p>
+
+                <p>Blocked: ${profile.is_blocked ? "Yes" : "No"}</p>
+
+                <button type="button"
+                    onclick="updateProfileBlock('${profile.id}', ${!profile.is_blocked})">
+
+                    ${profile.is_blocked ? "🔓 Unblock" : "🚫 Block"}
+
+                </button>
+
+            </div>
+        `).join("");
+        
+    } catch (error) {
+        
+        console.error("All Profiles Error:", error);
+        
+        container.innerHTML =
+            "Profiles ஏற்றுவதில் பிழை: " + error.message;
+    }
+}
+
+window.loadAllProfiles = loadAllProfiles;
+
+// BLOCK / UNBLOCK PROFILE
+async function updateProfileBlock(profileId, blocked) {
+    
+    const { error } = await supabaseClient
+        .from("profiles")
+        .update({ is_blocked: blocked })
+        .eq("id", profileId);
+    
+    if (error) {
+        console.error("Block Error:", error);
+        alert(error.message);
+        return;
+    }
+    
+    alert(blocked ?
+        "Profile Blocked Successfully" :
+        "Profile Unblocked Successfully"
+    );
+    
+    await loadAllProfiles();
+    await loadAdminDashboard();
+}
+
+window.updateProfileBlock = updateProfileBlock;
+// ADMIN DASHBOARD COUNTS
+async function loadAdminDashboard() {
+    
+    try {
+        
+        const counts = [
+            ["totalProfiles", null],
+            ["pendingProfiles", "pending"],
+            ["approvedProfiles", "approved"],
+            ["rejectedProfiles", "rejected"]
+        ];
+        
+        for (const [elementId, status] of counts) {
+            
+            let query = supabaseClient
+                .from("profiles")
+                .select("*", { count: "exact", head: true });
+            
+            if (status) {
+                query = query.eq("approval_status", status);
+            }
+            
+            const { count, error } = await query;
+            
+            if (error) throw error;
+            
+            const element = $(elementId);
+            
+            if (element) {
+                element.textContent = count ?? 0;
+            }
+        }
+        
+        // BLOCKED PROFILES COUNT
+        const { count: blockedCount, error: blockedError } =
+        await supabaseClient
+            .from("profiles")
+            .select("*", { count: "exact", head: true })
+            .eq("is_blocked", true);
+        
+        if (blockedError) throw blockedError;
+        
+        $("blockedProfiles").textContent = blockedCount ?? 0;
+        
+        console.log("Dashboard Profile Counts Updated");
+        
+    } catch (error) {
+        
+        console.error("Dashboard Count Error:", error);
+        
+    }
+}
+
+window.loadAdminDashboard = loadAdminDashboard;
+
+async function memberLogin() {
+
+    const phone = $("memberLoginPhone")?.value.trim();
+    const password = $("memberLoginPassword")?.value;
+
+    const button = $("memberLoginButton");
+
+    if (!/^[0-9]{10}$/.test(phone)) {
+        setMessage("memberLoginMessage", "சரியான 10 இலக்க கைபேசி எண்ணை உள்ளிடுங்கள்.");
+        return;
+    }
+
+    if (!password) {
+        setMessage("memberLoginMessage", "Password உள்ளிடுங்கள்.");
+        return;
+    }
+
+    if (button) {
+        button.disabled = true;
+        button.textContent = "Login செய்கிறது...";
+    }
+
+    setMessage("memberLoginMessage", "சரிபார்க்கப்படுகிறது...");
+
+    try {
+
+        const projectRef = SUPABASE_URL
+            .replace("https://", "")
+            .split(".")[0];
+
+        const internalEmail =
+            `${phone}@members.${projectRef}.supabase.co`;
+
+        const { data, error } =
+            await supabaseClient.auth.signInWithPassword({
+                email: internalEmail,
+                password: password
+            });
+
+        if (error) throw error;
+
+        setMessage(
+            "memberLoginMessage",
+            "Login வெற்றிகரமாக முடிந்தது."
+        );
+
+        console.log("Member Login Success:", data.user.id);
+        
+        
+        setVisible($("mainApp"), true);
+        showOnlySection("profileSection");
+
+        await loadMyProfile();
+
+    } catch (error) {
+
+        console.error("Member Login Error:", error);
+
+        setMessage(
+            "memberLoginMessage",
+            error.message || "Login தோல்வியடைந்தது."
+        );
+
+    } finally {
+
+        if (button) {
+            button.disabled = false;
+            button.textContent = "Member Login";
+        }
+    }
+}
+
+window.memberLogin = memberLogin;
+
+
+
+async function submitProfileEditRequest() {
+
+    try {
+
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) throw userError;
+        if (!user) throw new Error("முதலில் Login செய்யுங்கள்.");
+
+        const { data: profile, error: profileError } =
+            await supabaseClient
+                .from("profiles")
+                .select("id")
+                .eq("user_id", user.id)
+                .maybeSingle();
+
+        if (profileError) throw profileError;
+        if (!profile) throw new Error("Profile கிடைக்கவில்லை.");
+
+        const { data: existingEdit, error: checkError } =
+            await supabaseClient
+                .from("profile_edits")
+                .select("id")
+                .eq("profile_id", profile.id)
+                .eq("status", "pending")
+                .limit(1);
+
+        if (checkError) throw checkError;
+
+        if (existingEdit?.length > 0) {
+            throw new Error(
+                "ஏற்கனவே ஒரு Edit Request Approval-க்காக காத்திருக்கிறது."
+            );
+        }
+
+        const form = collectProfileData();
+
+        const changes = {
+            name: form.name,
+            age: form.age,
+            gender: form.gender,
+            complexion: form.complexion,
+            height: form.height,
+            weight: form.weight,
+            state: form.state,
+            district: form.district,
+            taluk: form.taluk,
+            mother_tongue: form.motherTongue,
+            education: form.education,
+            occupation: form.occupation,
+            monthly_income: String(form.monthlyIncome || ""),
+            mother_name: form.motherName,
+            father_name: form.fatherName
+        };
+
+        const { error: insertError } =
+            await supabaseClient
+                .from("profile_edits")
+                .insert({
+                    profile_id: profile.id,
+                    user_id: user.id,
+                    changes: changes,
+                    status: "pending"
+                });
+
+        if (insertError) throw insertError;
+
+        alert(
+            "உங்கள் Profile மாற்றங்கள் Admin Approval-க்கு அனுப்பப்பட்டுள்ளன."
+        );
+
+        setVisible($("newRegistrationForm"), false);
+        setVisible($("profileSection"), true);
+
+        await loadMyProfile();
+
+    } catch (error) {
+
+        console.error("Profile Edit Error:", error);
+
+        alert(
+            error.message || "Profile மாற்றங்களை அனுப்ப முடியவில்லை."
+        );
+    }
+}
+
+window.submitProfileEditRequest = submitProfileEditRequest;
+
+
+function setMemberEditLocation(profile) {
+
+    const stateSelect = $("state");
+    const districtSelect = $("district");
+    const talukSelect = $("taluk");
+
+    if (!stateSelect || !districtSelect || !talukSelect) {
+        return;
+    }
+
+    if (profile.state) {
+        stateSelect.value = profile.state;
+    }
+
+    loadDistricts();
+
+    if (profile.district) {
+        districtSelect.value = profile.district;
+    }
+
+    loadTaluks();
+
+    if (profile.taluk) {
+        talukSelect.value = profile.taluk;
+    }
+}
+
+window.setMemberEditLocation = setMemberEditLocation;
+
+
+function fillMemberEditForm(profile) {
+
+    const fields = {
+        name: profile.name,
+        age: profile.age,
+        complexion: profile.complexion,
+        height: profile.height,
+        weight: profile.weight,
+        motherTongue: profile.mother_tongue,
+        education: profile.education,
+        occupation: profile.occupation,
+        monthlyIncome: profile.monthly_income,
+        motherName: profile.mother_name,
+        fatherName: profile.father_name
+    };
+
+    Object.entries(fields).forEach(([id, value]) => {
+        const element = $(id);
+
+        if (element && value !== undefined && value !== null) {
+            element.value = value;
+        }
+    });
+
+    document.querySelectorAll('input[name="gender"]')
+        .forEach(radio => {
+            radio.checked = radio.value === profile.gender;
+        });
+
+    setMemberEditLocation(profile);
+}
+
+window.fillMemberEditForm = fillMemberEditForm;
+
+async function showMemberProfileEdit() {
+
+    try {
+
+        const { data: { user }, error: userError } =
+            await supabaseClient.auth.getUser();
+
+        if (userError) throw userError;
+        if (!user) throw new Error("முதலில் Login செய்யுங்கள்.");
+
+        const { data: profile, error } =
+            await supabaseClient
+                .from("profiles")
+                .select("*")
+                .eq("user_id", user.id)
+                .maybeSingle();
+
+        if (error) throw error;
+        if (!profile) throw new Error("Profile கிடைக்கவில்லை.");
+
+        fillMemberEditForm(profile);
+
+        setVisible($("mainApp"), true);
+        showOnlySection("registerSection");
+        setVisible($("newRegistrationForm"), true);
+
+        // Registration-only fields hide
+        [
+            "otpSection",
+            "memberPassword",
+            "confirmPassword",
+            "audioPreview",
+            "agreeRules",
+            "muslimDeclaration"
+        ].forEach(id => {
+            const element = $(id);
+            if (element) {
+                const wrapper = element.closest(".form-group, .check-row, .agreement-area, .audio-card");
+                if (wrapper) wrapper.style.display = "none";
+            }
+        });
+
+        // Phone verification hide
+        const phoneGroup = $("phone")?.closest(".form-group");
+        if (phoneGroup) phoneGroup.style.display = "none";
+
+        // Edit mode button
+        const button = $("registerButton");
+
+        if (button) {
+            button.textContent = "மாற்றங்களைச் சமர்ப்பிக்கவும்";
+            button.onclick = submitProfileEditRequest;
+        }
+
+        const title = $("registerTitle");
+        if (title) title.textContent = "Profile Edit";
+
+    } catch (error) {
+
+        console.error("Profile Edit Open Error:", error);
+        alert(error.message || "Profile Edit திறக்க முடியவில்லை.");
+
+    }
+}
+
+window.showMemberProfileEdit = showMemberProfileEdit;
+
+
+async function loadPendingProfileEdits() {
+
+    const container = $("adminContent");
+
+    if (!container) return;
+
+    container.textContent = "Pending Edit Requests ஏற்றப்படுகிறது...";
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("profile_edits")
+            .select("*")
+            .eq("status", "pending")
+            .order("created_at", { ascending: true });
+
+        if (error) throw error;
+
+        container.replaceChildren();
+
+        if (!data || data.length === 0) {
+            container.textContent = "Pending Edit Requests எதுவும் இல்லை.";
+            return;
+        }
+
+        data.forEach(edit => {
+
+            const card = document.createElement("div");
+            card.className = "form-card";
+
+            const title = document.createElement("h3");
+            title.textContent = "Profile Edit Request";
+
+            const status = document.createElement("p");
+            status.textContent = "Status: " + edit.status;
+
+            const details = document.createElement("pre");
+            details.textContent = JSON.stringify(edit.changes, null, 2);
+
+            const approve = document.createElement("button");
+            approve.type = "button";
+            approve.textContent = "✅ Approve";
+            approve.onclick = () => approveProfileEdit(edit.id);
+
+            const reject = document.createElement("button");
+            reject.type = "button";
+            reject.textContent = "❌ Reject";
+            reject.onclick = () => rejectProfileEdit(edit.id);
+
+            card.append(title, status, details, approve, reject);
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+
+        console.error("Pending Edit Load Error:", error);
+        container.textContent = "Error: " + error.message;
+    }
+}
+
+window.loadPendingProfileEdits = loadPendingProfileEdits;
+
+async function approveProfileEdit(editId) {
+
+    if (!confirm("இந்த Profile மாற்றங்களை Approve செய்யலாமா?")) return;
+
+    try {
+
+        const { error } = await supabaseClient.rpc(
+            "approve_profile_edit",
+            { p_edit_id: editId }
+        );
+
+        if (error) throw error;
+
+        alert("Profile Edit Approved Successfully.");
+
+        await loadPendingProfileEdits();
+        await loadAdminDashboard();
+
+    } catch (error) {
+
+        console.error("Approve Edit Error:", error);
+        alert(error.message);
+    }
+}
+
+
+window.approveProfileEdit = approveProfileEdit;
+
+async function rejectProfileEdit(editId) {
+
+    if (!confirm("இந்த Profile Edit Request-ஐ Reject செய்யலாமா?")) return;
+
+    try {
+
+        const { error } = await supabaseClient
+            .from("profile_edits")
+            .update({
+                status: "rejected",
+                updated_at: new Date().toISOString()
+            })
+            .eq("id", editId)
+            .eq("status", "pending");
+
+        if (error) throw error;
+
+        alert("Profile Edit Rejected.");
+
+        await loadPendingProfileEdits();
+
+    } catch (error) {
+
+        console.error("Reject Edit Error:", error);
+        alert(error.message);
+    }
+}
+window.rejectProfileEdit = rejectProfileEdit;
+
+
+
+async function loadAdminFeedback() {
+
+    const container = $("adminContent");
+    if (!container) return;
+
+    container.textContent = "Feedback ஏற்றப்படுகிறது...";
+
+    try {
+
+        // 1. Feedback தகவல்களை எடுக்கவும்
+        const { data, error } = await supabaseClient
+            .from("feedback")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        container.replaceChildren();
+
+        if (!data || data.length === 0) {
+            container.textContent = "Feedback எதுவும் இல்லை.";
+            return;
+        }
+
+        // 2. Feedback அனுப்பிய User IDs
+        const userIds = [
+            ...new Set(
+                data.map(item => item.user_id).filter(Boolean)
+            )
+        ];
+
+        // 3. Profiles அட்டவணையிலிருந்து பெயர், Profile ID
+        let profiles = [];
+
+        if (userIds.length > 0) {
+
+            const { data: profileData, error: profileError } =
+                await supabaseClient
+                    .from("profiles")
+                    .select("user_id, profile_id, name")
+                    .in("user_id", userIds);
+
+            if (profileError) throw profileError;
+
+            profiles = profileData || [];
+        }
+
+        // 4. User ID அடிப்படையில் Profile தேடுதல்
+        const profileMap = new Map(
+            profiles.map(profile => [
+                profile.user_id,
+                profile
+            ])
+        );
+
+        // 5. Feedback Cards
+        data.forEach(item => {
+
+            const profile = profileMap.get(item.user_id);
+
+            const card = document.createElement("div");
+            card.className = "form-card";
+
+            const title = document.createElement("h3");
+            title.textContent = "💬 கருத்து / புகார்";
+
+            const name = document.createElement("p");
+            name.textContent =
+                "பெயர்: " + (profile?.name || "Profile கிடைக்கவில்லை");
+
+            const profileId = document.createElement("p");
+            profileId.textContent =
+                "Profile ID: " + (profile?.profile_id || "கிடைக்கவில்லை");
+
+            const userId = document.createElement("p");
+            userId.textContent =
+                "User ID: " + (item.user_id || "கிடைக்கவில்லை");
+
+            const message = document.createElement("p");
+            message.textContent =
+                "கருத்து: " + (item.message || "");
+
+            const status = document.createElement("p");
+            status.textContent =
+                "Status: " + (item.status || "pending");
+
+            const reply = document.createElement("textarea");
+            reply.placeholder = "Admin பதிலை எழுதுங்கள்...";
+            reply.value = item.admin_reply || "";
+
+            const send = document.createElement("button");
+            send.type = "button";
+            send.textContent = "பதிலை அனுப்பு";
+
+            send.onclick = async () => {
+
+                const replyText = reply.value.trim();
+
+                if (!replyText) {
+                    alert("பதிலை எழுதுங்கள்.");
+                    return;
+                }
+
+                const { error: updateError } =
+                    await supabaseClient
+                        .from("feedback")
+                        .update({
+                            admin_reply: replyText,
+                            status: "resolved",
+                            resolved_at: new Date().toISOString()
+                        })
+                        .eq("id", item.id);
+
+                if (updateError) {
+                    alert(updateError.message);
+                    return;
+                }
+
+                alert("Admin பதில் சேமிக்கப்பட்டது.");
+
+                await loadAdminFeedback();
+            };
+
+            card.append(
+                title,
+                name,
+                profileId,
+                userId,
+                message,
+                status,
+                reply,
+                send
+            );
+
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+
+        console.error("Admin Feedback Error:", error);
+
+        container.textContent =
+            "Error: " + error.message;
+    }
+}
+
+window.loadAdminFeedback = loadAdminFeedback;

@@ -1,5 +1,5 @@
 /* =========================================================
-   SKR NikKah - LOCATION DATA
+   Southern NikKah - LOCATION DATA
    PART 1
    Tamil Nadu + Kerala
    ========================================================= */
@@ -555,850 +555,356 @@ const locationData = {
             andhraPradesh: {
                 name: "ఆంధ్రప్రదేశ్",
 
-                districts: {
-                    westGodavari: "West Godavari",
-                    prakasam: "Prakasam",
-                    polavaram: "Polavaram",
-                    kurnool: "Kurnool",
-                    sriSathyaSai: "Sri Sathya Sai",
-                    eluru: "Eluru",
-                    drBRAmbedkarKonaseema: "Dr. B.R. Ambedkar Konaseema",
-                    nandyal: "Nandyal",
-                    sriPottiSriramuluNellore: "Sri Potti Sriramulu Nellore",
-                    srikakulam: "Srikakulam",
-                    palnadu: "Palnadu",
-                    bapatla: "Bapatla",
-                    anakapalli: "Anakapalli",
-                    visakhapatnam: "Visakhapatnam",
-                    ananthapuramu: "Ananthapuramu",
-                    alluriSitharamaRaju: "Alluri Sitharama Raju",
-                    eastGodavari: "East Godavari",
-                    markapuram: "Markapuram",
-                    ntr: "Ntr",
-                    ySRKadapa: "Y.S.R. Kadapa",
-                    krishna: "Krishna",
-                    vizianagaram: "Vizianagaram",
-                    chittoor: "Chittoor",
-                    tirupati: "Tirupati",
-                    parvathipuramManyam: "Parvathipuram Manyam",
-                    annamayya: "Annamayya",
-                    guntur: "Guntur",
-                    kakinada: "Kakinada"
-                },
+                
+districts: {
+    westGodavari: "పశ్చిమ గోదావరి",
+    prakasam: "ప్రకాశం",
+    polavaram: "పోలవరం",
+    kurnool: "కర్నూలు",
+    sriSathyaSai: "శ్రీ సత్యసాయి",
+    eluru: "ఏలూరు",
+    drBRAmbedkarKonaseema: "డాక్టర్ బి.ఆర్. అంబేద్కర్ కోనసీమ",
+    nandyal: "నంద్యాల",
+    sriPottiSriramuluNellore: "శ్రీ పొట్టి శ్రీరాములు నెల్లూరు",
+    srikakulam: "శ్రీకాకుళం",
+    palnadu: "పల్నాడు",
+    bapatla: "బాపట్ల",
+    anakapalli: "అనకాపల్లి",
+    visakhapatnam: "విశాఖపట్నం",
+    ananthapuramu: "అనంతపురం",
+    alluriSitharamaRaju: "అల్లూరి సీతారామరాజు",
+    eastGodavari: "తూర్పు గోదావరి",
+    markapuram: "మార్కాపురం",
+    ntr: "ఎన్టీఆర్",
+    ySRKadapa: "వైఎస్సార్ కడప",
+    krishna: "కృష్ణా",
+    vizianagaram: "విజయనగరం",
+    chittoor: "చిత్తూరు",
+    tirupati: "తిరుపతి",
+    parvathipuramManyam: "పార్వతీపురం మన్యం",
+    annamayya: "అన్నమయ్య",
+    guntur: "గుంటూరు",
+    kakinada: "కాకినాడ"
+},
+
 
                 taluks: {
-
-                    westGodavari: [
-                        "Achanta",
-                        "Akividu",
-                        "Attili",
-                        "Bhimavaram",
-                        "Ganapavaram",
-                        "Iragavaram",
-                        "Kalla",
-                        "Mogalthur",
-                        "Narasapuram",
-                        "Palacoderu",
-                        "Palacole",
-                        "Pentapadu",
-                        "Penugonda",
-                        "Penumantra",
-                        "Poduru",
-                        "Tadepalligudem",
-                        "Tanuku",
-                        "Undi",
-                        "Veeravasaram",
-                        "Yelamanchili"
-                    ],
-
-                    prakasam: [
-                        "Addanki",
-                        "Ballikurava",
-                        "చీమకుర్తి",
-                        "Darsi",
-                        "Donakonda",
-                        "Gudluru",
-                        "J.Pangulur",
-                        "కందుకూరు",
-                        "Kondapi",
-                        "Korisapadu",
-                        "Kotha Patnam",
-                        "Kurichedu",
-                        "Lingasamudram",
-                        "Maddipadu",
-                        "Marripudi",
-                        "Mundlamuru",
-                        "Naguluppala Padu",
-                        "Ongole Rural",
-                        "Ongole Urban",
-                        "Ponnaluru",
-                        "Santhamaguluru",
-                        "Santhanuthala Padu",
-                        "Singarayakonda",
-                        "Tangutur",
-                        "తాళ్ళూరు",
-                        "Ulavapadu",
-                        "Voletivaripalem",
-                        "Zarugumalli"
-                    ],
-
-                    polavaram: [
-                        "Addateegala",
-                        "Chinturu",
-                        "Devipatnam",
-                        "Gangavaram",
-                        "Gurthedu",
-                        "Kunavaram",
-                        "Maredumilli",
-                        "Rajavommangi",
-                        "Rampachodavaram",
-                        "Vararamachandrapuram",
-                        "Yetapaka",
-                        "Y. Ramavaram"
-                    ],
-
-                    kurnool: [
-                        "Adoni",
-                        "Adoni-2",
-                        "Alur",
-                        "Aspari",
-                        "C.Belagal",
-                        "Chippagiri",
-                        "Devanakonda",
-                        "Gonegandla",
-                        "Gudur",
-                        "Halaharvi",
-                        "Holagunda",
-                        "Kallur",
-                        "Kodumur",
-                        "Kosigi",
-                        "Kowthalam",
-                        "Krishnagiri",
-                        "Kurnool Rural",
-                        "Kurnool Urban",
-                        "Maddikera (East)",
-                        "Mantralayam",
-                        "Nandavaram",
-                        "Orvakal",
-                        "Pattikonda",
-                        "Pedda Kadubur",
-                        "Tuggali",
-                        "Veldurthy",
-                        "Yemmiganur"
-                    ],
-
-                    sriSathyaSai: [
-                        "Agali",
-                        "Amadagur",
-                        "Amarapuram",
-                        "బత్తలపల్లి",
-                        "Bukkapatnam",
-                        "చెన్నేకొత్తపల్లి",
-                        "Chilamathur",
-                        "Dharmavaram",
-                        "Gandlapenta",
-                        "Gorantla",
-                        "Gudibanda",
-                        "Hindupur",
-                        "Kadiri",
-                        "కనగానపల్లి",
-                        "Kothacheruvu",
-                        "Lepakshi",
-                        "Madakasira",
-                        "Mudigubba",
-                        "నల్లచెరువు",
-                        "Nallamada",
-                        "నంబులపూలకుంట",
-                        "Obuladevaracheruvu",
-                        "Parigi",
-                        "Penukonda",
-                        "పుట్టపర్తి",
-                        "Ramagiri",
-                        "Roddam",
-                        "Rolla",
-                        "సోమందేపల్లి",
-                        "Tadimarri",
-                        "Talupula",
-                        "Tanakal"
-                    ],
-
-                    eluru: [
-                        "Agiripalli",
-                        "Bheemadole",
-                        "Buttayagudem",
-                        "Chatrai",
-                        "Chintalapudi",
-                        "Denduluru",
-                        "Dwarakatirumala",
-                        "Eluru Rural",
-                        "Eluru Urban",
-                        "Jangareddigudem",
-                        "Jeelugu Milli",
-                        "Kaikaluru",
-                        "Kalidindi",
-                        "Kamavarapukota",
-                        "Koyyalagudem",
-                        "Kukunoor",
-                        "Lingapalem",
-                        "Mandavalli",
-                        "Mudinepalle",
-                        "Musunuru",
-                        "Nidamarru",
-                        "Nuzividu",
-                        "Pedapadu",
-                        "Pedavegi",
-                        "Polavaram",
-                        "T.Narasapuram",
-                        "Unguturu",
-                        "Velairpadu"
-                    ],
-
-                    drBRAmbedkarKonaseema: [
-                        "Ainavilli",
-                        "Alamuru",
-                        "Allavaram",
-                        "Amalapuram",
-                        "Ambajipeta",
-                        "Atreyapuram",
-                        "I. Polavaram",
-                        "Katrenikona",
-                        "K Gangavaram",
-                        "Kothapeta",
-                        "Malikipuram",
-                        "Mamidikuduru",
-                        "Mummidivaram",
-                        "P.Gannavaram",
-                        "Ramachandrapuram",
-                        "Ravulapalem",
-                        "Razole",
-                        "Sakhinetipalli",
-                        "Uppalaguptam"
-                    ],
-
-                    nandyal: [
-                        "Allagadda",
-                        "Atmakur",
-                        "బనగానపల్లి",
-                        "Bandi Atmakur",
-                        "Bethamcherla",
-                        "Chagalamarri",
-                        "Dhone",
-                        "Dornipadu",
-                        "Gadivemula",
-                        "Gospadu",
-                        "Jupadu Bunglow",
-                        "కోయిలకుంట్ల",
-                        "Kolimigundla",
-                        "Kothapalle",
-                        "Mahanandi",
-                        "Midthur",
-                        "Nandikotkur",
-                        "Nandyal Rural",
-                        "Nandyal Urban",
-                        "Owk",
-                        "Pagidyala",
-                        "Pamulapadu",
-                        "Panyam",
-                        "పీపుల్లి",
-                        "Rudravaram",
-                        "Sanjamala",
-                        "Sirvel",
-                        "శ్రీశైలం",
-                        "Uyyalawada",
-                        "వెలుగోడు"
-                    ],
-
-                    sriPottiSriramuluNellore: [
-                        "Allur",
-                        "Ananthasagaram",
-                        "Anumasamudrampeta",
-                        "Atmakur",
-                        "Bogole",
-                        "Buchireddipalem",
-                        "Chejerla",
-                        "Chillakur",
-                        "Dagadarthi",
-                        "Duttalur",
-                        "Gudur",
-                        "Indukurpet",
-                        "Jaladanki",
-                        "Kaligiri",
-                        "Kaluvoya",
-                        "Kavali",
-                        "Kodavalur",
-                        "Kondapuram",
-                        "Kota",
-                        "Kovur",
-                        "Manubolu",
-                        "Marripadu",
-                        "Muthukur",
-                        "Nellore Rural",
-                        "Nellore Urban",
-                        "Podalakur",
-                        "Rapur",
-                        "Sangam",
-                        "Seetharamapuram",
-                        "Sydapuram",
-                        "Thotapalligudur",
-                        "Udayagiri",
-                        "Varikuntapadu",
-                        "Venkatachalam",
-                        "Vidavalur",
-                        "Vinjamur"
-                    ],
-
-                    srikakulam: [
-                        "Amadalavalasa",
-                        "Burja",
-                        "Etcherla",
-                        "Ganguvarisigadam",
-                        "Gara",
-                        "Hiramandalam",
-                        "Ichchapuram",
-                        "Jalumuru",
-                        "Kanchili",
-                        "Kaviti",
-                        "Kotabommali",
-                        "Kothuru",
-                        "Laveru",
-                        "లక్ష్మీనరసుపేట",
-                        "Mandasa",
-                        "Meliaputti",
-                        "Nandigam",
-                        "Narasannapeta",
-                        "Palasa",
-                        "Pathapatnam",
-                        "Polaki",
-                        "Ponduru",
-                        "Ranastalam",
-                        "Santhabommali",
-                        "Saravakota",
-                        "Sarubujjili",
-                        "Sompeta",
-                        "Srikakulam",
-                        "Tekkali",
-                        "వజ్రపుకొత్తూరు"
-                    ],
-
-                    palnadu: [
-                        "Amaravathi",
-                        "Atchampet",
-                        "Bellamkonda",
-                        "బొల్లాపల్లి",
-                        "Chilakaluripet H/O.Purushotha Patnam",
-                        "దాచేపల్లి",
-                        "Durgi",
-                        "Edlapadu",
-                        "గురజాల",
-                        "ఈపూరు",
-                        "Karempudi",
-                        "Krosuru",
-                        "Machavaram",
-                        "Macherla",
-                        "Muppalla",
-                        "Nadendla",
-                        "Narasaraopet",
-                        "Nekarikallu",
-                        "Nuzendla",
-                        "Pedakurapadu",
-                        "Piduguralla",
-                        "Rajupalem",
-                        "Rentachintala",
-                        "రొంపిచర్ల",
-                        "సత్తెనపల్లి",
-                        "Savalyapuram H/O Kanamarlapudi",
-                        "వెల్దుర్తి",
-                        "Vinukonda"
-                    ],
-
-                    bapatla: [
-                        "Amarthalur",
-                        "Bapatla",
-                        "Bhattiprolu",
-                        "Cherukupalli",
-                        "Chinaganjam",
-                        "Chirala",
-                        "Inkollu",
-                        "Karamchedu",
-                        "Karlapalem",
-                        "Kolluru",
-                        "Martur",
-                        "Nagaram",
-                        "Nizampatnam",
-                        "Parchur",
-                        "Pittalavanipalem",
-                        "Repalle",
-                        "Tsunduru",
-                        "Vemuru",
-                        "Vetapalem",
-                        "Yeddana Pudi"
-                    ],
-
-                    anakapalli: [
-                        "Anakapalli",
-                        "Atchuthapuram",
-                        "Butchayyapeta",
-                        "Cheedikada",
-                        "Chodavaram",
-                        "Devarapalli",
-                        "Golugonda",
-                        "Kasimkota",
-                        "K.Kotapadu",
-                        "Kotauratla",
-                        "Madugula",
-                        "Makavarapalem",
-                        "Munagapaka",
-                        "Nakkapalli",
-                        "Narsipatnam",
-                        "Nathavaram",
-                        "Paravada",
-                        "Payakaraopeta",
-                        "Rambilli",
-                        "Ravikamatham",
-                        "Rolugunta",
-                        "Sabbavaram",
-                        "S.Rayavaram",
-                        "Yelamanchili"
-                    ],
-
-                    visakhapatnam: [
-                        "Anandapuram",
-                        "Bheemunipatnam",
-                        "Gajuwaka",
-                        "Gopalapatnam",
-                        "Maharanipeta",
-                        "Mulagada",
-                        "Padmanabham",
-                        "Pedagantyada",
-                        "Pendurthi",
-                        "Seethammadhara",
-                        "Visakhapatnam (Rural)"
-                    ],
-
-                    ananthapuramu: [
-                        "Anantapur Rural",
-                        "Anantapur Urban",
-                        "Atmakur",
-                        "Beluguppa",
-                        "Bommanahal",
-                        "Brahmasamudram",
-                        "Bukkaraya Samudram",
-                        "D.Hirehal",
-                        "Garladinne",
-                        "Gooty",
-                        "Gummagatta",
-                        "Guntakal",
-                        "Kalyanadurg",
-                        "Kambadur",
-                        "Kanekal",
-                        "Kudair",
-                        "Kundurpi",
-                        "Narpala",
-                        "Pamidi",
-                        "Peddapappur",
-                        "Peddavaduguru",
-                        "Putlur",
-                        "Rapthadu",
-                        "Rayadurg",
-                        "Settur",
-                        "Singanamala",
-                        "Tadipatri",
-                        "Uravakonda",
-                        "Vajrakarur",
-                        "Vidapanakal",
-                        "Yadiki",
-                        "Yellanur"
-                    ],
-
-                    alluriSitharamaRaju: [
-                        "Ananthagiri",
-                        "Araku Valley",
-                        "Chinthapalli",
-                        "Dumbriguda",
-                        "G.Madugula",
-                        "Gudem Kotha Veedhi",
-                        "Hukumpeta",
-                        "Koyyuru",
-                        "Munchingi Puttu",
-                        "Paderu",
-                        "Peda Bayalu"
-                    ],
-
-                    eastGodavari: [
-                        "Anaparthi",
-                        "Biccavolu",
-                        "Chagallu",
-                        "Devarapalle",
-                        "Gokavaram",
-                        "Gopalapuram",
-                        "Kadiam",
-                        "Kapileswarapuram",
-                        "Korukonda",
-                        "Kovvur",
-                        "Mandapeta",
-                        "Nallajerla",
-                        "Nidadavole",
-                        "Peravali",
-                        "Rajamahendravaram Rural",
-                        "Rajamahendravaram Urban",
-                        "Rajanagaram",
-                        "Rangampeta",
-                        "Rayavaram",
-                        "Seethanagaram",
-                        "Tallapudi",
-                        "Undrajavaram"
-                    ],
-
-                    markapuram: [
-                        "Ardhaveedu",
-                        "బేస్తవారిపేట",
-                        "Chandra Sekhara Puram",
-                        "Cumbum",
-                        "Dornala",
-                        "Giddalur",
-                        "Hanumanthuni Padu",
-                        "Kanigiri",
-                        "Komarolu",
-                        "Konakanamitla",
-                        "మార్కాపురం",
-                        "Pamur",
-                        "Pedacherlo Palle",
-                        "పెద్దారవీడు",
-                        "Podili",
-                        "Pullalacheruvu",
-                        "Racherla",
-                        "Tarlupadu",
-                        "Tripuranthakam",
-                        "Veligandla",
-                        "Yerragondapalem"
-                    ],
-
-                    ntr: [
-                        "Atlapragada Konduru",
-                        "Chandarlapadu",
-                        "గడ్డమనుగు కొండూరు",
-                        "Gampalagudem",
-                        "Ibrahimpatnam",
-                        "జగ్గయ్యపేట",
-                        "Kanchikacherla",
-                        "Mylavaram",
-                        "Nandigama",
-                        "Penuganchiprolu",
-                        "Reddigudem",
-                        "Tiruvuru",
-                        "Vatsavai",
-                        "Veerullapadu",
-                        "Vijayawada Central",
-                        "VIJAYAWADA EAST",
-                        "Vijayawada (Rural)",
-                        "VIJAYAWADA WEST",
-                        "విసన్నపేట"
-                    ],
-
-                    ySRKadapa: [
-                        "Atlur",
-                        "Badvel",
-                        "B.Kodur",
-                        "Brahmamgarimattam",
-                        "Chakrayapet",
-                        "Chapad",
-                        "Chennur",
-                        "Chinthakommadinne",
-                        "Duvvur",
-                        "Gopavaram",
-                        "Jammalamadugu",
-                        "Kadapa",
-                        "Kalasapadu",
-                        "Kamalapuram",
-                        "ఖాజీపేట",
-                        "Kondapuram",
-                        "Lingala",
-                        "Muddanur",
-                        "Mylavaram",
-                        "Nandalur",
-                        "పెద్దముడియం",
-                        "పెండ్లిమర్రి",
-                        "Porumamilla",
-                        "ప్రొద్దుటూరు",
-                        "పులివెందుల",
-                        "Rajampet",
-                        "Rajupalem",
-                        "Sidhout",
-                        "Simhadripuram",
-                        "S.Mydukur",
-                        "Sri Avadhutha Kasinayana",
-                        "Thondur",
-                        "T.Sundupalle",
-                        "Vallur",
-                        "Veeraballe",
-                        "Veerapunayunipalle",
-                        "వేంపల్లె",
-                        "Vemula",
-                        "Vontimitta",
-                        "Yerraguntla"
-                    ],
-
-                    krishna: [
-                        "Avanigadda",
-                        "Bantumilli",
-                        "Bapulapadu",
-                        "చల్లపల్లి",
-                        "Gannavaram",
-                        "Ghantasala",
-                        "Gudivada",
-                        "Gudlavalleru",
-                        "Guduru",
-                        "Kankipadu",
-                        "Koduru",
-                        "Kruthivennu",
-                        "Machilipatnam North",
-                        "Machilipatnam South",
-                        "Mopidevi",
-                        "Movva",
-                        "Nagayalanka",
-                        "Nandivada",
-                        "Pamarru",
-                        "Pamidimukkala",
-                        "Pedana",
-                        "Pedaparupudi",
-                        "Penamaluru",
-                        "Thotlavalluru",
-                        "Unguturu",
-                        "Vuyyuru"
-                    ],
-
-                    vizianagaram: [
-                        "Badangi",
-                        "Bhogapuram",
-                        "Bobbili",
-                        "బొండపల్లి",
-                        "Cheepurupalli",
-                        "Dattirajeru",
-                        "Denkada",
-                        "Gajapathinagaram",
-                        "Gantyada",
-                        "Garividi",
-                        "Gurla",
-                        "Jami",
-                        "Kothavalasa",
-                        "Lakkavarapukota",
-                        "Mentada",
-                        "Merakamudidam",
-                        "Nellimarla",
-                        "పూసపాటిరెగ",
-                        "Rajam",
-                        "Ramabhadrapuram",
-                        "Regidi Amadalavalasa",
-                        "Santhakaviti",
-                        "Srungavarapukota",
-                        "Therlam",
-                        "Vangara",
-                        "Vepada",
-                        "Vizianagaram Rural",
-                        "Vizianagaram Urban"
-                    ],
-
-                    chittoor: [
-                        "Baireddipalle",
-                        "Bangarupalem",
-                        "Chittoor Rural",
-                        "Chittoor Urban",
-                        "Gangadhara Nellore",
-                        "Gangavaram",
-                        "Gudipala",
-                        "Gudupalle",
-                        "Irala",
-                        "Karvetinagar",
-                        "Kuppam",
-                        "Nagari",
-                        "Nindra",
-                        "Palamaner",
-                        "Palasamudram",
-                        "Peddapanjani",
-                        "Penumur",
-                        "Pulicherla",
-                        "Puthalapattu",
-                        "Ramakuppam",
-                        "Rompicherla",
-                        "Santhipuram",
-                        "Srirangarajapuram",
-                        "Thavanampalle",
-                        "Vedurukuppam",
-                        "Venkatagirikota",
-                        "Vijayapuram",
-                        "Yadamarri"
-                    ],
-
-                    tirupati: [
-                        "బాలయపల్లి",
-                        "Buchinaidu Kandriga",
-                        "Chandragiri",
-                        "Chinnagottigallu",
-                        "Chittamur",
-                        "Chitvel",
-                        "Dakkili",
-                        "Doravarisatram",
-                        "Kodur",
-                        "కుమార వెంకట భూపాలపురం",
-                        "Nagalapuram",
-                        "Naidupet",
-                        "Narayanavanam",
-                        "Obulavaripalle",
-                        "ఓజిలి",
-                        "Pakala",
-                        "Pellakur",
-                        "Penagalur",
-                        "Pichatur",
-                        "Pullampeta",
-                        "Puttur",
-                        "Ramachandrapuram",
-                        "Renigunta",
-                        "Satyavedu",
-                        "Srikalahasti",
-                        "Sullurpeta",
-                        "Tada",
-                        "Thottambedu",
-                        "Tirupati (Rural)",
-                        "Tirupati (Urban)",
-                        "వడమాలపేట",
-                        "Vakadu",
-                        "Varadaiahpalem",
-                        "Venkatagiri",
-                        "Yerpedu",
-                        "Yerravaripalem"
-                    ],
-
-                    parvathipuramManyam: [
-                        "Balijipeta",
-                        "Bhamini",
-                        "Garugubilli",
-                        "Gummalakshmipuram",
-                        "Jiyyammavalasa",
-                        "Komarada",
-                        "Kurupam",
-                        "Makkuva",
-                        "Pachipenta",
-                        "Palakonda",
-                        "Parvathipuram",
-                        "Salur",
-                        "Seethampeta",
-                        "Seethanagaram",
-                        "Veeraghattam"
-                    ],
-
-                    annamayya: [
-                        "బీరంగి కొత్తకోట",
-                        "Chinnamandem",
-                        "Chowdepalle",
-                        "Galiveedu",
-                        "Gurramkonda",
-                        "Kalakada",
-                        "Kalikiri",
-                        "Kambhamvaripalle",
-                        "Kurabalakota",
-                        "Lakkireddipalli",
-                        "Madanapalle",
-                        "Mulakalacheruvu",
-                        "Nimmanapalle",
-                        "Peddamandyam",
-                        "Pedda Thippasamudram",
-                        "Pileru",
-                        "Punganuru",
-                        "Ramapuram",
-                        "Ramasamudram",
-                        "Rayachoti",
-                        "Sambepalle",
-                        "Sodam",
-                        "Somala",
-                        "Thamballapalle",
-                        "Valmikipuram"
-                    ],
-
-                    guntur: [
-                        "Chebrolu",
-                        "Duggirala",
-                        "GUNTUR EAST",
-                        "Guntur West",
-                        "Kakumanu",
-                        "Kollipara",
-                        "Mangalagiri",
-                        "Medikonduru",
-                        "Pedakakani",
-                        "Pedanandipadu",
-                        "Phirangipuram",
-                        "Ponnur",
-                        "Prathipadu",
-                        "Tadepalli",
-                        "Tadikonda",
-                        "Tenali",
-                        "Thulluru",
-                        "Vatticherukuru"
-                    ],
-
-                    kakinada: [
-                        "Gandepalli",
-                        "Gollaprolu",
-                        "Jaggampeta",
-                        "Kajuluru",
-                        "Kakinada (Rural)",
-                        "Kakinada (Urban)",
-                        "Karapa",
-                        "Kirlampudi",
-                        "Kotananduru",
-                        "Pedapudi",
-                        "Peddapuram",
-                        "Pithapuram",
-                        "Prathipadu",
-                        "Rowthulapudi",
-                        "Samalkota",
-                        "Sankhavaram",
-                        "Tallarevu",
-                        "Thondangi",
-                        "Tuni",
-                        "U.Kothapalli",
-                        "Yeleswaram"
-                    ]
-                }
-            },
-
-            telangana: {
+        westGodavari: [
+            "ఆచంట", "ఆకివీడు", "అత్తిలి", "భీమవరం",
+            "గణపవరం", "ఇరగవరం", "కాళ్ళ", "మొగల్తూరు",
+            "నరసాపురం", "పాలకోడేరు", "పాలకొల్లు", "పెంటపాడు",
+            "పెనుగొండ", "పెనుమంట్ర", "పోడూరు", "తాడేపల్లిగూడెం",
+            "తణుకు", "ఉండి", "వీరవాసరం", "యలమంచిలి"
+        ],
+        
+        prakasam: [
+            "అద్దంకి", "బల్లికురవ", "చీమకుర్తి", "దర్శి",
+            "దొనకొండ", "గుడ్లూరు", "జె.పంగులూరు", "కందుకూరు",
+            "కొండపి", "కొరిశపాడు", "కొత్తపట్నం", "కురిచేడు",
+            "లింగసముద్రం", "మద్దిపాడు", "మార్కాపురి", "ముండ్లమూరు",
+            "నాగులుప్పలపాడు", "ఒంగోలు గ్రామీణ", "ఒంగోలు పట్టణ",
+            "పొన్నలూరు", "సంతమాగులూరు", "సంతనూతలపాడు",
+            "సింగరాయకొండ", "టంగుటూరు", "తాళ్ళూరు", "ఉలవపాడు",
+            "వలేటివారిపాలెం", "జరుగుమల్లి"
+        ],
+        
+        polavaram: [
+            "అడ్డతీగల", "చింతూరు", "దేవీపట్నం", "గంగవరం",
+            "గుర్తేడు", "కూనవరం", "మారేడుమిల్లి", "రాజవొమ్మంగి",
+            "రంపచోడవరం", "వరరామచంద్రాపురం", "ఏటపాక", "వై.రామవరం"
+        ],
+        
+        kurnool: [
+            "ఆదోని", "ఆదోని-2", "ఆలూరు", "ఆస్పరి",
+            "సి.బెలగల్", "చిప్పగిరి", "దేవనకొండ", "గోనెగండ్ల",
+            "గూడూరు", "హాలహర్వి", "హొళగుంద", "కల్లూరు",
+            "కోడుమూరు", "కోసిగి", "కౌతాళం", "కృష్ణగిరి",
+            "కర్నూలు గ్రామీణ", "కర్నూలు పట్టణ", "మద్దికేర (తూర్పు)",
+            "మంత్రాలయం", "నందవరం", "ఓర్వకల్లు", "పత్తికొండ",
+            "పెద్దకడబూరు", "తుగ్గలి", "వెల్దుర్తి", "ఎమ్మిగనూరు"
+        ],
+        
+        sriSathyaSai: [
+            "అగళి", "అమడగూరు", "అమరాపురం", "బత్తలపల్లి",
+            "బుక్కపట్నం", "చెన్నేకొత్తపల్లి", "చిలమత్తూరు",
+            "ధర్మవరం", "గాండ్లపెంట", "గోరంట్ల", "గుడిబండ",
+            "హిందూపురం", "కదిరి", "కనగానపల్లి", "కొత్తచెరువు",
+            "లేపాక్షి", "మడకశిర", "ముదిగుబ్బ", "నల్లచెరువు",
+            "నల్లమాడ", "నంబులపూలకుంట", "ఓబులదేవరచెరువు",
+            "పరిగి", "పెనుకొండ", "పుట్టపర్తి", "రామగిరి",
+            "రొద్దం", "రొళ్ల", "సోమందేపల్లి", "తాడిమర్రి",
+            "తలుపుల", "తనకల్లు"
+        ],
+        
+        eluru: [
+            "ఆగిరిపల్లి", "భీమడోలు", "బుట్టాయగూడెం", "చాట్రాయి",
+            "చింతలపూడి", "దెందులూరు", "ద్వారకాతిరుమల",
+            "ఏలూరు గ్రామీణ", "ఏలూరు పట్టణ", "జంగారెడ్డిగూడెం",
+            "జీలుగుమిల్లి", "కైకలూరు", "కలిదిండి", "కామవరపుకోట",
+            "కొయ్యలగూడెం", "కుక్కునూరు", "లింగపాలెం", "మండవల్లి",
+            "ముదినేపల్లి", "ముసునూరు", "నిడమర్రు", "నూజివీడు",
+            "పెదపాడు", "పెదవేగి", "పోలవరం", "టి.నరసాపురం",
+            "ఉంగుటూరు", "వేలేరుపాడు"
+        ],
+        
+        drBRAmbedkarKonaseema: [
+            "ఐనవిల్లి", "ఆలమూరు", "అల్లవరం", "అమలాపురం",
+            "అంబాజీపేట", "ఆత్రేయపురం", "ఐ.పోలవరం", "కాట్రేనికోన",
+            "కె.గంగవరం", "కొత్తపేట", "మలికిపురం", "మామిడికుదురు",
+            "ముమ్మిడివరం", "పి.గన్నవరం", "రామచంద్రపురం",
+            "రావులపాలెం", "రాజోలు", "సఖినేటిపల్లి", "ఉప్పలగుప్తం"
+        ],
+        
+        nandyal: [
+            "ఆళ్లగడ్డ", "ఆత్మకూరు", "బనగానపల్లి", "బండి ఆత్మకూరు",
+            "బేతంచెర్ల", "చాగలమర్రి", "డోన్", "దోర్నిపాడు",
+            "గడివేముల", "గోస్పాడు", "జూపాడుబంగ్లా", "కోయిలకుంట్ల",
+            "కొలిమిగుండ్ల", "కొత్తపల్లి", "మహానంది", "మిడ్తూరు",
+            "నందికొట్కూరు", "నంద్యాల గ్రామీణ", "నంద్యాల పట్టణ",
+            "ఓర్వకల్లు", "పగిడ్యాల", "పాములపాడు", "పాణ్యం",
+            "పీపుల్లి", "రుద్రవరం", "సంజామల", "శిరివెళ్ళ",
+            "శ్రీశైలం", "ఉయ్యాలవాడ", "వెలుగోడు"
+        ],
+        
+            sriPottiSriramuluNellore: [
+            "అల్లూరు", "అనంతసాగరం", "అనుమసముద్రంపేట", "ఆత్మకూరు",
+            "బోగోలు", "బుచ్చిరెడ్డిపాలెం", "చేజర్ల", "చిల్లకూరు",
+            "దగదర్తి", "దుత్తలూరు", "గూడూరు", "ఇందుకూరుపేట",
+            "జలదంకి", "కలిగిరి", "కలువాయి", "కావలి", "కోడవలూరు",
+            "కొండాపురం", "కోట", "కోవూరు", "మనుబోలు", "మర్రిపాడు",
+            "ముత్తుకూరు", "నెల్లూరు గ్రామీణ", "నెల్లూరు పట్టణ",
+            "పొదలకూరు", "రాపూరు", "సంగం", "సీతారామపురం",
+            "సైదాపురం", "తోటపల్లిగూడూరు", "ఉదయగిరి",
+            "వరికుంటపాడు", "వెంకటాచలం", "విడవలూరు", "వింజమూరు"
+        ],
+        
+        srikakulam: [
+            "ఆమదాలవలస", "బూర్జ", "ఎచ్చెర్ల", "గంగువారిసిగడాం",
+            "గార", "హిరమండలం", "ఇచ్ఛాపురం", "జలుమూరు",
+            "కంచిలి", "కవిటి", "కోటబొమ్మాళి", "కొత్తూరు",
+            "లావేరు", "లక్ష్మీనరసుపేట", "మందస", "మెలియాపుట్టి",
+            "నందిగాం", "నరసన్నపేట", "పలాస", "పాతపట్నం",
+            "పోలాకి", "పొందూరు", "రణస్థలం", "సంతబొమ్మాళి",
+            "సారవకోట", "సరుబుజ్జిలి", "సోంపేట", "శ్రీకాకుళం",
+            "టెక్కలి", "వజ్రపుకొత్తూరు"
+        ],
+        
+        palnadu: [
+            "అమరావతి", "అచ్చంపేట", "బెల్లంకొండ", "బొల్లాపల్లి",
+            "చిలకలూరిపేట హద్దు పురుషోత్తపట్నం", "దాచేపల్లి",
+            "దుర్గి", "ఏడ్లపాడు", "గురజాల", "ఈపూరు",
+            "కారంపూడి", "క్రోసూరు", "మాచవరం", "మాచర్ల",
+            "ముప్పాళ్ళ", "నాదెండ్ల", "నరసరావుపేట", "నెకరికల్లు",
+            "నూజెండ్ల", "పెదకూరపాడు", "పిడుగురాళ్ళ", "రాజుపాలెం",
+            "రెంటచింతల", "రొంపిచర్ల", "సత్తెనపల్లి",
+            "సావల్యాపురం హద్దు కానమర్లపూడి", "వెల్దుర్తి", "వినుకొండ"
+        ],
+        
+        bapatla: [
+            "అమృతలూరు", "బాపట్ల", "భట్టిప్రోలు", "చెరుకుపల్లి",
+            "చినగంజాం", "చీరాల", "ఇంకొల్లు", "కారంచేడు",
+            "కర్లపాలెం", "కొల్లూరు", "మార్టూరు", "నగరం",
+            "నిజాంపట్నం", "పర్చూరు", "పిట్టలవానిపాలెం", "రేపల్లె",
+            "చుండూరు", "వేమూరు", "వేటపాలెం", "యద్దనపూడి"
+        ],
+        
+        anakapalli: [
+            "అనకాపల్లి", "అచ్యుతాపురం", "బుచ్చయ్యపేట", "చీడికాడ",
+            "చోడవరం", "దేవరాపల్లి", "గొలుగొండ", "కశింకోట",
+            "కె.కోటపాడు", "కోటవురట్ల", "మాడుగుల", "మాకవరపాలెం",
+            "మునగపాక", "నక్కపల్లి", "నర్సీపట్నం", "నాతవరం",
+            "పరవాడ", "పాయకరావుపేట", "రాంబిల్లి", "రవికమతం",
+            "రోలుగుంట", "సబ్బవరం", "ఎస్.రాయవరం", "యలమంచిలి"
+        ],
+        
+        visakhapatnam: [
+            "ఆనందపురం", "భీమునిపట్నం", "గాజువాక", "గోపాలపట్నం",
+            "మహారాణిపేట", "ములగాడ", "పద్మనాభం", "పెదగంట్యాడ",
+            "పెందుర్తి", "సీతమ్మధార", "విశాఖపట్నం గ్రామీణ"
+        ],
+        
+        ananthapuramu: [
+            "అనంతపురం గ్రామీణ", "అనంతపురం పట్టణ", "ఆత్మకూరు",
+            "బెలుగుప్ప", "బొమ్మనహల్", "బ్రహ్మసముద్రం",
+            "బుక్కరాయసముద్రం", "డి.హిరేహాల్", "గార్లదిన్నె",
+            "గుత్తి", "గుమ్మగట్ట", "గుంతకల్లు", "కళ్యాణదుర్గం",
+            "కంబదూరు", "కణేకల్లు", "కూడేరు", "కుందుర్పి",
+            "నార్పల", "పామిడి", "పెద్దపప్పూరు", "పెద్దవడుగూరు",
+            "పుట్లూరు", "రాప్తాడు", "రాయదుర్గం", "సెట్టూరు",
+            "సింగనమల", "తాడిపత్రి", "ఉరవకొండ", "వజ్రకరూరు",
+            "విడపనకల్లు", "యాడికి", "యల్లనూరు"
+        ],
+        
+        alluriSitharamaRaju: [
+            "అనంతగిరి", "అరకు లోయ", "చింతపల్లి", "డుంబ్రిగూడ",
+            "జి.మాడుగుల", "గూడెం కొత్తవీధి", "హుకుంపేట",
+            "కొయ్యూరు", "ముంచింగిపుట్టు", "పాడేరు", "పెదబయలు"
+        ],
+        
+        eastGodavari: [
+            "అనపర్తి", "బిక్కవోలు", "చాగల్లు", "దేవరపల్లి",
+            "గోకవరం", "గోపాలపురం", "కడియం", "కపిలేశ్వరపురం",
+            "కోరుకొండ", "కొవ్వూరు", "మండపేట", "నల్లజర్ల",
+            "నిడదవోలు", "పెరవలి", "రాజమహేంద్రవరం గ్రామీణ",
+            "రాజమహేంద్రవరం పట్టణ", "రాజానగరం", "రంగంపేట",
+            "రాయవరం", "సీతానగరం", "తాళ్ళపూడి", "ఉండ్రాజవరం"
+        ],
+        
+        markapuram: [
+            "అర్ధవీడు", "బేస్తవారిపేట", "చంద్రశేఖరపురం", "కంభం",
+            "దోర్నాల", "గిద్దలూరు", "హనుమంతునిపాడు", "కనిగిరి",
+            "కొమరోలు", "కొనకనమిట్ల", "మార్కాపురం", "పామూరు",
+            "పెదచెర్లోపల్లి", "పెద్దారవీడు", "పొదిలి",
+            "పుల్లలచెరువు", "రాచర్ల", "తర్లుపాడు", "త్రిపురాంతకం",
+            "వెలిగండ్ల", "యర్రగొండపాలెం"
+        ],
+        
+        ntr: [
+            "అట్లప్రగడ కొండూరు", "చందర్లపాడు", "గడ్డమనుగు కొండూరు",
+            "గంపలగూడెం", "ఇబ్రహీంపట్నం", "జగ్గయ్యపేట",
+            "కంచికచర్ల", "మైలవరం", "నందిగామ", "పెనుగంచిప్రోలు",
+            "రెడ్డిగూడెం", "తిరువూరు", "వత్సవాయి", "వీరుల్లపాడు",
+            "విజయవాడ సెంట్రల్", "విజయవాడ తూర్పు",
+            "విజయవాడ గ్రామీణ", "విజయవాడ పశ్చిమ", "విస్సన్నపేట"
+        ],
+        
+        ySRKadapa: [
+            "అట్లూరు", "బద్వేలు", "బి.కోడూరు", "బ్రహ్మంగారిమఠం",
+            "చక్రాయపేట", "చాపాడు", "చెన్నూరు", "చింతకొమ్మదిన్నె",
+            "దువ్వూరు", "గోపవరం", "జమ్మలమడుగు", "కడప",
+            "కలసపాడు", "కమలాపురం", "ఖాజీపేట", "కొండాపురం",
+            "లింగాల", "ముద్దనూరు", "మైలవరం", "నందలూరు",
+            "పెద్దముడియం", "పెండ్లిమర్రి", "పోరుమామిళ్ళ",
+            "ప్రొద్దుటూరు", "పులివెందుల", "రాజంపేట", "రాజుపాలెం",
+            "సిద్దవటం", "సింహాద్రిపురం", "ఎస్.మైదుకూరు",
+            "శ్రీ అవధూత కాశీనాయన", "తొండూరు", "టి.సుండుపల్లె",
+            "వల్లూరు", "వీరబల్లి", "వీరపునాయునిపల్లె",
+            "వేంపల్లె", "వేముల", "ఒంటిమిట్ట", "యర్రగుంట్ల"
+        ],
+        
+        krishna: [
+            "అవనిగడ్డ", "బంటుమిల్లి", "బాపులపాడు", "చల్లపల్లి",
+            "గన్నవరం", "ఘంటసాల", "గుడివాడ", "గుడ్లవల్లేరు",
+            "గుడూరు", "కంకిపాడు", "కోడూరు", "కృత్తివెన్ను",
+            "మచిలీపట్నం ఉత్తరం", "మచిలీపట్నం దక్షిణం",
+            "మోపిదేవి", "మూవ్వ", "నాగాయలంక", "నందివాడ",
+            "పామర్రు", "పామిడిముక్కల", "పెడన", "పెదపారుపూడి",
+            "పెనమలూరు", "తోట్లవల్లూరు", "ఉంగుటూరు", "వుయ్యూరు"
+        ],
+        
+        vizianagaram: [
+            "బాడంగి", "భోగాపురం", "బొబ్బిలి", "బొండపల్లి",
+            "చీపురుపల్లి", "దత్తిరాజేరు", "డెంకాడ", "గజపతినగరం",
+            "గంట్యాడ", "గరివిడి", "గుర్ల", "జామి", "కొత్తవలస",
+            "లక్కవరపుకోట", "మెంటాడ", "మెరకముడిదాం", "నెల్లిమర్ల",
+            "పూసపాటిరేగ", "రాజాం", "రామభద్రపురం",
+            "రేగిడి ఆమదాలవలస", "సంతకవిటి", "శృంగవరపుకోట",
+            "తెర్లాం", "వంగర", "వేపాడ", "విజయనగరం గ్రామీణ",
+            "విజయనగరం పట్టణ"
+        ],
+        
+        chittoor: [
+            "బైరెడ్డిపల్లి", "బంగారుపాళ్యం", "చిత్తూరు గ్రామీణ",
+            "చిత్తూరు పట్టణ", "గంగాధర నెల్లూరు", "గంగవరం",
+            "గుడిపాల", "గుడుపల్లె", "ఇరాల", "కార్వేటినగరం",
+            "కుప్పం", "నగరి", "నిండ్ర", "పలమనేరు",
+            "పలసముద్రం", "పెద్దపంజాణి", "పెనుమూరు", "పులిచెర్ల",
+            "పూతలపట్టు", "రామకుప్పం", "రొంపిచెర్ల", "శాంతిపురం",
+            "శ్రీరంగరాజపురం", "తవణంపల్లె", "వెదురుకుప్పం",
+            "వెంకటగిరికోట", "విజయపురం", "యాదమరి"
+        ],
+        
+        tirupati: [
+            "బాలాయపల్లి", "బుచ్చినాయుడు కండ్రిగ", "చంద్రగిరి",
+            "చిన్నగొట్టిగల్లు", "చిట్టమూరు", "చిట్వేల్", "దక్కిలి",
+            "దొరవారిసత్రం", "కోడూరు", "కె.వి.బి.పురం",
+            "నాగలాపురం", "నాయుడుపేట", "నారాయణవనం",
+            "ఓబులవారిపల్లె", "ఓజిలి", "పాకాల", "పెల్లకూరు",
+            "పెనగలూరు", "పిచ్చాటూరు", "పుల్లంపేట", "పుత్తూరు",
+            "రామచంద్రాపురం", "రేణిగుంట", "సత్యవేడు",
+            "శ్రీకాళహస్తి", "సూళ్లూరుపేట", "తడ", "తొట్టంబేడు",
+            "తిరుపతి గ్రామీణ", "తిరుపతి పట్టణ", "వడమాలపేట",
+            "వాకాడు", "వరదయ్యపాలెం", "వెంకటగిరి", "ఏర్పేడు",
+            "ఎర్రావారిపాలెం"
+        ],
+        
+        parvathipuramManyam: [
+            "బలిజిపేట", "భామిని", "గరుగుబిల్లి", "గుమ్మలక్ష్మీపురం",
+            "జియ్యమ్మవలస", "కొమరాడ", "కురుపాం", "మక్కువ",
+            "పాచిపెంట", "పాలకొండ", "పార్వతీపురం", "సాలూరు",
+            "సీతంపేట", "సీతానగరం", "వీరఘట్టం"
+        ],
+        
+        annamayya: [
+            "బీరంగి కొత్తకోట", "చిన్నమండెం", "చౌడేపల్లి",
+            "గాలివీడు", "గుర్రంకొండ", "కలకడ", "కలికిరి",
+            "కంభంవారిపల్లె", "కురబలకోట", "లక్కిరెడ్డిపల్లె",
+            "మదనపల్లె", "ములకలచెరువు", "నిమ్మనపల్లె",
+            "పెద్దమండ్యం", "పెద్దతిప్పసముద్రం", "పీలేరు",
+            "పుంగనూరు", "రామాపురం", "రామసముద్రం", "రాయచోటి",
+            "సంబేపల్లె", "సోడమ్", "సోమల", "తంబళ్లపల్లె",
+            "వాల్మీకిపురం"
+        ],
+        
+        guntur: [
+            "చేబ్రోలు", "దుగ్గిరాల", "గుంటూరు తూర్పు",
+            "గుంటూరు పశ్చిమ", "కాకుమాను", "కొల్లిపర",
+            "మంగళగిరి", "మేడికొండూరు", "పెదకాకాని",
+            "పెదనందిపాడు", "ఫిరంగిపురం", "పొన్నూరు",
+            "ప్రత్తిపాడు", "తాడేపల్లి", "తాడికొండ", "తెనాలి",
+            "తుళ్ళూరు", "వట్టిచెరుకూరు"
+        ],
+        
+        kakinada: [
+            "గండేపల్లి", "గొల్లప్రోలు", "జగ్గంపేట", "కాజులూరు",
+            "కాకినాడ గ్రామీణ", "కాకినాడ పట్టణ", "కరప",
+            "కిర్లంపూడి", "కోటనందూరు", "పెదపూడి", "పెద్దాపురం",
+            "పిఠాపురం", "ప్రత్తిపాడు", "రౌతులపూడి", "సామర్లకోట",
+            "శంఖవరం", "తాళ్ళరేవు", "తొండంగి", "తుని",
+            "యు.కొత్తపల్లి", "ఏలేశ్వరం"
+        ]
+    }
+          
+     },   
+     
+        telangana: {
                 name: "తెలంగాణ",
 
                 districts: {
-                    rangaReddy: "Ranga Reddy",
-                    nagarkurnool: "Nagarkurnool",
-                    nalgonda: "Nalgonda",
-                    yadadriBhuvanagiri: "Yadadri Bhuvanagiri",
-                    mahabubnagar: "Mahabubnagar",
-                    adilabad: "Adilabad",
-                    siddipet: "Siddipet",
-                    jogulambaGadwal: "Jogulamba Gadwal",
-                    medak: "Medak",
-                    bhadradriKothagudem: "Bhadradri Kothagudem",
-                    nizamabad: "Nizamabad",
-                    medchalMalkajgiri: "Medchal Malkajgiri",
-                    wanaparthy: "Wanaparthy",
-                    hyderabad: "Hyderabad",
-                    sangareddy: "Sangareddy",
-                    suryapet: "Suryapet",
-                    peddapalli: "Peddapalli",
-                    kumuramBheemAsifabad: "Kumuram Bheem Asifabad",
-                    hanumakonda: "Hanumakonda",
-                    jangoan: "Jangoan",
-                    kamareddy: "Kamareddy",
-                    vikarabad: "Vikarabad",
-                    nirmal: "Nirmal",
-                    mahabubabad: "Mahabubabad",
-                    jagitial: "Jagitial",
-                    mancherial: "Mancherial",
-                    jayashankarBhupalapally: "Jayashankar Bhupalapally",
-                    rajannaSircilla: "Rajanna Sircilla",
-                    khammam: "Khammam",
-                    warangal: "Warangal",
-                    karimnagar: "Karimnagar",
-                    narayanpet: "Narayanpet",
-                    mulugu: "Mulugu"
-                },
+    rangaReddy: "రంగారెడ్డి",
+    nagarkurnool: "నాగర్‌కర్నూల్",
+    nalgonda: "నల్గొండ",
+    yadadriBhuvanagiri: "యాదాద్రి భువనగిరి",
+    mahabubnagar: "మహబూబ్‌నగర్",
+    adilabad: "ఆదిలాబాద్",
+    siddipet: "సిద్దిపేట",
+    jogulambaGadwal: "జోగులాంబ గద్వాల్",
+    medak: "మెదక్",
+    bhadradriKothagudem: "భద్రాద్రి కొత్తగూడెం",
+    nizamabad: "నిజామాబాద్",
+    medchalMalkajgiri: "మేడ్చల్ మల్కాజిగిరి",
+    wanaparthy: "వనపర్తి",
+    hyderabad: "హైదరాబాద్",
+    sangareddy: "సంగారెడ్డి",
+    suryapet: "సూర్యాపేట",
+    peddapalli: "పెద్దపల్లి",
+    kumuramBheemAsifabad: "కుమురం భీం ఆసిఫాబాద్",
+    hanumakonda: "హనుమకొండ",
+    jangoan: "జనగామ",
+    kamareddy: "కామారెడ్డి",
+    vikarabad: "వికారాబాద్",
+    nirmal: "నిర్మల్",
+    mahabubabad: "మహబూబాబాద్",
+    jagitial: "జగిత్యాల",
+    mancherial: "మంచిర్యాల",
+    jayashankarBhupalapally: "జయశంకర్ భూపాలపల్లి",
+    rajannaSircilla: "రాజన్న సిరిసిల్ల",
+    khammam: "ఖమ్మం",
+    warangal: "వరంగల్",
+    karimnagar: "కరీంనగర్",
+    narayanpet: "నారాయణపేట",
+    mulugu: "ములుగు"
+},
 
                 taluks: {
 
@@ -1897,11 +1403,11 @@ const locationData = {
                         "బంట్వారం",
                         "బషీరాబాద్",
                         "బోంరాస్ పేట",
-                        "Chowdapur",
+                        "చౌడాపూర",
                         "ధారూరు",
                         "దోమ(M)",
                         "దౌలతాబాద్",
-                        "Dudyal",
+                        "దూద్యాల్",
                         "కోడంగల్",
                         "కోటెపల్లి",
                         "కుల్కచర్ల(M)",
@@ -2008,7 +1514,7 @@ const locationData = {
                         "చిట్యాల",
                         "ఘణపూర్ (ములుగు)",
                         "కాటారం",
-                        "Kothapallygori",
+                        "కొత్తపల్లిగోరి",
                         "మహాదేవపూర్",
                         "మల్హార్ రావు",
                         "మొగుళ్ళపల్లి",
@@ -2132,20 +1638,190 @@ const locationData = {
             karnataka: {
                 name: "ಕರ್ನಾಟಕ",
 
-                districts: {
-                    /* Karnataka data continues here */
-                },
+                
+districts: {
+    bagalkot: "ಬಾಗಲಕೋಟೆ",
+    ballari: "ಬಳ್ಳಾರಿ",
+    belagavi: "ಬೆಳಗಾವಿ",
+    bengaluruRural: "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ",
+    bengaluruUrban: "ಬೆಂಗಳೂರು ನಗರ",
+    bidar: "ಬೀದರ್",
+    chamarajanagar: "ಚಾಮರಾಜನಗರ",
+    chikkaballapur: "ಚಿಕ್ಕಬಳ್ಳಾಪುರ",
+    chikkamagaluru: "ಚಿಕ್ಕಮಗಳೂರು",
+    chitradurga: "ಚಿತ್ರದುರ್ಗ",
+    dakshinaKannada: "ದಕ್ಷಿಣ ಕನ್ನಡ",
+    davanagere: "ದಾವಣಗೆರೆ",
+    dharwad: "ಧಾರವಾಡ",
+    gadag: "ಗದಗ",
+    hassan: "ಹಾಸನ",
+    haveri: "ಹಾವೇರಿ",
+    kalaburagi: "ಕಲಬುರಗಿ",
+    kodagu: "ಕೊಡಗು",
+    kolar: "ಕೋಲಾರ",
+    koppal: "ಕೊಪ್ಪಳ",
+    mandya: "ಮಂಡ್ಯ",
+    mysuru: "ಮೈಸೂರು",
+    raichur: "ರಾಯಚೂರು",
+    ramanagara: "ರಾಮನಗರ",
+    shivamogga: "ಶಿವಮೊಗ್ಗ",
+    tumakuru: "ತುಮಕೂರು",
+    udupi: "ಉಡುಪಿ",
+    uttaraKannada: "ಉತ್ತರ ಕನ್ನಡ",
+    vijayapura: "ವಿಜಯಪುರ",
+    yadgir: "ಯಾದಗಿರಿ",
+    vijayanagara: "ವಿಜಯನಗರ"
+},
 
-                taluks: {
-                    /* Karnataka taluk data continues here */
+   
+
+taluks: {
+    bengaluruUrban: [
+        "ಆನೆಕಲ್", "ಬೆಂಗಳೂರು ಉತ್ತರ", "ಬೆಂಗಳೂರು ದಕ್ಷಿಣ",
+        "ಯಲಹಂಕ", "ಬೆಂಗಳೂರು ಪೂರ್ವ"
+    ],
+    bengaluruRural: [
+        "ದೇವನಹಳ್ಳಿ", "ದೊಡ್ಡಬಳ್ಳಾಪುರ", "ಹೊಸಕೋಟೆ", "ನೆಲಮಂಗಲ"
+    ],
+    ramanagara: [
+        "ಮಾಗಡಿ", "ಚನ್ನಪಟ್ಟಣ", "ಕನಕಪುರ",
+        "ಹಾರೋಹಳ್ಳಿ", "ರಾಮನಗರ"
+    ],
+    chitradurga: [
+        "ಹೊಳಲ್ಕೆರೆ", "ಹಿರಿಯೂರು", "ಹೊಸದುರ್ಗ",
+        "ಮೊಳಕಾಲ್ಮೂರು", "ಚಿತ್ರದುರ್ಗ", "ಚಳ್ಳಕೆರೆ"
+    ],
+    davanagere: [
+        "ಚನ್ನಗಿರಿ", "ಜಗಳೂರು", "ಹೊನ್ನಾಳಿ",
+        "ನ್ಯಾಮತಿ", "ದಾವಣಗೆರೆ", "ಹರಿಹರ"
+    ],
+    chikkaballapur: [
+        "ಗುಡಿಬಂಡೆ", "ಬಾಗೇಪಲ್ಲಿ", "ಚಿಕ್ಕಬಳ್ಳಾಪುರ",
+        "ಶಿಡ್ಲಘಟ್ಟ", "ಮಂಚೇನಹಳ್ಳಿ", "ಚೇಳೂರು",
+        "ಚಿಂತಾಮಣಿ", "ಗೌರಿಬಿದನೂರು"
+    ],
+    kolar: [
+        "ಶ್ರೀನಿವಾಸಪುರ", "ಬಂಗಾರಪೇಟೆ", "ಕೋಲಾರ",
+        "ಮಾಲೂರು", "ಕೆಜಿಎಫ್", "ಮುಳಬಾಗಿಲು"
+    ],
+    shivamogga: [
+        "ಸೊರಬ", "ಸಾಗರ", "ಹೊಸನಗರ",
+        "ಶಿಕಾರಿಪುರ", "ತೀರ್ಥಹಳ್ಳಿ",
+        "ಶಿವಮೊಗ್ಗ", "ಭದ್ರಾವತಿ"
+    ],
+    tumakuru: [
+        "ಮಧುಗಿರಿ", "ತುರುವೇಕೆರೆ", "ಕೊರಟಗೆರೆ",
+        "ಗುಬ್ಬಿ", "ಪಾವಗಡ", "ಚಿಕ್ಕನಾಯಕನಹಳ್ಳಿ",
+        "ತುಮಕೂರು", "ಕುಣಿಗಲ್", "ಸಿರಾ", "ತಿಪಟೂರು"
+    ],
+    chamarajanagar: [
+        "ಯಳಂದೂರು", "ಗುಂಡ್ಲುಪೇಟೆ", "ಹನೂರು",
+        "ಚಾಮರಾಜನಗರ", "ಕೊಳ್ಳೇಗಾಲ"
+    ],
+    chikkamagaluru: [
+        "ಮೂಡಿಗೆರೆ", "ಶೃಂಗೇರಿ", "ಕೊಪ್ಪ", "ತರೀಕೆರೆ",
+        "ಅಜ್ಜಂಪುರ", "ಎನ್.ಆರ್.ಪುರ", "ಕಳಸ",
+        "ಕಡೂರು", "ಚಿಕ್ಕಮಗಳೂರು"
+    ],
+    dakshinaKannada: [
+        "ಬೆಳ್ತಂಗಡಿ", "ಬಂಟ್ವಾಳ", "ಪುತ್ತೂರು",
+        "ಮೂಡುಬಿದಿರೆ", "ಸುಳ್ಯ", "ಮಂಗಳೂರು",
+        "ಉಳ್ಳಾಲ", "ಮೂಲ್ಕಿ", "ಕಡಬ"
+    ],
+    hassan: [
+        "ಅರಕಲಗೂಡು", "ಬೇಲೂರು", "ಆಲೂರು",
+        "ಹೊಳೆನರಸೀಪುರ", "ಸಕಲೇಶಪುರ", "ಹಾಸನ",
+        "ಅರಸೀಕೆರೆ", "ಚನ್ನರಾಯಪಟ್ಟಣ"
+    ],
+    kodagu: [
+        "ಮಡಿಕೇರಿ", "ಸೋಮವಾರಪೇಟೆ", "ವಿರಾಜಪೇಟೆ",
+        "ಪೊನ್ನಂಪೇಟೆ", "ಕುಶಾಲನಗರ"
+    ],
+    mandya: [
+        "ಪಾಂಡವಪುರ", "ನಾಗಮಂಗಲ", "ಮಳವಳ್ಳಿ",
+        "ಕೆ.ಆರ್.ಪೇಟೆ", "ಶ್ರೀರಂಗಪಟ್ಟಣ", "ಮಂಡ್ಯ", "ಮದ್ದೂರು"
+    ],
+    mysuru: [
+        "ಕೆ.ಆರ್.ನಗರ", "ಹುಣಸೂರು", "ಟಿ.ನರಸೀಪುರ",
+        "ಪಿರಿಯಾಪಟ್ಟಣ", "ಎಚ್.ಡಿ.ಕೋಟೆ", "ಸಾಲಿಗ್ರಾಮ",
+        "ಸರಗೂರು", "ನಂಜನಗೂಡು", "ಮೈಸೂರು"
+    ],
+    udupi: [
+        "ಬೈಂದೂರು", "ಕಾಪು", "ಹೆಬ್ರಿ", "ಬ್ರಹ್ಮಾವರ",
+        "ಕಾರ್ಕಳ", "ಉಡುಪಿ", "ಕುಂದಾಪುರ"
+    ],
+    bagalkot: [
+        "ಬೀಳಗಿ", "ಬಾದಾಮಿ", "ಮುಧೋಳ", "ಜಮಖಂಡಿ",
+        "ಹುನಗುಂದ", "ಗುಳೇದಗುಡ್ಡ", "ರಬಕವಿ-ಬನಹಟ್ಟಿ",
+        "ತೇರದಾಳ", "ಇಳಕಲ್"
+    ],
+    belagavi: [
+        "ಬೈಲಹೊಂಗಲ", "ಬೆಳಗಾವಿ", "ಸವದತ್ತಿ",
+        "ಚಿಕ್ಕೋಡಿ", "ರಾಯಬಾಗ", "ಖಾನಾಪುರ", "ರಾಮದುರ್ಗ",
+        "ಹುಕ್ಕೇರಿ", "ಅಥಣಿ", "ಗೋಕಾಕ", "ನಿಪ್ಪಾಣಿ",
+        "ಕಾಗವಾಡ", "ಮೂಡಲಗಿ", "ಯರಗಟ್ಟಿ", "ಕಿತ್ತೂರು"
+    ],
+    vijayapura: [
+        "ಸಿಂದಗಿ", "ಇಂಡಿ", "ಮುದ್ದೇಬಿಹಾಳ", "ಬಸವನ ಬಾಗೇವಾಡಿ",
+        "ಆಲಮೇಲ", "ಬಬಲೇಶ್ವರ", "ನಿಡಗುಂದಿ",
+        "ವಿಜಯಪುರ", "ತಿಕೋಟಾ", "ಚಡಚಣ",
+        "ಕೋಲ್ಹಾರ", "ದೇವರ ಹಿಪ್ಪರಗಿ", "ತಾಳಿಕೋಟೆ"
+    ],
+    dharwad: [
+        "ನವಲಗುಂದ", "ಧಾರವಾಡ", "ಹುಬ್ಬಳ್ಳಿ ನಗರ",
+        "ಹುಬ್ಬಳ್ಳಿ ಗ್ರಾಮೀಣ", "ಕಲಘಟಗಿ", "ಕುಂದಗೋಳ",
+        "ಅಣ್ಣಿಗೇರಿ", "ಅಳ್ನಾವರ"
+    ],
+    gadag: [
+        "ಮುಂಡರಗಿ", "ನರಗುಂದ", "ರೋಣ", "ಶಿರಹಟ್ಟಿ",
+        "ಗಜೇಂದ್ರಗಡ", "ಲಕ್ಷ್ಮೇಶ್ವರ", "ಗದಗ"
+    ],
+    haveri: [
+        "ಸವಣೂರು", "ಶಿಗ್ಗಾಂವಿ", "ಹಿರೇಕೆರೂರು", "ಹಾನಗಲ್",
+        "ರಾಣೇಬೆನ್ನೂರು", "ಬ್ಯಾಡಗಿ", "ರಟ್ಟಿಹಳ್ಳಿ", "ಹಾವೇರಿ"
+    ],
+    uttaraKannada: [
+        "ಹೊನ್ನಾವರ", "ಸಿರಸಿ", "ಮುಂಡಗೋಡ", "ಯಲ್ಲಾಪುರ",
+        "ಸಿದ್ದಾಪುರ", "ಹಳಿಯಾಳ", "ಜೋಯಿಡಾ", "ಭಟ್ಕಳ",
+        "ಅಂಕೋಲಾ", "ಕುಮಟಾ", "ದಾಂಡೇಲಿ", "ಕಾರವಾರ"
+    ],
+    ballari: [
+        "ಸಂಡೂರು", "ಬಳ್ಳಾರಿ", "ಸಿರುಗುಪ್ಪ",
+        "ಕುರುಗೋಡು", "ಕಂಪ್ಲಿ"
+    ],
+    bidar: [
+        "ಭಾಲ್ಕಿ", "ಬೀದರ್", "ಹುಮನಾಬಾದ್", "ಬಸವಕಲ್ಯಾಣ",
+        "ಔರಾದ್", "ಚಿತಗುಪ್ಪ", "ಹುಲಸೂರು", "ಕಮಲನಗರ"
+    ],
+    kalaburagi: [
+        "ಅಫಜಲಪುರ", "ಕಲಬುರಗಿ", "ಆಳಂದ", "ಜೇವರ್ಗಿ",
+        "ಸೇಡಂ", "ಚಿತ್ತಾಪುರ", "ಚಿಂಚೋಳಿ", "ಕಾಳಗಿ",
+        "ಕಮಲಾಪುರ", "ಯಡ್ರಾಮಿ", "ಶಹಾಬಾದ್"
+    ],
+    yadgir: [
+        "ಯಾದಗಿರಿ", "ಶಹಾಪುರ", "ಶೋರಾಪುರ",
+        "ಹುನಸಗಿ", "ವಡಗೇರಾ", "ಗುರ್ಮಿಟ್ಕಲ್"
+    ],
+    koppal: [
+        "ಕುಷ್ಟಗಿ", "ಯಲಬುರ್ಗಾ", "ಗಂಗಾವತಿ",
+        "ಕುಕನೂರು", "ಕರಟಗಿ", "ಕನಕಗಿರಿ", "ಕೊಪ್ಪಳ"
+    ],
+    raichur: [
+        "ಸಿಂಧನೂರು", "ರಾಯಚೂರು", "ಮಾನ್ವಿ", "ಅರಕೇರಾ",
+        "ಲಿಂಗಸುಗೂರು", "ದೇವದುರ್ಗ", "ಮಸ್ಕಿ", "ಸಿರವಾರ"
+    ],
+    vijayanagara: [
+        "ಹಗರಿಬೊಮ್ಮನಹಳ್ಳಿ", "ಹೊಸಪೇಟೆ", "ಹಡಗಲಿ",
+        "ಕೂಡ್ಲಿಗಿ", "ಕೊಟ್ಟೂರು", "ಹರಪನಹಳ್ಳಿ"
+    ]
+}
+
+                    
                 }
             }
         }
-    }
+    
 };
 
-/* =========================================================
-   SKR NikKah LOCATION DATA READY
-   ========================================================= */
 
 window.locationData = locationData;
