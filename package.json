@@ -1,0 +1,15 @@
+{
+  "name": "southern-nikkah",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Southern NikKah Android App",
+  "scripts": {
+    "build": "echo Web app ready"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
