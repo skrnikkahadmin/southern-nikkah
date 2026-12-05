@@ -37,7 +37,7 @@ jobs:
       - name: Install Android platform
         run: |
           npm install
-          npm install @capacitor/android@^7.4.3
+          
 
       - name: Create Android project
         run: npx cap add android
