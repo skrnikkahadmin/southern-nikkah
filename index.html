@@ -2,6 +2,8 @@
 <html lang="ta">
 
 <head>
+   
+   
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#087f5b">
@@ -79,7 +81,13 @@
 
 <section id="userTypeScreen" class="hidden">
 
-    <div class="language-card">
+<button type="button"
+    class="back-btn"
+    onclick="goToLanguage()">
+    ←
+</button>
+
+ <div class="language-card">
 
 <div class="mosque-logo"
      id="secretAdminLogo"
@@ -118,16 +126,17 @@
 
     <header class="top-header">
 
-        <button type="button"
-            class="back-btn"
-            onclick="showHome()">
-            ←
-        </button>
+<button type="button"
+    class="back-btn"
+    onclick="goToLanguage()">
+    &#x2190;
+</button>
 
         <div class="header-brand">
 
-            <div class="header-mosque">🕌</div>
-
+<div class="header-mosque">
+    <img src="mosque.png" alt="Southern Nikkah Mosque">
+</div>
             <div>
 
                 <h1 id="secretAdminTrigger"
@@ -214,12 +223,12 @@
 
         <!-- HOME -->
 
-        <section id="homeSection"
+      <section id="homeSection"
             class="app-section active-section">
 
-            <div class="welcome-card">
-
-                <div class="welcome-icon">🕌</div>
+           <div class="welcome-icon">
+    <img src="mosque.png" alt="Southern Nikkah">
+</div>
 
                 <h2 id="homeTitle">
                     உங்கள் வாழ்க்கை துணையை
@@ -242,11 +251,9 @@
 
                 </button>
 
-            </div>
+            
 
         </section>
-
-
         <!-- =================================================
              REGISTRATION SECTION
         ================================================== -->
@@ -319,21 +326,66 @@
                 </p>
 
 
-                <!-- PERSONAL INFORMATION -->
+           
+<!-- PERSONAL INFORMATION + PROFILE PHOTO -->
 
-                <div class="form-group">
+<div class="personal-photo-row">
 
-                    <label id="nameLabel" for="name">
-                        பெயர்
-                    </label>
+    <div class="form-group name-field">
 
-                    <input id="name"
-                        type="text"
-                        maxlength="30"
-                        oninput="this.value=this.value.slice(0,30)"
-                        placeholder="பெயர்">
+        <label id="nameLabel" for="name">
+            பெயர்
+        </label>
 
-                </div>
+        <input id="name"
+            type="text"
+            maxlength="30"
+            oninput="this.value=this.value.slice(0,30)"
+            placeholder="பெயர்">
+
+    </div>
+
+    <div class="profile-photo-field">
+
+        <label id="profilePhotoLabel">
+            Profile Photo
+        </label>
+
+        <label for="profilePhotoInput"
+            class="profile-photo-upload">
+
+            <img id="profilePhotoPreview"
+                class="profile-photo-preview hidden"
+                alt="Profile Photo Preview">
+
+            <span id="profilePhotoPlaceholder">
+                📷
+                <small id="choosePhotoText">
+                    Choose Photo
+                </small>
+            </span>
+
+        </label>
+
+        <input
+            type="file"
+            id="profilePhotoInput"
+            accept="image/jpeg,image/png"
+            onchange="handleProfilePhotoSelect(event)"
+            hidden>
+
+        <small id="photoUploadHint">
+            JPG / PNG • Maximum 5 MB
+        </small>
+
+        <p id="photoUploadError"
+            class="photo-upload-error"
+            role="alert">
+        </p>
+
+    </div>
+
+</div>
 
 
                 <!-- GENDER -->
@@ -547,8 +599,35 @@
                     <select id="taluk"></select>
 
                 </div>
+      <!-- CATEGORY / COMMUNITY -->
 
+<div class="form-group">
 
+    <label id="categoryLabel" for="community">
+        சமூகப் பிரிவு
+    </label>
+
+    <select id="community">
+        <option value="">தேர்வு செய்யவும்</option>
+    </select>
+
+</div>
+           <!-- OTHER CATEGORY -->
+
+<div class="form-group hidden" id="otherCommunityBox">
+
+    <label id="otherCommunityLabel" for="otherCommunity">
+        பட்டியலில் இல்லாத பெயரை உள்ளிடவும்
+    </label>
+
+    <input
+        type="text"
+        id="otherCommunity"
+        maxlength="60"
+        placeholder="உங்கள் Category பெயர்"
+    >
+
+</div>
                 <!-- MOTHER TONGUE -->
 
                 <div class="form-group">
@@ -786,11 +865,14 @@
 
                         <input id="otp"
                             type="tel"
-                            maxlength="6"
+                            maxlength="4"
                             inputmode="numeric"
-                            placeholder="6 இலக்க OTP"
+                            placeholder="4 இலக்க OTP"
                             autocomplete="one-time-code">
-
+                
+                 </div>
+                      
+                      
                         <button type="button"
                             id="verifyOtpButton"
                             class="small-btn"
@@ -966,19 +1048,6 @@
                         📜 விதிமுறைகளைப் படிக்க
                     </button>
 
-
-                    <label class="check-row">
-
-                        <input id="agreeRules"
-                            type="checkbox">
-
-                        <span id="rulesAgreement">
-                            விதிமுறைகளை ஏற்கிறேன்
-                        </span>
-
-                    </label>
-
-
                     <label class="check-row">
 
                         <input id="muslimDeclaration"
@@ -988,9 +1057,41 @@
                             நான் முஸ்லிம் என்பதை உறுதிப்படுத்துகிறேன்
                         </span>
 
-                    </label>
+                   </label>
+                   
+                   <label class="check-row">
+    <input id="selfDeclaration" type="checkbox">
+    <span id="selfDeclarationText">
+        இங்கு நான் வழங்கியுள்ள அனைத்து தகவல்களும்
+        உண்மையானவை என்று உறுதியளிக்கிறேன்.
+    </span>
+</label>
+                    
+                    
+<label class="check-row">
 
-                </div>
+    <input id="agreePhoneShare"
+        type="checkbox">
+
+    <span id="phoneShareAgreement">
+        எனது மொபைல் எண்ணை, Southern NikKah
+        செயலியின் விதிமுறைகளுக்கு உட்பட்டு,
+        மற்ற உறுப்பினர்கள் பார்ப்பதற்கும்
+        தொடர்புகொள்வதற்கும் பகிர நான் சம்மதிக்கிறேன்.
+    </span>
+
+        </label>
+          <label class="check-row">
+
+                        <input id="agreeRules"
+                            type="checkbox">
+
+                        <span id="rulesAgreement">
+                            விதிமுறைகளை ஏற்கிறேன்
+                        </span>
+
+                    </label>
+  </div>
 
 
                 <!-- REGISTER BUTTON -->
@@ -1387,6 +1488,22 @@
 
         </div>
 
+        <div class="admin-card">
+    
+    <h3>Male Profiles</h3>
+    
+    <h2 id="maleProfiles">0</h2>
+    
+</div>
+
+
+         <div class="admin-card">
+    
+    <h3>Female Profiles</h3>
+    
+    <h2 id="femaleProfiles">0</h2>
+    
+</div>
 
     </div>
 
@@ -1431,29 +1548,34 @@
         Feedback & Complaints
     </button>
     
-    <div id="adminPendingProfiles"></div>
-      
-        <button type="button"
+
+     <button type="button"
     onclick="loadPendingProfileEdits()">
     Profile Edit Approvals
 </button>
 
+  
          <button type="button"
-    onclick="loadAdminFeedback()">
-    💬 Feedback Management
+    onclick="loadProfilesByGender('Male')">
+    Male Profiles
 </button>
-      
-
-    <button type="button"
-        onclick="adminLogout()">
-        Logout
-    </button>
 
 
-    <div id="adminContent"
+<button type="button"
+    onclick="loadProfilesByGender('Female')">
+    Female Profiles
+</button>
+  
+  <div id="adminPendingProfiles"></div>
+  
+ <div id="adminContent"
         style="margin-top:20px;">
     </div>
-
+    
+     <button type="button"
+    onclick="adminLogout()">
+    Logout
+</button>
 
 </section>
 
@@ -1483,7 +1605,7 @@ var configuration = {
 
     exposeMethods: true,
 
-    captchaRenderId: "",
+    captchaRenderId: "msg91-captcha",
 
     success: (data) => {
         console.log("MSG91 success:", data);
