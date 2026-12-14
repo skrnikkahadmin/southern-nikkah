@@ -187,7 +187,7 @@ const languageText = {
         phonePlaceholder: "10 இலக்க மொபைல் எண்",
         sendOtpButton: "OTP அனுப்பு",
         otpLabel: "OTP எண்ணை உள்ளிடுங்கள்",
-        otpPlaceholder: "6 இலக்க OTP",
+        otpPlaceholder: "4 இலக்க OTP",
         verifyOtpButton: "OTP சரிபார்க்கவும்",
 
         passwordLabel: "கடவுச்சொல் உருவாக்கவும்",
@@ -206,6 +206,8 @@ const languageText = {
         rulesLink: "விதிமுறைகளைப் படிக்க",
         rulesAgreement: "விதிமுறைகளை ஏற்கிறேன்",
         muslimDeclarationText: "நான் முஸ்லிம் என்பதை உறுதிப்படுத்துகிறேன்",
+        selfDeclarationText: "இங்கு நான் வழங்கியுள்ள அனைத்து தகவல்களும் உண்மையானவை என்று உறுதியளிக்கிறேன்.",
+phoneShareAgreement: "எனது மொபைல் எண்ணை, Southern NikKah செயலியின் விதிமுறைகளுக்கு உட்பட்டு, மற்ற உறுப்பினர்கள் பார்ப்பதற்கும் தொடர்புகொள்வதற்கும் பகிர நான் சம்மதிக்கிறேன்.",
         freeRegisterButton: "இலவசமாக பதிவு செய்யுங்கள்",
         registering: "பதிவு செய்கிறது...",
 
@@ -344,6 +346,8 @@ fatherNamePlaceholder: "വാപ്പയുടെ പേര് ",
         rulesLink: "നിയമങ്ങൾ വായിക്കുക",
         rulesAgreement: "നിയമങ്ങൾ അംഗീകരിക്കുന്നു",
         muslimDeclarationText: "ഞാൻ മുസ്ലിമാണെന്ന് സ്ഥിരീകരിക്കുന്നു",
+        selfDeclarationText: "ഇവിടെ ഞാൻ നൽകിയ എല്ലാ വിവരങ്ങളും സത്യമാണെന്ന് ഉറപ്പുനൽകുന്നു.",
+phoneShareAgreement: "Southern NikKah ആപ്പിന്റെ നിയമങ്ങൾക്കനുസരിച്ച്, മറ്റ് അംഗങ്ങൾക്ക് എന്റെ മൊബൈൽ നമ്പർ കാണാനും എന്നെ ബന്ധപ്പെടാനും പങ്കിടാൻ ഞാൻ സമ്മതിക്കുന്നു.",
         freeRegisterButton: "സൗജന്യമായി രജിസ്റ്റർ ചെയ്യുക",
         registering: "രജിസ്റ്റർ ചെയ്യുന്നു...",
 
@@ -482,6 +486,8 @@ fatherNamePlaceholder: "വാപ്പയുടെ പേര് ",
         rulesLink: "నియమాలను చదవండి",
         rulesAgreement: "నియమాలను అంగీకరిస్తున్నాను",
         muslimDeclarationText: "నేను ముస్లింనని ధృవీకరిస్తున్నాను",
+        selfDeclarationText: "నేను ఇక్కడ అందించిన అన్ని వివరాలు నిజమైనవని హామీ ఇస్తున్నాను.",
+phoneShareAgreement: "Southern NikKah నిబంధనలకు లోబడి, ఇతర సభ్యులు నా మొబైల్ నంబర్‌ను చూడటానికి మరియు నన్ను సంప్రదించడానికి పంచుకోవడానికి నేను అంగీకరిస్తున్నాను.",
         freeRegisterButton: "ఉచితంగా నమోదు చేసుకోండి",
         registering: "నమోదు జరుగుతోంది...",
 
@@ -620,6 +626,8 @@ fatherNamePlaceholder: "വാപ്പയുടെ പേര് ",
         rulesLink: "ನಿಯಮಗಳನ್ನು ಓದಿ",
         rulesAgreement: "ನಿಯಮಗಳನ್ನು ಒಪ್ಪುತ್ತೇನೆ",
         muslimDeclarationText: "ನಾನು ಮುಸ್ಲಿಂ ಎಂದು ದೃಢೀಕರಿಸುತ್ತೇನೆ",
+        selfDeclarationText: "ನಾನು ಇಲ್ಲಿ ನೀಡಿರುವ ಎಲ್ಲಾ ಮಾಹಿತಿಗಳು ನಿಜವಾದವು ಎಂದು ಖಚಿತಪಡಿಸುತ್ತೇನೆ.",
+    phoneShareAgreement: "Southern NikKah ನಿಯಮಗಳಿಗೆ ಒಳಪಟ್ಟು, ಇತರ ಸದಸ್ಯರು ನನ್ನ ಮೊಬೈಲ್ ಸಂಖ್ಯೆಯನ್ನು ನೋಡಲು ಮತ್ತು ನನ್ನನ್ನು ಸಂಪರ್ಕಿಸಲು ಹಂಚಿಕೊಳ್ಳಲು ನಾನು ಒಪ್ಪುತ್ತೇನೆ.",
         freeRegisterButton: "ಉಚಿತವಾಗಿ ನೋಂದಣಿ ಮಾಡಿ",
         registering: "ನೋಂದಣಿ ಆಗುತ್ತಿದೆ...",
 
@@ -758,6 +766,8 @@ $("searchTaluk")?.options[0] && ($("searchTaluk").options[0].textContent = text.
 
         rulesLink: "rulesLink",
         rulesAgreement: "rulesAgreement",
+        selfDeclarationText: "selfDeclarationText" ,
+    phoneShareAgreement: "phoneShareAgreement",
         muslimDeclarationText: "muslimDeclarationText",
         freeRegisterButton: "registerButton",
 
@@ -942,6 +952,8 @@ window.showMemberLogin = function () {
     setVisible($("mainApp"), true);
 
     showOnlySection("registerSection");
+    
+    setVisible($("stepsBar"), false);
 
     setVisible($("memberLoginCard"), true);
     setVisible($("newRegistrationForm"), false);
@@ -956,6 +968,8 @@ window.showNewRegistration = function () {
     setVisible($("mainApp"), true);
 
     showOnlySection("registerSection");
+    
+    setVisible($("stepsBar"), false);
 
     setVisible($("memberLoginCard"), false);
     setVisible($("newRegistrationForm"), true);
@@ -995,6 +1009,30 @@ function showHome() {
     setVisible($("mainApp"), true);
     showOnlySection("homeSection");
 }
+function goBack() {
+    
+    const loginCard = $("memberLoginCard");
+    const registrationForm = $("newRegistrationForm");
+    
+    // Login page → User Type
+    if (loginCard && !loginCard.classList.contains("hidden")) {
+        setVisible($("mainApp"), false);
+        setVisible($("userTypeScreen"), true);
+        return;
+    }
+    
+    // New Registration → User Type
+    if (registrationForm && !registrationForm.classList.contains("hidden")) {
+        setVisible($("mainApp"), false);
+        setVisible($("userTypeScreen"), true);
+        return;
+    }
+    
+    // Other sections → Home
+    showHome();
+}
+
+window.goBack = goBack;
 
 
 function showRegistration() {
@@ -1134,41 +1172,59 @@ function getSelectedStateData(selectId) {
 --------------------------------------------------------- */
 
 function loadDistricts() {
-    
+
     const text =
         languageText[currentLanguage] || languageText.ta;
-    
+
     const stateData =
         getSelectedStateData("state");
-    
+
     resetSelect(
         "district",
         text.districtPlaceholder
     );
-    
+
     resetSelect(
         "taluk",
         text.talukPlaceholder
     );
-    
+
     if (!stateData) {
         updateMotherTongue();
+        updateCommunityCategory();
         return;
     }
-    
+
     Object.entries(stateData.districts || {})
         .forEach(([key, districtName]) => {
-            
+
             const option =
                 document.createElement("option");
-            
+
             option.value = key;
             option.textContent = districtName;
-            
+
             $("district").appendChild(option);
         });
-    
+
     updateMotherTongue();
+
+    console.log("Current Language:", currentLanguage);
+console.log("Selected State:", $("state")?.value);
+console.log("Available States:", Object.keys(getAvailableStates()));
+
+updateCommunityCategory();
+
+console.log(
+    "Category Element:",
+    $("community")
+);
+
+console.log(
+    "Category Options Count:",
+    $("community")?.options.length
+);
+
 }
 /* ---------------------------------------------------------
    10. REGISTRATION TALUKS
@@ -1344,6 +1400,178 @@ function updateMotherTongue() {
 
         select.appendChild(option);
     });
+}
+
+
+function updateCommunityCategory() {
+
+    const select = $("community");
+    const label = $("categoryLabel");
+    const otherBox = $("otherCommunityBox");
+    const otherLabel = $("otherCommunityLabel");
+    const otherInput = $("otherCommunity");
+
+    if (!select) return;
+
+    const stateKey = $("state")?.value;
+
+    const categoryData = {
+
+        tamilNadu: {
+            title: "சமூகப் பிரிவு",
+            placeholder: "பிரிவைத் தேர்வு செய்யவும்",
+            other: "மற்றவை",
+            otherLabel: "உங்கள் சமூகப் பிரிவை உள்ளிடவும்",
+            prefer: "தெரிவிக்க விரும்பவில்லை",
+            items: [
+                ["labbai", "லெப்பை"],
+                ["rawther", "ராவுத்தர்"],
+                ["marakkayar", "மரைக்காயர்"],
+                ["kayalar", "காயலர்"],
+                ["sonakar", "சோனகர்"],
+                ["shaikh", "ஷேக்"],
+                ["syed", "சையத்"],
+                ["pathan", "பதான்"],
+                ["mughal", "முகலாயர்"],
+                ["dakhni", "தக்கினி"],
+                ["bohra", "போஹ்ரா"],
+                ["navayat", "நவாயத்"]
+            ]
+        },
+
+        kerala: {
+            title: "സാമൂഹിക വിഭാഗം",
+            placeholder: "വിഭാഗം തിരഞ്ഞെടുക്കുക",
+            other: "മറ്റുള്ളവ",
+            otherLabel: "നിങ്ങളുടെ വിഭാഗം നൽകുക",
+            prefer: "പറയാൻ താൽപ്പര്യമില്ല",
+            items: [
+                ["mappila", "മാപ്പിള"],
+                ["thangal", "തങ്ങൾ"],
+                ["rawther", "റാവുത്തർ"],
+                ["labbai", "ലബ്ബൈ"],
+                ["methan", "മെതൻ"],
+                ["koya", "കോയ"],
+                ["pusalan", "പുസലാൻ"],
+                ["ossan", "ഒസ്സാൻ"],
+                ["memon", "മേമൻ"],
+                ["navayath", "നവായത്ത്"]
+            ]
+        },
+
+        andhraPradesh: {
+            title: "సామాజిక వర్గం",
+            placeholder: "వర్గాన్ని ఎంచుకోండి",
+            other: "ఇతరులు",
+            otherLabel: "మీ వర్గం పేరు నమోదు చేయండి",
+            prefer: "చెప్పడానికి ఇష్టంలేదు",
+            items: [
+                ["shaikh", "షేక్"],
+                ["syed", "సయ్యద్"],
+                ["pathan", "పఠాన్"],
+                ["dudekula", "దూదేకుల"],
+                ["noor_basha", "నూర్ బాషా"],
+                ["qureshi", "ఖురేషి"],
+                ["attar_saibulu", "అత్తర్ సాయిబులు"],
+                ["faqir", "ఫకీర్"],
+                ["siddi", "సిద్ది"],
+                ["labbai", "లబ్బై"]
+            ]
+        },
+
+        telangana: {
+            title: "సామాజిక వర్గం",
+            placeholder: "వర్గాన్ని ఎంచుకోండి",
+            other: "ఇతరులు",
+            otherLabel: "మీ వర్గం పేరు నమోదు చేయండి",
+            prefer: "చెప్పడానికి ఇష్టంలేదు",
+            items: [
+                ["shaikh", "షేక్"],
+                ["syed", "సయ్యద్"],
+                ["pathan", "పఠాన్"],
+                ["dudekula", "దూదేకుల"],
+                ["attar_saibulu", "అత్తర్ సాయిబులు"],
+                ["hajam", "హజామ్"],
+                ["qureshi", "ఖురేషి"],
+                ["garadi_muslim", "గరడి ముస్లిం"],
+                ["gosangi_muslim", "గోసంగి ముస్లిం"],
+                ["siddi", "సిద్ది"]
+            ]
+        },
+
+        karnataka: {
+            title: "ಸಾಮಾಜಿಕ ವರ್ಗ",
+            placeholder: "ವರ್ಗವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+            other: "ಇತರೆ",
+            otherLabel: "ನಿಮ್ಮ ವರ್ಗದ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+            prefer: "ಹೇಳಲು ಇಷ್ಟವಿಲ್ಲ",
+            items: [
+                ["beary", "ಬ್ಯಾರಿ"],
+                ["navayath", "ನವಾಯತ್"],
+                ["konkani_muslim", "ಕೊಂಕಣಿ ಮುಸ್ಲಿಂ"],
+                ["cutchi_memon", "ಕಚ್ಚಿ ಮೆಮನ್"],
+                ["bohra", "ಬೋಹ್ರಾ"],
+                ["dakhni", "ದಖನಿ ಮುಸ್ಲಿಂ"],
+                ["labbai", "ಲಬ್ಬೈ"],
+                ["qureshi", "ಖುರೇಷಿ"],
+                ["siddi", "ಸಿದ್ದಿ"]
+            ]
+        }
+    };
+
+    const data = categoryData[stateKey];
+
+    select.innerHTML = "";
+
+    if (otherBox) {
+        otherBox.classList.add("hidden");
+    }
+
+    if (otherInput) {
+        otherInput.value = "";
+    }
+
+    if (!data) {
+        if (label) label.textContent = "சமூகப் பிரிவு";
+        select.add(new Option("முதலில் மாநிலத்தைத் தேர்வு செய்யவும்", ""));
+        return;
+    }
+
+    if (label) {
+        label.textContent = data.title;
+    }
+
+    select.add(new Option(data.placeholder, ""));
+
+    data.items.forEach(([value, name]) => {
+        select.add(new Option(name, value));
+    });
+
+    select.add(new Option(data.other, "other"));
+
+    select.add(
+        new Option(data.prefer, "prefer_not_to_say")
+    );
+
+    if (otherLabel) {
+    otherLabel.textContent = data.otherLabel;
+}
+
+if (otherInput) {
+    otherInput.placeholder = data.otherLabel;
+}
+
+    select.onchange = function () {
+
+        if (otherBox) {
+            if (this.value === "other") {
+                otherBox.classList.remove("hidden");
+            } else {
+                otherBox.classList.add("hidden");
+                if (otherInput) otherInput.value = "";
+            }
+        }
+    };
 }
 
 /* ---------------------------------------------------------
@@ -1724,8 +1952,35 @@ function validateRegistration() {
     const taluk = getValue("taluk");
 
     const motherTongue = getValue("motherTongue");
-    const phone = getValue("phone");
+    if (!getValue("community")) {
+    alert("Category தேர்வு செய்யுங்கள்.");
+    $("community")?.focus();
+    return false;
+}
 
+if (
+    getValue("community") === "other" &&
+    !getValue("otherCommunity").trim()
+) {
+    alert("உங்கள் Category பெயரை உள்ளிடுங்கள்.");
+    $("otherCommunity")?.focus();
+    return false;
+}
+    const community =
+    getValue("community") === "other" ?
+    getValue("otherCommunity").trim() :
+    getValue("community") === "prefer_not_to_say" ?
+    null :
+    getValue("community");
+    const phone = getValue("phone");
+if (
+    getValue("community") === "other" &&
+    !getValue("otherCommunity").trim()
+) {
+    alert("உங்கள் Category பெயரை உள்ளிடவும்");
+    $("otherCommunity").focus();
+    return;
+}
     const password = getValue("memberPassword");
     const confirmPassword = getValue("confirmPassword");
 
@@ -1780,56 +2035,69 @@ function validateRegistration() {
         $("confirmPassword")?.focus();
         return false;
     }
-
     if (!$("agreeRules")?.checked) {
         alert("விதிமுறைகளை ஏற்க வேண்டும்.");
         return false;
     }
-
+    
     if (!$("muslimDeclaration")?.checked) {
         alert("முஸ்லிம் உறுதிமொழியை ஏற்க வேண்டும்.");
         return false;
     }
-
+    
+    if (!$("agreePhoneShare")?.checked) {
+        alert("மொபைல் எண்ணைப் பகிர்வதற்கான ஒப்புதலை வழங்க வேண்டும்.");
+        return false;
+    }
+    
+    if (!$("selfDeclaration")?.checked) {
+        alert("சுய உறுதிமொழியை ஏற்க வேண்டும்.");
+        return false;
+    }
+    
     return true;
+    
 }
-
-
 /* ---------------------------------------------------------
    COLLECT PROFILE
 --------------------------------------------------------- */
 
 function collectProfileData() {
 
+    const communityValue = getValue("community");
+
+    const community =
+        communityValue === "other"
+            ? getValue("otherCommunity").trim()
+            : communityValue === "prefer_not_to_say"
+                ? null
+                : communityValue || null;
+
     return {
         name: getValue("name"),
         age: Number(getValue("age")),
         gender: getSelectedGender(),
 
-        complexion: getValue("complexion"),
-        height: getValue("height"),
-        weight: getValue("weight"),
+        complexion: getValue("complexion") || null,
+        height: getValue("height") || null,
+        weight: getValue("weight") || null,
 
         state: getValue("state"),
         district: getValue("district"),
         taluk: getValue("taluk"),
 
         motherTongue: getValue("motherTongue"),
+        community: community,
 
-        education: getValue("education"),
-        occupation: getValue("occupation"),
-        monthlyIncome: getValue("monthlyIncome"),
-
-        ownHouse: getValue("ownHouse"),
-        ownHouseCount: getValue("ownHouseCount"),
-
-        motherName: getValue("motherName"),
-        fatherName: getValue("fatherName"),
-
-        phone: getValue("phone"),
-
-        status: "pending",
-
+  education: getValue("education"),
+    occupation: getValue("occupation"),
+    monthlyIncome: getValue("monthlyIncome"),
+    
+    ownHouse: getValue("ownHouse"),
+    ownHouseCount: getValue("ownHouseCount"),
+    
+    motherName: getValue("motherName"),
+    fatherName: getValue("fatherName"),
         createdAt: new Date().toISOString()
     };
 }
@@ -1874,12 +2142,24 @@ async function createProfile(event) {
             );
 
         if (error) {
-            console.error("Edge Function Error:", error);
-            throw new Error(
-                "Server இணைப்பில் பிழை. Edge Function Logs பாருங்கள்."
-            );
+    console.error("Edge Function Error:", error);
+    
+    let serverMessage = "";
+    
+    if (error.context) {
+        try {
+            const response = await error.context.clone().json();
+            console.error("Server Response:", response);
+            serverMessage = response.message || "";
+        } catch (e) {
+            console.error("Response Read Error:", e);
         }
-
+    }
+    
+    throw new Error(
+        serverMessage || "Server இணைப்பில் பிழை. மீண்டும் முயற்சி செய்யுங்கள்."
+    );
+}
         if (!data?.success || !data?.session) {
             throw new Error(
                 data?.message || "Member Account உருவாக்க முடியவில்லை."
@@ -1896,22 +2176,91 @@ async function createProfile(event) {
             throw sessionError;
         }
 
-        pendingProfileDraft = profile;
+        
+// GET CURRENT AUTH USER
+const {
+    data: authData,
+    error: authUserError
+} = await supabaseClient.auth.getUser();
 
-        /*
-          IMPORTANT:
-          Auth account created.
-          Profile table insert is NOT done yet.
-          Actual profile saving needs your database schema.
-        */
+if (authUserError || !authData?.user) {
+    throw new Error("Supabase User Session கிடைக்கவில்லை.");
+}
 
-        alert(
-            "Member Account உருவாக்கப்பட்டது.\n\n" +
-            "உங்கள் Profile விவரங்கள் இன்னும் Database-ல் சேமிக்கப்படவில்லை. " +
-            "Table இணைத்த பிறகு Admin Approval செயல்பாட்டை முடிப்போம்."
-        );
+const user = authData.user;
 
-        console.log("Member account created:", data.phone);
+// PROFILE DATA → DATABASE COLUMNS
+const profileRow = {
+    user_id: user.id,
+
+    name: profile.name,
+    age: profile.age,
+    gender: profile.gender,
+
+    marital_status: null,
+has_children: null,
+children: null,
+
+    complexion: profile.complexion || null,
+    height: profile.height || null,
+    weight: profile.weight || null,
+
+    state: profile.state || null,
+    district: profile.district || null,
+    taluk: profile.taluk || null,
+
+    mother_tongue: profile.motherTongue || null,
+    muslim_category: null,
+    community: profile.community || null,
+
+    education: profile.education || null,
+    occupation: profile.occupation || null,
+    monthly_income: profile.monthlyIncome || null,
+
+own_house: profile.ownHouse === "yes",
+    own_house_count:
+    profile.ownHouse === "yes" ?
+    Number(profile.ownHouseCount) || null :
+    null,
+    photo_url: null,
+    audio_url: null,
+
+    approval_status: "pending",
+
+    mother_name: profile.motherName || null,
+    father_name: profile.fatherName || null,
+
+    created_at: profile.createdAt,
+    updated_at: new Date().toISOString(),
+
+    is_blocked: false
+};
+
+// INSERT PROFILE INTO SUPABASE
+const {
+    error: profileInsertError
+} = await supabaseClient
+    .from("profiles")
+    .insert(profileRow);
+
+if (profileInsertError) {
+    console.error("Profile INSERT Error:", profileInsertError);
+
+    throw new Error(
+        "Auth Account உருவானது. ஆனால் Profile Database-ல் சேமிக்கப்படவில்லை: " +
+        profileInsertError.message
+    );
+}
+
+// SUCCESS ONLY AFTER DATABASE INSERT
+pendingProfileDraft = null;
+
+alert(
+    "Registration வெற்றிகரமாக முடிந்தது!\n\n" +
+    "உங்கள் Profile Admin Approval-க்காக காத்திருக்கிறது."
+);
+
+console.log("Profile saved successfully:", user.id);
 
     } catch (error) {
 
@@ -3003,6 +3352,11 @@ async function adminLogout() {
         $("adminPassword").value = "";
     }
     
+    clearAdminContent();
+
+if ($("adminPendingProfiles")) {
+    $("adminPendingProfiles").innerHTML = "";
+}
     setVisible($("adminDashboardSection"), false);
     setVisible($("adminLoginSection"), false);
     setVisible($("languageScreen"), true);
@@ -3058,7 +3412,10 @@ window.verifyAdminSession = verifyAdminSession;
 async function loadPendingProfiles() {
     
     const container = $("adminPendingProfiles");
-    
+    const contentBox = $("adminContent");
+if (contentBox) {
+    contentBox.innerHTML = "";
+}
     if (!container) {
         console.error("adminPendingProfiles element not found");
         return;
@@ -3141,8 +3498,12 @@ window.updateProfileApproval = updateProfileApproval;
 
 // LOAD ALL PROFILES
 async function loadAllProfiles() {
-    
+    clearAdminContent();
     const container = $("adminContent");
+    
+    const pendingBox = $("adminPendingProfiles");
+
+if (pendingBox) pendingBox.innerHTML = "";
     
     if (!container) {
         console.error("adminContent not found");
@@ -3201,6 +3562,71 @@ async function loadAllProfiles() {
 
 window.loadAllProfiles = loadAllProfiles;
 
+async function loadProfilesByGender(gender) {
+clearAdminContent();
+    const container = $("adminContent");
+    
+    const pendingBox = $("adminPendingProfiles");
+
+if (pendingBox) pendingBox.innerHTML = "";
+
+    if (!container) return;
+
+    container.innerHTML = gender + " Profiles ஏற்றப்படுகிறது...";
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("profiles")
+            .select("*")
+            .eq("gender", gender.toLowerCase())
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+            container.innerHTML =
+                gender + " Profiles எதுவும் இல்லை.";
+            return;
+        }
+
+        container.innerHTML = data.map(profile => `
+            <div class="form-card">
+
+                <h3>${profile.name || "பெயர் இல்லை"}</h3>
+
+                <p>Age: ${profile.age || "-"}</p>
+
+                <p>District: ${profile.district || "-"}</p>
+
+                <p>Gender: ${profile.gender || "-"}</p>
+
+                <p>Status: ${profile.approval_status || "-"}</p>
+
+                <p>Blocked: ${profile.is_blocked ? "Yes" : "No"}</p>
+
+                <button type="button"
+                    onclick="updateProfileBlock('${profile.id}', ${!profile.is_blocked})">
+
+                    ${profile.is_blocked ? "🔓 Unblock" : "🚫 Block"}
+
+                </button>
+
+            </div>
+        `).join("");
+
+    } catch (error) {
+
+        console.error("Gender Filter Error:", error);
+
+        container.innerHTML =
+            "Profiles ஏற்றுவதில் பிழை: " + error.message;
+    }
+}
+
+window.loadProfilesByGender = loadProfilesByGender;
+
+
 // BLOCK / UNBLOCK PROFILE
 async function updateProfileBlock(profileId, blocked) {
     
@@ -3226,59 +3652,106 @@ async function updateProfileBlock(profileId, blocked) {
 
 window.updateProfileBlock = updateProfileBlock;
 // ADMIN DASHBOARD COUNTS
+
 async function loadAdminDashboard() {
-    
+
     try {
-        
+
         const counts = [
             ["totalProfiles", null],
             ["pendingProfiles", "pending"],
             ["approvedProfiles", "approved"],
             ["rejectedProfiles", "rejected"]
         ];
-        
+
         for (const [elementId, status] of counts) {
-            
+
             let query = supabaseClient
                 .from("profiles")
                 .select("*", { count: "exact", head: true });
-            
+
             if (status) {
                 query = query.eq("approval_status", status);
             }
-            
+
             const { count, error } = await query;
-            
+
             if (error) throw error;
-            
+
             const element = $(elementId);
-            
+
             if (element) {
                 element.textContent = count ?? 0;
             }
         }
-        
+
+        // MALE PROFILES COUNT
+        const { count: maleCount, error: maleError } =
+            await supabaseClient
+                .from("profiles")
+                .select("*", { count: "exact", head: true })
+                .eq("gender", "male");
+
+        if (maleError) throw maleError;
+
+        if ($("maleProfiles")) {
+            $("maleProfiles").textContent = maleCount ?? 0;
+        }
+
+        // FEMALE PROFILES COUNT
+        const { count: femaleCount, error: femaleError } =
+            await supabaseClient
+                .from("profiles")
+                .select("*", { count: "exact", head: true })
+                .eq("gender", "female");
+
+        if (femaleError) throw femaleError;
+
+        if ($("femaleProfiles")) {
+            $("femaleProfiles").textContent = femaleCount ?? 0;
+        }
+
         // BLOCKED PROFILES COUNT
         const { count: blockedCount, error: blockedError } =
-        await supabaseClient
-            .from("profiles")
-            .select("*", { count: "exact", head: true })
-            .eq("is_blocked", true);
-        
+            await supabaseClient
+                .from("profiles")
+                .select("*", { count: "exact", head: true })
+                .eq("is_blocked", true);
+
         if (blockedError) throw blockedError;
-        
-        $("blockedProfiles").textContent = blockedCount ?? 0;
-        
+
+        if ($("blockedProfiles")) {
+            $("blockedProfiles").textContent = blockedCount ?? 0;
+        }
+
         console.log("Dashboard Profile Counts Updated");
-        
+
     } catch (error) {
-        
+
         console.error("Dashboard Count Error:", error);
-        
+
     }
 }
 
 window.loadAdminDashboard = loadAdminDashboard;
+
+// COMMON ADMIN CONTENT RESET
+
+function clearAdminContent() {
+    
+    const pendingBox = $("adminPendingProfiles");
+    const contentBox = $("adminContent");
+    
+    if (pendingBox) {
+        pendingBox.innerHTML = "";
+    }
+    
+    if (contentBox) {
+        contentBox.innerHTML = "";
+    }
+}
+
+window.clearAdminContent = clearAdminContent;
 
 async function memberLogin() {
 
@@ -3580,6 +4053,7 @@ window.showMemberProfileEdit = showMemberProfileEdit;
 
 async function loadPendingProfileEdits() {
 
+clearAdminContent();
     const container = $("adminContent");
 
     if (!container) return;
@@ -3700,9 +4174,15 @@ window.rejectProfileEdit = rejectProfileEdit;
 
 
 async function loadAdminFeedback() {
-
+clearAdminContent();
     const container = $("adminContent");
     if (!container) return;
+    
+    const pendingBox = $("adminPendingProfiles");
+
+if (pendingBox) {
+    pendingBox.innerHTML = "";
+}
 
     container.textContent = "Feedback ஏற்றப்படுகிறது...";
 
@@ -3846,3 +4326,12 @@ async function loadAdminFeedback() {
 }
 
 window.loadAdminFeedback = loadAdminFeedback;
+function goToLanguage() {
+    
+    setVisible($("userTypeScreen"), false);
+    setVisible($("mainApp"), false);
+    setVisible($("languageScreen"), true);
+    
+}
+
+window.goToLanguage = goToLanguage;
