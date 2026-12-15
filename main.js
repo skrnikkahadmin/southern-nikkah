@@ -4150,6 +4150,131 @@ clearAdminContent();
 
 window.loadPendingProfileEdits = loadPendingProfileEdits;
 
+
+// ADMIN REJECTED PROFILE EDIT HISTORY
+
+async function loadRejectedProfileEdits() {
+
+    clearAdminContent();
+
+    const container = $("adminContent");
+
+    if (!container) return;
+
+    container.textContent = "Rejected History ஏற்றப்படுகிறது...";
+
+    try {
+
+        const { data, error } = await supabaseClient
+            .from("profile_edits")
+            .select("*")
+            .eq("status", "rejected")
+            .order("updated_at", { ascending: false });
+            
+
+        if (error) throw error;
+        
+const userIds = [
+    ...new Set(
+        (data || []).map(edit => edit.user_id).filter(Boolean)
+    )
+];
+
+let profiles = [];
+
+if (userIds.length > 0) {
+    const { data: profileData, error: profileError } =
+        await supabaseClient
+            .from("profiles")
+            .select("user_id, profile_id, name")
+            .in("user_id", userIds);
+
+    if (profileError) throw profileError;
+
+    profiles = profileData || [];
+}
+
+const profileMap = new Map(
+    profiles.map(profile => [profile.user_id, profile])
+);
+
+
+        container.replaceChildren();
+
+        const heading = document.createElement("h2");
+        heading.textContent = "❌ Rejected Profile Edit History";
+        container.appendChild(heading);
+
+        if (!data || data.length === 0) {
+            const empty = document.createElement("p");
+            empty.textContent = "Rejected Requests எதுவும் இல்லை.";
+            container.appendChild(empty);
+            return;
+        }
+
+        data.forEach(edit => {
+   
+   const profile = profileMap.get(edit.user_id);
+   
+            const card = document.createElement("div");
+            card.className = "form-card";
+
+            const title = document.createElement("h3");
+            title.textContent = "Rejected Profile Edit";
+
+            const status = document.createElement("p");
+            status.textContent = "Status: Rejected";
+
+            const memberName = document.createElement("p");
+memberName.textContent =
+    "Member Name: " + (profile?.name || "Name கிடைக்கவில்லை");
+
+const profileId = document.createElement("p");
+profileId.textContent =
+    "Profile ID: " + (profile?.profile_id || "கிடைக்கவில்லை");
+
+const member = document.createElement("p");
+member.textContent = "Member ID: " + edit.user_id;
+
+            const reason = document.createElement("p");
+            reason.textContent =
+                "Admin Reject Reason: " +
+                (edit.rejection_reason || "காரணம் இல்லை");
+
+            const date = document.createElement("p");
+            date.textContent =
+                "Rejected Date: " +
+                (edit.updated_at
+                    ? new Date(edit.updated_at).toLocaleString()
+                    : "N/A");
+
+            const details = document.createElement("pre");
+            details.textContent =
+                JSON.stringify(edit.changes, null, 2);
+
+            card.append(
+    title,
+    status,
+    memberName,
+    profileId,
+    member,
+    reason,
+    date,
+    details
+);
+
+            container.appendChild(card);
+        });
+
+    } catch (error) {
+
+        console.error("Rejected History Error:", error);
+        container.textContent = "Error: " + error.message;
+    }
+}
+
+window.loadRejectedProfileEdits = loadRejectedProfileEdits;
+
 async function approveProfileEdit(editId) {
 
     if (!confirm("இந்த Profile மாற்றங்களை Approve செய்யலாமா?")) return;
