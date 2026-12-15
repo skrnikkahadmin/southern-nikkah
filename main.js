@@ -4410,7 +4410,7 @@ if (pendingBox) {
             const profile = profileMap.get(item.user_id);
 
             const card = document.createElement("div");
-            card.className = "form-card";
+            card.className = "form-card rejected-history-card";
 
             const title = document.createElement("h3");
             title.textContent = "💬 கருத்து / புகார்";
