@@ -1125,3 +1125,104 @@ img {
         height: 105px;
     }
 }
+
+/* MEMBER PROFILE REJECTION NOTICE */
+
+.rejection-notice {
+    background: linear-gradient(135deg, #fff5f5, #ffffff);
+    border: 1.5px solid #efb2b2;
+    border-left: 5px solid #dc3545;
+    border-radius: 14px;
+    padding: 18px;
+    margin: 20px 0;
+    box-shadow: 0 4px 12px rgba(180, 30, 30, 0.08);
+    font-family: inherit;
+}
+
+.rejection-notice h3 {
+    color: #c62828;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 16px;
+}
+
+.rejection-notice p {
+    color: #333;
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.rejection-notice p:first-of-type {
+    background: #fff;
+    border: 1px solid #f1cccc;
+    border-radius: 9px;
+    padding: 12px;
+}
+
+.rejection-notice p:last-child {
+    color: #c62828;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+    .rejection-notice {
+        padding: 14px;
+        margin: 15px 0;
+    }
+
+    .rejection-notice h3 {
+        font-size: 17px;
+    }
+
+    .rejection-notice p {
+        font-size: 15px;
+    }
+}
+
+/* REJECTED HISTORY CARD DESIGN */
+
+.rejected-history-card {
+    background: linear-gradient(135deg, #fff5f5, #ffffff);
+    border: 1px solid #efcaca;
+    border-left: 5px solid #dc3545;
+    border-radius: 15px;
+    padding: 20px 16px;
+    margin: 18px 0;
+    box-shadow: 0 4px 12px rgba(180, 30, 30, 0.08);
+}
+
+.rejected-history-card h3 {
+    color: #c62828;
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+.rejected-history-card p {
+    color: #333;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.rejected-history-card pre {
+    background: #fff;
+    border: 1px solid #f0dada;
+    border-radius: 10px;
+    padding: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    color: #444;
+}
+
+@media (max-width: 480px) {
+    .rejected-history-card {
+        padding: 15px 12px;
+    }
+}
