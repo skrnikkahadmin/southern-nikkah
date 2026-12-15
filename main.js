@@ -3040,6 +3040,40 @@ profileCard.appendChild(profileDetailsCard);
                 "உங்கள் Profile Admin Approval-க்காக காத்திருக்கிறது.";
             profileDetailsCard.appendChild(p);
         }
+           // MEMBER REJECTED PROFILE EDIT NOTICE
+const { data: rejectedEdits, error: rejectedError } =
+await supabaseClient
+    .from("profile_edits")
+    .select("id, rejection_reason, updated_at")
+    .eq("user_id", user.id)
+    .eq("status", "rejected")
+    .order("updated_at", { ascending: false })
+    .limit(1);
+
+if (rejectedError) throw rejectedError;
+
+if (rejectedEdits && rejectedEdits.length > 0) {
+    
+    const rejected = rejectedEdits[0];
+    
+    const rejectionCard = document.createElement("div");
+    rejectionCard.className = "rejection-notice";
+    
+    const heading = document.createElement("h3");
+    heading.textContent = "❌ Profile Update Rejected";
+    
+    const reason = document.createElement("p");
+    reason.textContent =
+        "Admin காரணம்: " +
+        (rejected.rejection_reason || "காரணம் குறிப்பிடப்படவில்லை.");
+    
+    const status = document.createElement("p");
+    status.textContent = "Status: Rejected";
+    
+    rejectionCard.append(heading, reason, status);
+    profileDetailsCard.appendChild(rejectionCard);
+} 
+            
             
             // PROFILE EDIT BUTTON
 const editButton = document.createElement("button");
