@@ -4143,35 +4143,44 @@ async function approveProfileEdit(editId) {
 window.approveProfileEdit = approveProfileEdit;
 
 async function rejectProfileEdit(editId) {
-
-    if (!confirm("இந்த Profile Edit Request-ஐ Reject செய்யலாமா?")) return;
-
+    
+    const reason = prompt(
+        "Reject செய்வதற்கான காரணத்தை எழுதுங்கள்:"
+    );
+    
+    if (reason === null) return;
+    
+    if (!reason.trim()) {
+        alert("Reject Reason கட்டாயம்.");
+        return;
+    }
+    
     try {
-
+        
         const { error } = await supabaseClient
             .from("profile_edits")
             .update({
                 status: "rejected",
+                rejection_reason: reason.trim(),
                 updated_at: new Date().toISOString()
             })
             .eq("id", editId)
             .eq("status", "pending");
-
+        
         if (error) throw error;
-
-        alert("Profile Edit Rejected.");
-
+        
+        alert("Reject Reason சேமிக்கப்பட்டது.");
+        
         await loadPendingProfileEdits();
-
+        
     } catch (error) {
-
+        
         console.error("Reject Edit Error:", error);
         alert(error.message);
     }
 }
+
 window.rejectProfileEdit = rejectProfileEdit;
-
-
 
 async function loadAdminFeedback() {
 clearAdminContent();
