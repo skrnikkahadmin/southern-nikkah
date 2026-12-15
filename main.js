@@ -2860,9 +2860,7 @@ console.log("SEARCH DATA:", data);
         data.forEach(profile => {
 
             const card = document.createElement("div");
-         card.className = "form-card rejected-history-card";
-card.style.border = "4px solid red";
-card.style.background = "yellow";
+         card.className = "form-card";
 
             const name = document.createElement("h3");
             name.textContent = profile.name || "பெயர் இல்லை";
