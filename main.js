@@ -3052,6 +3052,8 @@ await supabaseClient
 
 if (rejectedError) throw rejectedError;
 
+console.log("REJECTED EDITS:", rejectedEdits);
+
 if (rejectedEdits && rejectedEdits.length > 0) {
     
     const rejected = rejectedEdits[0];
