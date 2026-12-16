@@ -204,8 +204,8 @@ const languageText = {
         pauseAudioText: "Pause",
 
         rulesLink: "விதிமுறைகளைப் படிக்க",
-        rulesAgreement: "விதிமுறைகளை ஏற்கிறேன்",
-        muslimDeclarationText: "நான் முஸ்லிம் என்பதை உறுதிப்படுத்துகிறேன்",
+        rulesAgreement: "விதிமுறைகளை ஏற்கிறேன்.",
+        muslimDeclarationText: "நான் முஸ்லிம் என்பதை உறுதிப்படுத்துகிறேன்.",
         selfDeclarationText: "இங்கு நான் வழங்கியுள்ள அனைத்து தகவல்களும் உண்மையானவை என்று உறுதியளிக்கிறேன்.",
 phoneShareAgreement: "எனது மொபைல் எண்ணை, Southern NikKah செயலியின் விதிமுறைகளுக்கு உட்பட்டு, மற்ற உறுப்பினர்கள் பார்ப்பதற்கும் தொடர்புகொள்வதற்கும் பகிர நான் சம்மதிக்கிறேன்.",
         freeRegisterButton: "இலவசமாக பதிவு செய்யுங்கள்",
